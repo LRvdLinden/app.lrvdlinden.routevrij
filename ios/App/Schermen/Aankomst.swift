@@ -10,7 +10,7 @@ struct Aankomst: View {
     var body: some View {
         HStack(spacing: 14) {
             FinishVlag(maat: 92)
-            VStack(alignment: .leading, spacing: 2) { Text(bijAuto ? tr("Je auto") : tr("Je bent er")).font(.groot(34, .largeTitle)); if !bijAuto, let d = rit.doel { Text(d.naam).font(.headline).foregroundStyle(Theme.grijs).lineLimit(2) } }
+            VStack(alignment: .leading, spacing: 2) { Text(bijAuto ? tr("Je auto") : tr("Je bent er")).font(.groot(34, .largeTitle)).minimumScaleFactor(0.7).fixedSize(horizontal: false, vertical: true); if !bijAuto, let d = rit.doel { Text(d.naam).font(.headline).foregroundStyle(Theme.grijs).lineLimit(2) } }
             Spacer(minLength: 0)
         }.accessibilityElement(children: .combine)
         if let v = rit.verslag {
