@@ -99,7 +99,7 @@ struct Snelheid: View {
         let l = limiet.flatMap { $0 < 999 ? $0 : nil }, hard = NaviInstellingen.shared.teHard && (l.map { kmu > Double($0) + 5 } ?? false)
         HStack(spacing: 10) {
             if let l { SnelheidBord(limiet: l) }
-            VStack(alignment: .leading, spacing: -2) { Text(Int(kmu.rounded()), format: .number).font(.groot(25, .title2)); Text("km/u").font(.caption.weight(.semibold)).foregroundStyle(hard ? .white : Theme.grijs) }.foregroundStyle(hard ? .white : Theme.tekst).padding(.trailing, 14).padding(.leading, l == nil ? 14 : 0)
+            VStack(alignment: .leading, spacing: -2) { Text(Int(kmu.rounded()), format: .number).font(.groot(25, .title2)); Text(tr("km/u")).font(.caption.weight(.semibold)).foregroundStyle(hard ? .white : Theme.grijs) }.foregroundStyle(hard ? .white : Theme.tekst).padding(.trailing, 14).padding(.leading, l == nil ? 14 : 0)
         }
         .padding(5).frame(minHeight: 64).background(hard ? Color(vast: 0xC3261C) : Theme.vlak, in: Capsule()).shadow(color: .black.opacity(0.14), radius: 10, y: 4).animation(.easeInOut, value: hard).accessibilityElement(children: .combine)
     }
