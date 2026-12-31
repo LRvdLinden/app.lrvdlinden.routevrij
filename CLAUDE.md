@@ -1,0 +1,11 @@
+# Routevrij: werkafspraken
+
+- Privacy is de belofte van deze app. Bij een route, verkeer of zoeken gaat nooit een toestelcode mee; alleen bij een melding of stem die de gebruiker zelf doet.
+  Geen statistieken, geen reclame, geen Google-diensten. Verandert er iets aan wat het toestel verlaat, pas dan ook het scherm "Jouw privacy", de privacyverklaring en de App Privacy-labels aan.
+- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Eerste uitgave: 1.0.0 build 1 op alle platforms.
+- Talen: Nederlands, Duits, Frans en Engels, overal. De sleutel is de Nederlandse zin.
+- Flitspalen alleen in Nederland en standaard uit. In Duitsland zijn flitswaarschuwingen verboden.
+- België: alleen verkeer in Vlaanderen. De app zegt dat eerlijk.
+- iPhone en Android rekenen gelijk (`Navi`, `Rit`, `Mee`). De code komt uit Laadvrij: een fout daar zit vaak ook hier.
+- Controle: in `android/` `./gradlew testDebugUnitTest`. Schermafbeeldingen: `RV_BEELD=/map RV_TAAL=de ./gradlew testDebugUnitTest --tests '*BeeldTest*'`.
+- Geen geheimen in de repo of in een ZIP. Online zetten doet Léon zelf; geen GitHub Pages. Commits in het Nederlands.

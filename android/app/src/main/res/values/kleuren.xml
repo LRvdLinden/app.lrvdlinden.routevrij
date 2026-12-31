@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Routevrij</string>
+    <color name="grond">#F6F4FB</color>
+    <color name="paars">#5B2CC9</color>
+    <style name="Thema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/grond</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+    <style name="Thema.Start" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/paars</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_voor</item>
+        <item name="postSplashScreenTheme">@style/Thema</item>
+    </style>
+</resources>

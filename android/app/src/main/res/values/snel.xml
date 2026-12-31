@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snel_huis">Go home</string>
+    <string name="snel_huis_lang">Navigate home</string>
+    <string name="snel_meerijden">Drive along</string>
+    <string name="snel_meerijden_lang">Drive along, no route</string>
+    <string name="snel_auto">To my car</string>
+    <string name="snel_auto_lang">Walk back to your car</string>
+</resources>

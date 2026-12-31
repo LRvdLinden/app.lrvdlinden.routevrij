@@ -1,0 +1,220 @@
+{
+    "inNl": true,
+    "verkeer": [
+        {
+            "id": "4854c30936",
+            "soort": "pech",
+            "tekst": "Stilstaand voertuig",
+            "lat": 52.08051,
+            "lon": 5.12204,
+            "koers": 28
+        },
+        {
+            "id": "305cb5d900",
+            "soort": "pech",
+            "tekst": "Pechgeval",
+            "lat": 52.09443,
+            "lon": 5.18007,
+            "koers": 187
+        },
+        {
+            "id": "da33e596f5",
+            "soort": "werk",
+            "tekst": "Wegwerkzaamheden",
+            "lat": 52.03403,
+            "lon": 5.13713
+        },
+        {
+            "id": "9c9dfc8011",
+            "soort": "kruis",
+            "tekst": "Rijstrook dicht",
+            "lat": 52.12241,
+            "lon": 5.14651,
+            "stroken": [
+                "",
+                "",
+                "",
+                "x"
+            ],
+            "koers": 10
+        }
+    ],
+    "flits": [
+        {
+            "id": "r1593239",
+            "soort": "traject",
+            "lat": 52.0615,
+            "lon": 5.08832,
+            "koers": 99,
+            "limiet": 100,
+            "lijn": "kgw|H_y`^jJarBvW}vB|BqZv@wY",
+            "lengte": 3262
+        },
+        {
+            "id": "r17018058",
+            "soort": "traject",
+            "lat": 52.05816,
+            "lon": 5.11359,
+            "koers": 109,
+            "limiet": 80,
+            "lijn": "orv|H}ve^hOolArFox@",
+            "lengte": 1539
+        },
+        {
+            "id": "r17018192",
+            "soort": "traject",
+            "lat": 52.05527,
+            "lon": 5.13202,
+            "koers": 278,
+            "limiet": 80,
+            "lijn": "m`v|Hcji^{@rSsB~TsPhqA",
+            "lengte": 1430
+        },
+        {
+            "id": "r2396487",
+            "soort": "traject",
+            "lat": 52.05508,
+            "lon": 5.13198,
+            "koers": 280,
+            "limiet": 100,
+            "lijn": "g_v|H{ii^yAdXcDb[uTdgByJ~uB",
+            "lengte": 3122
+        },
+        {
+            "id": "r17017994",
+            "soort": "traject",
+            "lat": 52.06125,
+            "lon": 5.08909,
+            "koers": 99,
+            "limiet": 80,
+            "lijn": "yew|Hy}`^zHqgBlHqo@",
+            "lengte": 1714
+        },
+        {
+            "id": "r17018200",
+            "soort": "traject",
+            "lat": 52.05897,
+            "lon": 5.11203,
+            "koers": 287,
+            "limiet": 80,
+            "lijn": "qwv|Heme^_F~d@{FbpA",
+            "lengte": 1332
+        },
+        {
+            "id": "r19146472",
+            "soort": "flitspaal",
+            "lat": 52.08716,
+            "lon": 5.1005,
+            "koers": 18,
+            "limiet": 50
+        },
+        {
+            "id": "r19146473",
+            "soort": "flitspaal",
+            "lat": 52.08745,
+            "lon": 5.10031,
+            "koers": 198,
+            "limiet": 50
+        },
+        {
+            "id": "r19146559",
+            "soort": "roodlicht",
+            "lat": 52.076,
+            "lon": 5.0952,
+            "koers": 151
+        },
+        {
+            "id": "n9998483329",
+            "soort": "flitspaal",
+            "lat": 52.10565,
+            "lon": 5.12154,
+            "limiet": 50
+        },
+        {
+            "id": "n9998483330",
+            "soort": "flitspaal",
+            "lat": 52.10585,
+            "lon": 5.11976,
+            "limiet": 50
+        },
+        {
+            "id": "r19283764",
+            "soort": "roodlicht",
+            "lat": 52.07918,
+            "lon": 5.09223,
+            "koers": 60
+        },
+        {
+            "id": "r19283765",
+            "soort": "flitspaal",
+            "lat": 52.07918,
+            "lon": 5.09223,
+            "koers": 60,
+            "limiet": 50
+        },
+        {
+            "id": "n1905388931",
+            "soort": "flitspaal",
+            "lat": 52.09553,
+            "lon": 5.21747
+        },
+        {
+            "id": "n5893179412",
+            "soort": "flitspaal",
+            "lat": 52.04388,
+            "lon": 5.09255
+        },
+        {
+            "id": "r19146743",
+            "soort": "roodlicht",
+            "lat": 52.1051,
+            "lon": 5.09208,
+            "koers": 43
+        },
+        {
+            "id": "r19270525",
+            "soort": "flitspaal",
+            "lat": 52.1051,
+            "lon": 5.09208,
+            "koers": 43,
+            "limiet": 50
+        },
+        {
+            "id": "r19146742",
+            "soort": "roodlicht",
+            "lat": 52.10535,
+            "lon": 5.09229,
+            "koers": 224
+        },
+        {
+            "id": "r19270524",
+            "soort": "flitspaal",
+            "lat": 52.10535,
+            "lon": 5.09229,
+            "koers": 224,
+            "limiet": 50
+        },
+        {
+            "id": "n7280369271",
+            "soort": "flitspaal",
+            "lat": 52.07385,
+            "lon": 5.07438,
+            "limiet": 50
+        },
+        {
+            "id": "r18380631",
+            "soort": "roodlicht",
+            "lat": 52.034,
+            "lon": 5.10377,
+            "koers": 23
+        },
+        {
+            "id": "r18380632",
+            "soort": "flitspaal",
+            "lat": 52.034,
+            "lon": 5.10377,
+            "koers": 188,
+            "limiet": 70
+        }
+    ]
+}

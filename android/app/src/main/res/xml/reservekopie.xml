@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thuis, werk, ritten en parkeerplek blijven op het toestel -->
+<full-backup-content><exclude domain="sharedpref" path="navi.xml"/></full-backup-content>

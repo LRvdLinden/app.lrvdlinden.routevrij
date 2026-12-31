@@ -1,0 +1,159 @@
+package app.lrvdlinden.routevrij
+
+import android.Manifest
+import android.content.Intent
+import android.os.Build
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.DirectionsWalk
+import androidx.compose.material.icons.outlined.*
+import androidx.compose.ui.draw.shadow
+import androidx.compose.material3.Icon
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(b: Bundle?) {
+        installSplashScreen(); super.onCreate(b); enableEdgeToEdge()
+        val staat = app(this).staat
+        if (b == null) staat.openUri(intent?.data)
+        lifecycleScope.launch { repeatOnLifecycle(Lifecycle.State.STARTED) { launch { kijkVersie(this@MainActivity) }; staat.locatie(false) } }
+        setContent {
+            val s by staat.opslag.stand.collectAsStateWithLifecycle()
+            RoutevrijThema(s.weergave) {
+                val donker = K.donker
+                SideEffect { WindowCompat.getInsetsController(window, window.decorView).apply { isAppearanceLightStatusBars = !donker; isAppearanceLightNavigationBars = !donker } }
+                Hoofd(staat, s)
+            }
+        }
+    }
+    override fun onNewIntent(i: Intent) { super.onNewIntent(i); setIntent(i); app(this).staat.openUri(i.data) }
+}
+
+@Composable fun Hoofd(staat: Staat, s: Stand, ritKaart: (@Composable (Modifier, IntArray, Int, (Boolean) -> Unit) -> Unit)? = null, kaart: @Composable (Modifier) -> Unit = { BeginKaart(staat, it) }) {
+    Box(Modifier.fillMaxSize().background(K.grond)) {
+        if (!s.welkomKlaar) Welkom { staat.opslag.wijzig { it.copy(welkomKlaar = true) }; staat.locatie(true) }
+        else {
+            // tijdens een rit staat de grote kaart van de rit in beeld: dan niet nog een kaart eronder laten draaien
+            if (staat.rit.bezig) { if (ritKaart != null) RitScherm(staat, s, ritKaart) else RitScherm(staat, s) } else BeginScherm(staat, kaart)
+            if (staat.instellingen) InstellingenScherm(staat, s) { staat.instellingen = false }
+            if (staat.privacy) PrivacyScherm(staat) { staat.privacy = false }
+            NaviLagen(staat)
+        }
+    }
+}
+
+/** De kaart met onderaan waar je heen wilt. */
+@Composable fun BeginScherm(staat: Staat, kaart: @Composable (Modifier) -> Unit) { val navi = staat.navi; val rit = staat.rit
+    val vraag = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { staat.locatie(true) }
+    Box(Modifier.fillMaxSize()) {
+        kaart(Modifier.fillMaxSize())
+        Column(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(14.dp, 10.dp), Arrangement.spacedBy(10.dp)) {
+            GlasKnop(Icons.Outlined.Settings, "Instellingen") { staat.instellingen = true }
+            GlasKnop(Icons.Outlined.NearMe, "Naar mijn locatie") { if (staat.magLocatie()) staat.locatie(true) else vraag.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
+            GlasKnop(Icons.Outlined.Campaign, "Melden") { staat.meldt = true }
+        }
+        Column(Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth().shadow(18.dp, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(K.grond, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(K.vlak).clickable(role = Role.Button) { staat.naviZoek = true }.heightIn(min = 60.dp).padding(horizontal = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Search, null, tint = K.accent); Text("Waar wil je heen?", fontWeight = FontWeight.Bold, fontSize = 19.sp) }
+            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
+                Tegel(Icons.Outlined.Home, "Thuis", navi.thuis != null, Modifier.weight(1f)) { navi.thuis?.let { rit.begin(it) } ?: run { staat.eigen = Staat.THUIS } }
+                Tegel(Icons.Outlined.WorkOutline, "Werk", navi.werk != null, Modifier.weight(1f)) { navi.werk?.let { rit.begin(it) } ?: run { staat.eigen = Staat.WERK } }
+                Tegel(Icons.Outlined.Explore, "Meerijden", true, Modifier.weight(1.15f)) { rit.meerijden() }
+            }
+            if (navi.auto != null) Vlak(ruimte = 4.dp) { Regel(Icons.AutoMirrored.Outlined.DirectionsWalk, "Loop terug naar je auto") { rit.loopNaarAuto() } }
+            (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).take(if (navi.auto != null) 1 else 2).takeIf { it.isNotEmpty() }?.let { l -> Vlak(ruimte = 4.dp) { l.forEach { p -> Regel(if (navi.isFavoriet(p)) Icons.Outlined.StarBorder else Icons.Outlined.History, p.naam) { rit.begin(p) } } } }
+        }
+    }
+}
+@Composable private fun Tegel(icoon: androidx.compose.ui.graphics.vector.ImageVector, t: String, vol: Boolean, m: Modifier, klik: () -> Unit) { val vlak = if (!vol) K.vlak else if (K.donker) Limoen else Paars; val voor = if (!vol) K.tekst else if (K.donker) Inkt else Color.White
+    Column(m.fillMaxHeight().heightIn(min = 76.dp).clip(RoundedCornerShape(20.dp)).background(vlak).clickable(role = Role.Button, onClick = klik).padding(14.dp, 12.dp), Arrangement.spacedBy(6.dp)) { Icon(if (vol) icoon else Icons.Outlined.Add, null, Modifier.size(24.dp), if (vol) voor else K.accent); Text(t, color = voor, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1) } }
+
+/** Wat bij navigatie boven elk scherm kan komen: instellingen, bestemming kiezen, melden en vragen. */
+@Composable fun BoxScope.NaviLagen(staat: Staat) { val rit = staat.rit; val navi = staat.navi
+    if (staat.naviPagina) NaviPagina(staat) { staat.naviPagina = false }
+    if (staat.naviZoek) NaviZoek(staat) { staat.naviZoek = false }
+    staat.eigen?.let { w -> EigenPlekBlad(staat, w) { staat.eigen = null } }
+    if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud { staat.meldt = false; rit.meld(it) } }
+    if (!rit.bezig || staat.naviPagina) rit.bericht?.let { Bericht(it, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp, 0.dp, 20.dp, 24.dp)) }
+    staat.wacht?.let { o -> androidx.compose.material3.AlertDialog({ staat.wacht = null }, { androidx.compose.material3.TextButton({ staat.voer(o) }) { Text("Stop en ga verder", fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton({ staat.wacht = null }) { Text("Blijf rijden") } },
+        title = { Groot("Je bent al onderweg", maat = 24) }, text = { Text("Je rijdt naar ${rit.doel?.naam.orEmpty()}. Wil je die rit stoppen?") }, containerColor = K.vlak) }
+    var bewaard by remember { mutableStateOf(navi.rit.takeIf { !rit.bezig }) }      // draait het scherm onderweg, dan is dit de rit van nu
+    bewaard?.takeIf { !rit.bezig }?.let { b -> val weg = { bewaard = null; navi.bewaarRit(null) }
+        if (!b.geldig(System.currentTimeMillis())) SideEffect { weg() }
+        else androidx.compose.material3.AlertDialog(weg, { androidx.compose.material3.TextButton({ bewaard = null; rit.verder(b) }) { Text("Verder", fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton(weg) { Text("Nee") } },
+            title = { Groot("Verder met je rit naar ${b.doel.naam}?", maat = 24) }, text = if (b.via.isEmpty()) null else ({ Text("Met ${b.via.size} ${if (b.via.size == 1) "stop" else "stops"} onderweg.") }), containerColor = K.vlak) }
+}
+
+@Composable fun Welkom(klaar: () -> Unit) {
+    val pager = rememberPagerState { 3 }; val scope = rememberCoroutineScope()
+    val vraag = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { klaar() }
+    Column(Modifier.fillMaxSize().systemBarsPadding().padding(24.dp)) {
+        HorizontalPager(pager, Modifier.weight(1f)) { i ->
+            Column(Modifier.fillMaxSize(), Arrangement.spacedBy(18.dp, Alignment.CenterVertically)) {
+                WelkomBeeld(i, Modifier.fillMaxWidth().weight(1f, false).heightIn(max = 340.dp).fillMaxHeight().clip(RoundedCornerShape(32.dp)))
+                Groot(listOf("Navigeren zonder volger", "Zie wat eraan komt", "Jouw ritten blijven van jou")[i], maat = 34)
+                Text(listOf("Geen account, geen reclame en niemand die meekijkt waar je heen gaat.", "Afslagen met stem en rijstroken, live files in Nederland, Duitsland en Vlaanderen, ook in de auto op het scherm.",
+                    "Thuis, werk en je ritten staan alleen op deze telefoon. Je locatie is nodig om je de weg te wijzen.")[i], color = K.grijs, fontSize = 18.sp, lineHeight = 26.sp)
+            }
+        }
+        Row(Modifier.padding(vertical = 20.dp).align(Alignment.CenterHorizontally), Arrangement.spacedBy(8.dp)) { repeat(3) { Box(Modifier.size(if (it == pager.currentPage) 22.dp else 8.dp, 8.dp).clip(CircleShape).background(if (it == pager.currentPage) K.accent else K.lijn)) } }
+        Knop(if (pager.currentPage < 2) "Verder" else "Gebruik mijn locatie", Modifier.fillMaxWidth()) {
+            if (pager.currentPage < 2) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } else vraag.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+        }
+        Text(if (pager.currentPage < 2) "Overslaan" else "Nu niet", Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = klaar).padding(14.dp), K.grijs, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+    }
+}
+/** De pijl uit het icoon, op weg: het spoor achter hem vervaagt. */
+@Composable private fun WelkomBeeld(i: Int, m: Modifier) { val vlak = if (i == 1) K.bezetVlak else K.vrijVlak; val pijl = if (K.donker) Color(0xFFB9A2F5) else Paars; val stip = if (i == 1) Oranje else if (K.donker) Limoen else Paars
+    androidx.compose.foundation.Canvas(m.background(vlak)) { val u = size.height / 340f; val x = size.width * listOf(.5f, .56f, .44f)[i]
+        fun p(dx: Float, dy: Float) = androidx.compose.ui.geometry.Offset(x + dx * u, 128 * u + dy * u)
+        repeat(3) { n -> drawCircle(stip.copy(alpha = listOf(1f, .55f, .28f)[n]), listOf(15f, 11f, 7f)[n] * u, p(listOf(0f, -26f, 26f)[i] * (n + 1) * .5f, 62f + n * 38f)) }
+        val pad = androidx.compose.ui.graphics.Path().apply { p(0f, -96f).let { moveTo(it.x, it.y) }; p(74f, 40f).let { lineTo(it.x, it.y) }; p(0f, 18f).let { lineTo(it.x, it.y) }; p(-74f, 40f).let { lineTo(it.x, it.y) }; close() }
+        drawPath(pad, pijl); drawPath(pad, pijl, style = androidx.compose.ui.graphics.drawscope.Stroke(18 * u, join = androidx.compose.ui.graphics.StrokeJoin.Round)) } }
+
+/** Rustige kaart zonder rit. Volgt je niet: hij springt alleen naar je toe als je erom vraagt. */
+@Composable fun BeginKaart(staat: Staat, m: Modifier) { val c = LocalContext.current; val donker = K.donker; val dpi = androidx.compose.ui.platform.LocalDensity.current.density
+    var kaart by remember(donker) { mutableStateOf<org.maplibre.android.maps.MapLibreMap?>(null) }; var stijl by remember(donker) { mutableStateOf<org.maplibre.android.maps.Style?>(null) }
+    val v = remember(donker) { val h = staat.hier; org.maplibre.android.MapLibre.getInstance(c.applicationContext)
+        org.maplibre.android.maps.MapView(c, org.maplibre.android.maps.MapLibreMapOptions.createFromAttributes(c).textureMode(true).logoEnabled(false).compassEnabled(false).camera(org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(h?.first ?: 51.6, h?.second ?: 5.6)).zoom(if (h == null) 6.3 else 14.5).build())).apply { onCreate(null); onStart(); onResume()
+            getMapAsync { k -> k.uiSettings.isTiltGesturesEnabled = false; k.uiSettings.attributionGravity = android.view.Gravity.TOP or android.view.Gravity.START; k.uiSettings.setAttributionMargins((14 * dpi).toInt(), (48 * dpi).toInt(), 0, 0); kaart = k
+                k.setStyle(if (donker) "https://tiles.openfreemap.org/styles/dark" else "https://tiles.openfreemap.org/styles/liberty") { s -> s.addSource(org.maplibre.android.style.sources.GeoJsonSource("ik")); s.addImage("ik", RitBeeld.icoon("stip", (44 * dpi).toInt()))
+                    s.addLayer(org.maplibre.android.style.layers.SymbolLayer("l_ik", "ik").withProperties(org.maplibre.android.style.layers.PropertyFactory.iconImage("ik"), org.maplibre.android.style.layers.PropertyFactory.iconAllowOverlap(true))); stijl = s } } } }
+    DisposableEffect(v) { onDispose { v.onPause(); v.onStop(); v.onDestroy() } }
+    LaunchedEffect(stijl, staat.hier) { val h = staat.hier; if (h != null) stijl?.getSourceAs<org.maplibre.android.style.sources.GeoJsonSource>("ik")?.setGeoJson(org.maplibre.geojson.Point.fromLngLat(h.second, h.first)) }
+    LaunchedEffect(kaart, staat.naarMij) { val h = staat.hier; if (h != null && staat.naarMij > 0) kaart?.animateCamera(org.maplibre.android.camera.CameraUpdateFactory.newCameraPosition(org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(h.first, h.second)).zoom(15.0).padding(0.0, 0.0, 0.0, 220.0 * dpi).build()), 700) }
+    androidx.compose.ui.viewinterop.AndroidView({ v }, m) }

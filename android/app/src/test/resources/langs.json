@@ -1,0 +1,144 @@
+{
+    "plekken": [
+        {
+            "naam": "De Eetkamer",
+            "lat": 52.21052,
+            "lon": 5.96727,
+            "op": 240,
+            "m": 108
+        },
+        {
+            "naam": "Rustpunt De Paddenpoel",
+            "lat": 52.18999,
+            "lon": 5.68627,
+            "op": 21777,
+            "m": 104
+        },
+        {
+            "naam": "Rustpunt Costa del Zeumeren",
+            "lat": 52.17504,
+            "lon": 5.62881,
+            "op": 26113,
+            "m": 366
+        },
+        {
+            "naam": "Rustpunt d'ouwe Schuur",
+            "lat": 52.16537,
+            "lon": 5.50395,
+            "op": 34824,
+            "m": 205
+        },
+        {
+            "naam": "Starbucks",
+            "lat": 52.16291,
+            "lon": 5.4243,
+            "op": 42327,
+            "m": 269
+        },
+        {
+            "naam": "RustPunt De Spindelaar",
+            "lat": 52.14449,
+            "lon": 5.40618,
+            "op": 44708,
+            "m": 198
+        },
+        {
+            "naam": "Café de Zotte",
+            "lat": 52.10029,
+            "lon": 5.22219,
+            "op": 58560,
+            "m": 311
+        },
+        {
+            "naam": "Sportcafé Olympos",
+            "lat": 52.09115,
+            "lon": 5.17485,
+            "op": 62209,
+            "m": 189
+        },
+        {
+            "naam": "SVDU",
+            "lat": 52.07828,
+            "lon": 5.15667,
+            "op": 65271,
+            "m": 139
+        },
+        {
+            "naam": "Starbucks",
+            "lat": 52.02882,
+            "lon": 5.08248,
+            "op": 76949,
+            "m": 98
+        },
+        {
+            "naam": "Boerderijcafé Koppelsteede",
+            "lat": 52.05694,
+            "lon": 5.13792,
+            "op": 87808,
+            "m": 334
+        },
+        {
+            "naam": "Grand Café Living",
+            "lat": 52.08508,
+            "lon": 5.16729,
+            "op": 92397,
+            "m": 332
+        },
+        {
+            "naam": "Terra Moto",
+            "lat": 52.09543,
+            "lon": 5.13109,
+            "op": 96517,
+            "m": 6
+        },
+        {
+            "naam": "Bagels & Beans",
+            "lat": 52.09531,
+            "lon": 5.12915,
+            "op": 96652,
+            "m": 12
+        },
+        {
+            "naam": "Pampalini",
+            "lat": 52.09521,
+            "lon": 5.12424,
+            "op": 96994,
+            "m": 9
+        },
+        {
+            "naam": "Bakkerswinkel Utrecht",
+            "lat": 52.09527,
+            "lon": 5.12364,
+            "op": 97034,
+            "m": 10
+        },
+        {
+            "naam": "De Ontdekking",
+            "lat": 52.09524,
+            "lon": 5.12322,
+            "op": 97063,
+            "m": 10
+        },
+        {
+            "naam": "The Village Coffee & Music",
+            "lat": 52.09495,
+            "lon": 5.12018,
+            "op": 97270,
+            "m": 9
+        },
+        {
+            "naam": "The Happiness Cafe",
+            "lat": 52.09428,
+            "lon": 5.11909,
+            "op": 97374,
+            "m": 11
+        },
+        {
+            "naam": "Anne&Max",
+            "lat": 52.09156,
+            "lon": 5.12249,
+            "op": 97837,
+            "m": 9
+        }
+    ]
+}

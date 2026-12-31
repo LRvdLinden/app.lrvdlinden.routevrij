@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snel_huis">Maison</string>
+    <string name="snel_huis_lang">Aller à la maison</string>
+    <string name="snel_meerijden">Suivi libre</string>
+    <string name="snel_meerijden_lang">Rouler sans itinéraire</string>
+    <string name="snel_auto">Vers ma voiture</string>
+    <string name="snel_auto_lang">Retourner à la voiture</string>
+</resources>

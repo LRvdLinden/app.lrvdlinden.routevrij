@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="snel_huis">Naar huis</string>
+    <string name="snel_huis_lang">Navigeer naar huis</string>
+    <string name="snel_meerijden">Meerijden</string>
+    <string name="snel_meerijden_lang">Meerijden zonder route</string>
+    <string name="snel_auto">Naar mijn auto</string>
+    <string name="snel_auto_lang">Loop terug naar auto</string>
+</resources>
