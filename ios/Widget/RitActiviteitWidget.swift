@@ -152,7 +152,7 @@ private struct Onder: View {
             }
         }
     }
-    private func knop(_ i: some AppIntent, _ icoon: String, _ uitleg: LocalizedStringKey, _ vlak: Color, _ voor: Color) -> some View {
+    private func knop(_ i: some AppIntent, _ icoon: String, _ uitleg: String, _ vlak: Color, _ voor: Color) -> some View {
         Button(intent: i) { Image(systemName: icoon).font(.subheadline.bold()).foregroundStyle(voor).frame(width: 48, height: 36).background(vlak, in: Capsule()) }
             .buttonStyle(.plain).accessibilityLabel(uitleg)
     }

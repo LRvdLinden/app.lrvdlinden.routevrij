@@ -17,7 +17,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
     private var versie = -1, verkeerVersie = -1, bochtStap = -1, keuze = -1, overzichtGezet = false, actief = true
 
     private var halten: [String] = [], stijl = "", lichten: [Double] = [], meeVersie = -1, icoon: RitIcoon?
-    private var haltenNu: [String] { rit.haltenInBeeld.map(\.id) }
+    private var haltenNu: [String] { rit.halten.map(\.id) }
     /// Alles uit de instellingen dat bepaalt wat er getekend wordt.
     private var stijlNu: String { let i = NaviInstellingen.shared; return [i.files, i.ongevallen, i.wegwerk, i.bruggen, i.flits, i.anderen].map { $0 ? "1" : "0" }.joined() }
 

@@ -1,0 +1,99 @@
+# Start de app in de simulator met voorbeeldgegevens (ios/App/Kern/Demo.swift), controleert dat hij blijft draaien en maakt
+# schermafbeeldingen voor de App Store. De beelden komen op de aparte branch "schermen", niet op main. Publiceert niets.
+name: Schermen
+
+on:
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Soort Mac (macos-latest of macos-15-intel)
+        default: macos-latest
+      schermen:
+        description: Welke schermen (leeg = allemaal)
+        default: ""
+      toestel:
+        description: Eén toestel (iphone-6.3, iphone-6.1, ipad-13, watch of watch-ultra); de beelden komen dan op branch schermen-<toestel>
+        default: ""
+      taal:
+        description: Taal (nl, de, fr of en)
+        default: nl
+      snel:
+        description: Alleen de iPhone 6,3 inch
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: schermen-${{ inputs.taal }}-${{ inputs.toestel || inputs.mac || 'macos-latest' }}
+  cancel-in-progress: true
+
+jobs:
+  schermen:
+    runs-on: ${{ inputs.mac || 'macos-latest' }}
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nieuwste Xcode
+        run: |
+          sudo xcode-select -s "$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)"
+          xcodebuild -version
+      - name: Bouwen
+        working-directory: ios
+        run: |
+          for s in "Routevrij|iOS" "RoutevrijWatch|watchOS"; do
+            xcodebuild -project Routevrij.xcodeproj -scheme "${s%|*}" -destination "generic/platform=${s#*|} Simulator" -configuration Debug \
+              -derivedDataPath "$RUNNER_TEMP/dd" CODE_SIGNING_ALLOWED=NO build > "$RUNNER_TEMP/b.log" 2>&1 || { grep -E "error:" "$RUNNER_TEMP/b.log" | sort -u | head -30; exit 1; }
+          done
+          find "$RUNNER_TEMP/dd/Build/Products" -maxdepth 2 -name "*.app"
+          plutil -p "$(find "$RUNNER_TEMP/dd/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name 'Routevrij.app')/Info.plist" | grep -E "CFBundleName|CFBundleDisplayName|ShortVersion|CFBundleVersion"
+      - name: Schermen vastleggen
+        run: |
+          set +e
+          case "${{ inputs.taal }}" in de) LOC=de_DE;; fr) LOC=fr_BE;; en) LOC=en_GB;; *) LOC=nl_NL;; esac
+          mkdir -p uit; log=uit/verslag.txt
+          xcrun simctl list devicetypes > "$RUNNER_TEMP/types.txt"; xcrun simctl list runtimes > "$RUNNER_TEMP/rt.txt"; cat "$RUNNER_TEMP/rt.txt" | tee "$log"
+          type() { grep -E "$1" "$RUNNER_TEMP/types.txt" | tail -1 | sed -E 's/.*\((com\.apple[^)]*)\).*/\1/'; }
+          rt() { grep "^$1 " "$RUNNER_TEMP/rt.txt" | grep -v unavailable | tail -1 | grep -oE "com\.apple\.CoreSimulator\.SimRuntime[^ ]*"; }
+          neem() { # map, type, runtime, app, bundle, schermen
+            [ -n "${{ inputs.toestel }}" ] && [ "$1" != "${{ inputs.toestel }}" ] && return
+            local id; id=$(xcrun simctl create "$1" "$2" "$3") || { echo "$1: geen simulator ($2)" >> "$log"; return; }
+            mkdir -p "uit/$1"; xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl spawn "$id" defaults write -g AppleLanguages -array ${{ inputs.taal }}; xcrun simctl spawn "$id" defaults write -g AppleLocale $LOC   # statusbalk ook Nederlands
+            xcrun simctl shutdown "$id"; xcrun simctl boot "$id"; xcrun simctl bootstatus "$id" -b > /dev/null
+            xcrun simctl status_bar "$id" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3 2> /dev/null
+            xcrun simctl install "$id" "$4"; xcrun simctl privacy "$id" grant location "$5" 2> /dev/null; xcrun simctl location "$id" set 52.2138,5.9545 2> /dev/null
+            for s in $6; do
+              for licht in light dark; do
+                n=${s%%+*}; case "$s" in *+donker*) [ "$licht" = light ] && continue;; *) [ "$licht" = dark ] && continue;; esac
+                case "$s" in *+groot*) xcrun simctl ui "$id" content_size accessibility-large;; *) xcrun simctl ui "$id" content_size large;; esac 2> /dev/null
+                xcrun simctl ui "$id" appearance "$licht" 2> /dev/null
+                xcrun simctl terminate "$id" "$5" 2> /dev/null
+                pid=$(xcrun simctl launch "$id" "$5" -scherm "$n" -AppleLanguages "(${{ inputs.taal }})" -AppleLocale $LOC | awk '{print $2}')
+                sleep 11
+                kill -0 "$pid" 2> /dev/null && st=draait || st=GECRASHT
+                echo "$1 $s $licht: $st" >> "$log"
+                xcrun simctl io "$id" screenshot "uit/$1/$s-$licht.png" > /dev/null 2>&1
+              done
+            done
+            xcrun simctl shutdown "$id"
+          }
+          P="$RUNNER_TEMP/dd/Build/Products"; APP="$P/Debug-iphonesimulator/Routevrij.app"; W="$(find "$P/Debug-watchsimulator" -maxdepth 1 -name '*.app' | head -1)"
+          I=$(rt iOS); O=$(rt watchOS); B=app.lrvdlinden.routevrij; S="${{ inputs.schermen }}"; S="${S:-begin welkom navi navifile navirijstrook navibestemming navikeuze naviklaar navimelden navimee instellingen privacy naviinst navi+donker begin+groot navi+groot}"
+          # naam+donker of naam+groot maakt een variant; het woord klein zet er een iPhone SE bij
+          case " $S " in *" klein "*) S="$(echo " $S " | sed 's/ klein / /')"; neem iphone-se "$(type '^iPhone SE \(3rd')" "$I" "$APP" $B "$S";; esac
+          neem iphone-6.3 "$(type '^iPhone 1[67] Pro \(')" "$I" "$APP" $B "$S"
+          if [ "${{ inputs.snel }}" != true ]; then
+          neem iphone-6.1 "$(type '^iPhone 1(5|6) \(')" "$I" "$APP" $B "$S"
+          neem ipad-13 "$(type '^iPad Pro 13-inch')" "$I" "$APP" $B "$S"
+          neem watch "$(type '^Apple Watch Series 1[01] \(46mm\)')" "$O" "$W" $B.watchkitapp "rit ritstrook ritwaarschuwing ritrest ritlijst ritpauze riter ritstart ritoud"
+          neem watch-ultra "$(type '^Apple Watch Ultra [23]')" "$O" "$W" $B.watchkitapp "rit ritstrook ritwaarschuwing ritrest ritlijst ritpauze riter ritstart ritoud"
+          fi
+          find ~/Library/Logs/DiagnosticReports -name "Routevrij*" -newer "$RUNNER_TEMP/rt.txt" -exec sh -c 'head -c 6000 "$1" > "uit/crash-$(basename "$1").txt"' _ {} \; 2> /dev/null
+          cat "$log"; for f in uit/*/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{print $2}' | xargs)"; done | tee -a "$log"
+      - name: Beelden op branch schermen zetten
+        run: |
+          cd uit; git init -q -b schermen; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "Schermafbeeldingen uit de simulator"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "schermen:refs/heads/schermen-${{ inputs.taal }}${{ inputs.toestel && format('-{0}', inputs.toestel) }}"
