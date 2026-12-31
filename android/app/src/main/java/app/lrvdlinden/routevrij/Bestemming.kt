@@ -132,7 +132,7 @@ fun garageOnder(g: Garage) = listOfNotNull(if (g.open == false) tr("Nu dicht") e
     var kiest by remember { mutableStateOf(false) }; val z = java.time.ZoneId.systemDefault()
     Groot(tr("Wanneer vertrek je?"), maat = 28)
     fun om(aankomst: Boolean) = Vertrek(aankomst, nu?.om ?: ((System.currentTimeMillis() / 900_000 + 5) * 900_000 + if (aankomst) reis * 1000L else 0))
-    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pil(tr("Nu"), nu == null, Modifier.weight(.7f)) { zet(null) }; Pil(tr("Vertrek om"), nu?.aankomst == false, Modifier.weight(1f)) { zet(om(false)) }; Pil(tr("Aankomst om"), nu?.aankomst == true, Modifier.weight(1.1f)) { zet(om(true)) } }
+    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pil(tr("Nu"), nu == null, Modifier.weight(1f)) { zet(null) }; Pil(tr("Vertrek om"), nu?.aankomst == false, Modifier.weight(1f)) { zet(om(false)) }; Pil(tr("Aankomst om"), nu?.aankomst == true, Modifier.weight(1f)) { zet(om(true)) } }
     if (nu != null) {
         Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(K.vlak).clickable(role = Role.Button, onClickLabel = tr("Kies een tijd")) { kiest = true }.padding(18.dp, 12.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Klein(if (nu.aankomst) tr("Aankomst") else tr("Vertrek")); Groot(klokTijd(nu.om), maat = 34) }; Icon(Icons.Outlined.Schedule, null, tint = K.accent) }
         Text(vertrekTekst(nu, reis), fontWeight = FontWeight.Bold, fontSize = 18.sp); Klein(tr("Een schatting met het verkeer van nu, %1 onderweg.", NaviTekst.duur(reis)))

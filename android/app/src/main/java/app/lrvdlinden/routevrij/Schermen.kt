@@ -75,7 +75,7 @@ import java.time.Year
     }
     Groot(tr("Weergave"), maat = 22)
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { listOf("system" to tr("Automatisch"), "light" to tr("Licht"), "dark" to tr("Donker")).forEach { (w, t) -> Pil(t, s.weergave == w, Modifier.weight(1f)) { staat.opslag.wijzig { it.copy(weergave = w) } } } }
-    if (Build.VERSION.SDK_INT >= 33) Vlak(ruimte = 6.dp) { Regel(Icons.Outlined.Language, tr("Taal"), "Nederlands, Deutsch, Français of English") { runCatching { c.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.parse("package:${c.packageName}"))) } } }
+    if (Build.VERSION.SDK_INT >= 33) Vlak(ruimte = 6.dp) { Regel(Icons.Outlined.Language, tr("Taal"), "Nederlands, Deutsch, Français, English") { runCatching { c.startActivity(Intent(Settings.ACTION_APP_LOCALE_SETTINGS, Uri.parse("package:${c.packageName}"))) } } }
     Groot(tr("Over Routevrij"), maat = 22)
     Vlak(ruimte = 6.dp) {
         Regel(Icons.Outlined.PrivacyTip, tr("Privacyverklaring")) { web("${Net.SITE}/${webTaal()}privacy/") }

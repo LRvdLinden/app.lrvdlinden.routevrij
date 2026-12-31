@@ -105,7 +105,7 @@ object NaviTekst {
     }
     fun kruis(l: List<String>): String { val x = l.indices.filter { l[it] == "x" }
         return when { x.size == l.size -> tr("Alle rijstroken dicht"); x == listOf(l.size - 1) -> tr("Rechterrijstrook dicht"); x == listOf(0) -> tr("Linkerrijstrook dicht"); x.size == 1 -> tr("Rijstrook %1 dicht", x[0] + 1); else -> tr("%1 rijstroken dicht", x.size) } }
-    fun melding(m: NaviMelding): String = if (m.soort == "kruis" && m.stroken != null) kruis(m.stroken) else if (m.soort == "file" && m.lengte > 0) tr("%1 over %2", m.tekst, afstand(m.lengte.toDouble())) else m.tekst
+    fun melding(m: NaviMelding): String = if (m.soort == "kruis" && m.stroken != null) kruis(m.stroken) else if (m.soort == "file" && m.lengte > 0) tr("%1, %2 lang", m.tekst, afstand(m.lengte.toDouble())) else m.tekst
     /** Achter "Over 800 meter," bij aankomst en stops. */
     fun straks(s: NaviStap) = when (s.soort) { "aankomst" -> tr("ben je er"); "stop" -> tr("ben je bij je tussenstop"); else -> null }
     fun flits(soort: String) = when (soort) { "roodlicht" -> tr("Roodlichtcamera"); "traject" -> tr("Trajectcontrole"); "flitser" -> tr("Snelheidscontrole"); else -> tr("Flitspaal") }

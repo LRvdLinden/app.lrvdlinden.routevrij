@@ -49,6 +49,11 @@
 "fr": "%1 dans %2",
 "en": "%1 in %2"
 },
+"%1, %2 lang": {
+"de": "%1 auf %2",
+"fr": "%1 sur %2",
+"en": "%1 for %2"
+},
 "Maximumsnelheid %1": {
 "de": "Tempolimit %1",
 "fr": "Vitesse maximale %1",

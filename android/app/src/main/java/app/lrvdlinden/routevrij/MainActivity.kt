@@ -1,5 +1,6 @@
 package app.lrvdlinden.routevrij
 
+import androidx.compose.ui.platform.LocalDensity
 import android.Manifest
 import android.content.Intent
 import android.os.Build
@@ -89,11 +90,13 @@ class MainActivity : ComponentActivity() {
         }
         Column(Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth().shadow(18.dp, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(K.grond, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(K.vlak).clickable(role = Role.Button) { staat.naviZoek = true }.heightIn(min = 60.dp).padding(horizontal = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Search, null, tint = K.accent); Text(tr("Waar wil je heen?"), fontWeight = FontWeight.Bold, fontSize = 19.sp) }
-            Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
+            val thuisEnWerk: @Composable RowScope.() -> Unit = {
                 Tegel(Icons.Outlined.Home, tr("Thuis"), navi.thuis != null, Modifier.weight(1f)) { navi.thuis?.let { rit.begin(it) } ?: run { staat.eigen = Staat.THUIS } }
                 Tegel(Icons.Outlined.WorkOutline, tr("Werk"), navi.werk != null, Modifier.weight(1f)) { navi.werk?.let { rit.begin(it) } ?: run { staat.eigen = Staat.WERK } }
-                Tegel(Icons.Outlined.Explore, tr("Meerijden"), true, Modifier.weight(1.15f)) { rit.meerijden() }
             }
+            val mee: @Composable (Modifier) -> Unit = { m -> Tegel(Icons.Outlined.Explore, tr("Meerijden"), true, m) { rit.meerijden() } }
+            if (LocalDensity.current.fontScale > 1.25f) { Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) { thuisEnWerk() }; Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max)) { mee(Modifier.weight(1f)) } }      // grote letters: het derde woord krijgt een eigen regel
+            else Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) { thuisEnWerk(); mee(Modifier.weight(1.15f)) }
             if (navi.auto != null) Vlak(ruimte = 4.dp) { Regel(Icons.AutoMirrored.Outlined.DirectionsWalk, tr("Loop terug naar je auto")) { rit.loopNaarAuto() } }
             (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).take(if (navi.auto != null) 1 else 2).takeIf { it.isNotEmpty() }?.let { l -> Vlak(ruimte = 4.dp) { l.forEach { p -> Regel(if (navi.isFavoriet(p)) Icons.Outlined.StarBorder else Icons.Outlined.History, p.naam) { rit.begin(p) } } } }
         }

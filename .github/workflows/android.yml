@@ -1,0 +1,134 @@
+# Bouwt de Android-app (altijd met dezelfde sleutel ondertekend) en maakt een kant-en-klare website-ZIP waar de APK al in zit.
+# Er wordt niets online gezet: download het artifact "Routevrij-website-…" en upload de inhoud van de map web/ zelf.
+#
+# Versie: android/version.properties (versionName bepaalt Léon, versionCode gaat per uitgave omhoog).
+# Sleutel: secrets ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD en variabele
+# ANDROID_CERT_SHA256, gezet door de workflow "Android signing" in LRvdLinden/app.lrvdlinden.secrets.
+name: Android
+
+on:
+  workflow_dispatch:
+    inputs:
+      notes_nl:
+        description: Wat is nieuw
+        required: false
+        default: "De eerste versie van Routevrij: navigeren met stem, rijstroken en live verkeer, zonder account en zonder volgers."
+  push:
+    branches: [main]
+    paths: ["android/**", "talen/**", ".github/workflows/android.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Tests   # opnieuw proberen: het downloaden van testonderdelen (Maven) loopt soms vast
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          for poging in 1 2 3; do
+            ./gradlew --no-daemon testDebugUnitTest > "$RUNNER_TEMP/test.log" 2>&1 && { tail -5 "$RUNNER_TEMP/test.log"; exit 0; }
+            grep -E "^e: |FAILED|Exception|status code|Could not" "$RUNNER_TEMP/test.log" | head -8 | sed 's/^/::warning::/'
+            sleep $((poging * 40))
+          done
+          echo "::error::Tests mislukt na 3 pogingen"; exit 1
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Versie
+        id: v
+        run: |
+          name=$(sed -n 's/^versionName=//p' android/version.properties | tr -d '[:space:]')
+          code=$(sed -n 's/^versionCode=//p' android/version.properties | tr -d '[:space:]')
+          [ -n "$name" ] && [ -n "$code" ] || { echo "::error::versionName of versionCode ontbreekt"; exit 1; }
+          echo "name=$name" >> "$GITHUB_OUTPUT"; echo "code=$code" >> "$GITHUB_OUTPUT"
+
+      - name: Sleutel klaarzetten
+        id: sleutel
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "::warning::Geen sleutel in deze repo: alleen testen en compileren, geen APK. Start eerst 'Android signing' in app.lrvdlinden.secrets."
+            echo "er=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/release.jks"
+          echo "er=true" >> "$GITHUB_OUTPUT"
+
+      - name: Bouwen
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_FILE: ${{ steps.sleutel.outputs.er == 'true' && format('{0}/release.jks', runner.temp) || '' }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          for poging in 1 2 3; do
+            ./gradlew --no-daemon assembleRelease > "$RUNNER_TEMP/bouw.log" 2>&1 && { tail -5 "$RUNNER_TEMP/bouw.log"; exit 0; }
+            grep -E "^e: |What went wrong|> |status code" "$RUNNER_TEMP/bouw.log" | grep -v "> Task" | head -8 | sed 's/^/::warning::/'
+            sleep $((poging * 40))
+          done
+          echo "::error::Bouwen mislukt na 3 pogingen"; exit 1
+
+      - name: Handtekening controleren
+        if: steps.sleutel.outputs.er == 'true'
+        env:
+          VERWACHT: ${{ vars.ANDROID_CERT_SHA256 }}
+        run: |
+          apk=android/app/build/outputs/apk/release/app-release.apk
+          signer=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)/apksigner
+          "$signer" verify --print-certs "$apk" > "$RUNNER_TEMP/certs.txt"
+          norm() { tr -d ':[:space:]' | tr 'A-F' 'a-f'; }
+          sha=$(sed -n 's/.*certificate SHA-256 digest: //p' "$RUNNER_TEMP/certs.txt" | head -1 | norm)
+          echo "Certificaat SHA-256: $sha"
+          if [ -n "$VERWACHT" ] && [ "$sha" != "$(printf '%s' "$VERWACHT" | norm)" ]; then echo "::error::Ondertekend met een andere sleutel dan verwacht"; exit 1; fi
+
+      - name: Website-ZIP maken
+        if: steps.sleutel.outputs.er == 'true'
+        env:
+          NAAM: ${{ steps.v.outputs.name }}
+          CODE: ${{ steps.v.outputs.code }}
+          NIEUW: ${{ inputs.notes_nl || 'De eerste versie van Routevrij: navigeren met stem, rijstroken en live verkeer, zonder account en zonder volgers.' }}
+        run: |
+          mkdir -p uit; cp -r website uit/web
+          cp android/app/build/outputs/apk/release/app-release.apk uit/web/download/routevrij.apk
+          python3 - <<'P'
+          import datetime, hashlib, json, os
+          p = "uit/web/download/routevrij.apk"; b = open(p, "rb").read()
+          boek = json.load(open("talen/talen.json")); eerste = "Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."
+          NIEUW = boek[eerste]      # bij een volgende uitgave: zet de nieuwe zin in talen/talen.txt en hier
+          json.dump({"versionName": os.environ["NAAM"], "versionCode": int(os.environ["CODE"]), "url": "https://routevrij.lrvdlinden.app/download/routevrij.apk",
+                     "size": len(b), "sha256": hashlib.sha256(b).hexdigest(), "published": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                     "notes": {"nl": os.environ["NIEUW"], **NIEUW}}, open("uit/web/download/android.json", "w"), ensure_ascii=False, indent=1)
+          P
+          cat uit/web/download/android.json
+
+      - uses: actions/upload-artifact@v4
+        if: steps.sleutel.outputs.er == 'true'
+        with:
+          name: Routevrij-website-met-APK-${{ steps.v.outputs.name }}-${{ steps.v.outputs.code }}
+          path: uit
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+
+      - name: Sleutel wissen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.jks"

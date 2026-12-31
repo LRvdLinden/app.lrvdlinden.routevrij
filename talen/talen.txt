@@ -8,6 +8,7 @@ Is dit er nog?|Ist das noch da?|C'est toujours là ?|Is this still there?
 Ja|Ja|Oui|Yes
 Nee|Nein|Non|No
 %1 over %2|%1 in %2|%1 dans %2|%1 in %2
+%1, %2 lang|%1 auf %2|%1 sur %2|%1 for %2
 Maximumsnelheid %1|Tempolimit %1|Vitesse maximale %1|Speed limit %1
 Over %1|In %1|Dans %1|In %1
 Trajectcontrole, gemiddeld %1|Abschnittskontrolle, Schnitt %1|Contrôle tronçon, moyenne %1|Average speed check, average %1
