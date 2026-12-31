@@ -1,0 +1,145 @@
+== Runtimes ==
+iOS 26.2 (26.2 - 23C54) - com.apple.CoreSimulator.SimRuntime.iOS-26-2
+iOS 26.4 (26.4.1 - 23E254a) - com.apple.CoreSimulator.SimRuntime.iOS-26-4
+iOS 26.5 (26.5 - 23F77) - com.apple.CoreSimulator.SimRuntime.iOS-26-5
+tvOS 26.2 (26.2 - 23K51) - com.apple.CoreSimulator.SimRuntime.tvOS-26-2
+tvOS 26.4 (26.4 - 23L243a) - com.apple.CoreSimulator.SimRuntime.tvOS-26-4
+tvOS 26.5 (26.5 - 23L470) - com.apple.CoreSimulator.SimRuntime.tvOS-26-5
+watchOS 26.2 (26.2 - 23S303) - com.apple.CoreSimulator.SimRuntime.watchOS-26-2
+watchOS 26.4 (26.4 - 23T240b) - com.apple.CoreSimulator.SimRuntime.watchOS-26-4
+watchOS 26.5 (26.5 - 23T570) - com.apple.CoreSimulator.SimRuntime.watchOS-26-5
+visionOS 26.2 (26.2 - 23N301) - com.apple.CoreSimulator.SimRuntime.xrOS-26-2
+visionOS 26.4 (26.4.1 - 23O249a) - com.apple.CoreSimulator.SimRuntime.xrOS-26-4
+visionOS 26.5 (26.5 - 23O470) - com.apple.CoreSimulator.SimRuntime.xrOS-26-5
+iphone-6.3 begin light: draait
+iphone-6.3 welkom light: draait
+iphone-6.3 navi light: draait
+iphone-6.3 navifile light: draait
+iphone-6.3 navirijstrook light: draait
+iphone-6.3 navibestemming light: draait
+iphone-6.3 navikeuze light: draait
+iphone-6.3 naviklaar light: draait
+iphone-6.3 navimelden light: draait
+iphone-6.3 navimee light: draait
+iphone-6.3 instellingen light: draait
+iphone-6.3 privacy light: draait
+iphone-6.3 naviinst light: draait
+iphone-6.3 navi+donker dark: draait
+iphone-6.3 begin+groot light: draait
+iphone-6.3 navi+groot light: draait
+iphone-6.1 begin light: draait
+iphone-6.1 welkom light: draait
+iphone-6.1 navi light: draait
+iphone-6.1 navifile light: draait
+iphone-6.1 navirijstrook light: draait
+iphone-6.1 navibestemming light: draait
+iphone-6.1 navikeuze light: draait
+iphone-6.1 naviklaar light: draait
+iphone-6.1 navimelden light: draait
+iphone-6.1 navimee light: draait
+iphone-6.1 instellingen light: draait
+iphone-6.1 privacy light: draait
+iphone-6.1 naviinst light: draait
+iphone-6.1 navi+donker dark: draait
+iphone-6.1 begin+groot light: draait
+iphone-6.1 navi+groot light: draait
+ipad-13 begin light: draait
+ipad-13 welkom light: draait
+ipad-13 navi light: draait
+ipad-13 navifile light: draait
+ipad-13 navirijstrook light: draait
+ipad-13 navibestemming light: draait
+ipad-13 navikeuze light: draait
+ipad-13 naviklaar light: draait
+ipad-13 navimelden light: draait
+ipad-13 navimee light: draait
+ipad-13 instellingen light: draait
+ipad-13 privacy light: draait
+ipad-13 naviinst light: draait
+ipad-13 navi+donker dark: draait
+ipad-13 begin+groot light: draait
+ipad-13 navi+groot light: draait
+watch rit light: draait
+watch ritstrook light: draait
+watch ritwaarschuwing light: draait
+watch ritrest light: draait
+watch ritlijst light: draait
+watch ritpauze light: draait
+watch riter light: draait
+watch ritstart light: draait
+watch ritoud light: draait
+watch-ultra rit light: draait
+watch-ultra ritstrook light: draait
+watch-ultra ritwaarschuwing light: draait
+watch-ultra ritrest light: draait
+watch-ultra ritlijst light: draait
+watch-ultra ritpauze light: draait
+watch-ultra riter light: draait
+watch-ultra ritstart light: draait
+watch-ultra ritoud light: draait
+uit/ipad-13/begin-light.png 2064 2752
+uit/ipad-13/begin+groot-light.png 2064 2752
+uit/ipad-13/instellingen-light.png 2064 2752
+uit/ipad-13/navi-light.png 2064 2752
+uit/ipad-13/navi+donker-dark.png 2064 2752
+uit/ipad-13/navi+groot-light.png 2064 2752
+uit/ipad-13/navibestemming-light.png 2064 2752
+uit/ipad-13/navifile-light.png 2064 2752
+uit/ipad-13/naviinst-light.png 2064 2752
+uit/ipad-13/navikeuze-light.png 2064 2752
+uit/ipad-13/naviklaar-light.png 2064 2752
+uit/ipad-13/navimee-light.png 2064 2752
+uit/ipad-13/navimelden-light.png 2064 2752
+uit/ipad-13/navirijstrook-light.png 2064 2752
+uit/ipad-13/privacy-light.png 2064 2752
+uit/ipad-13/welkom-light.png 2064 2752
+uit/iphone-6.1/begin-light.png 1179 2556
+uit/iphone-6.1/begin+groot-light.png 1179 2556
+uit/iphone-6.1/instellingen-light.png 1179 2556
+uit/iphone-6.1/navi-light.png 1179 2556
+uit/iphone-6.1/navi+donker-dark.png 1179 2556
+uit/iphone-6.1/navi+groot-light.png 1179 2556
+uit/iphone-6.1/navibestemming-light.png 1179 2556
+uit/iphone-6.1/navifile-light.png 1179 2556
+uit/iphone-6.1/naviinst-light.png 1179 2556
+uit/iphone-6.1/navikeuze-light.png 1179 2556
+uit/iphone-6.1/naviklaar-light.png 1179 2556
+uit/iphone-6.1/navimee-light.png 1179 2556
+uit/iphone-6.1/navimelden-light.png 1179 2556
+uit/iphone-6.1/navirijstrook-light.png 1179 2556
+uit/iphone-6.1/privacy-light.png 1179 2556
+uit/iphone-6.1/welkom-light.png 1179 2556
+uit/iphone-6.3/begin-light.png 1206 2622
+uit/iphone-6.3/begin+groot-light.png 1206 2622
+uit/iphone-6.3/instellingen-light.png 1206 2622
+uit/iphone-6.3/navi-light.png 1206 2622
+uit/iphone-6.3/navi+donker-dark.png 1206 2622
+uit/iphone-6.3/navi+groot-light.png 1206 2622
+uit/iphone-6.3/navibestemming-light.png 1206 2622
+uit/iphone-6.3/navifile-light.png 1206 2622
+uit/iphone-6.3/naviinst-light.png 1206 2622
+uit/iphone-6.3/navikeuze-light.png 1206 2622
+uit/iphone-6.3/naviklaar-light.png 1206 2622
+uit/iphone-6.3/navimee-light.png 1206 2622
+uit/iphone-6.3/navimelden-light.png 1206 2622
+uit/iphone-6.3/navirijstrook-light.png 1206 2622
+uit/iphone-6.3/privacy-light.png 1206 2622
+uit/iphone-6.3/welkom-light.png 1206 2622
+uit/watch-ultra/rit-light.png 410 502
+uit/watch-ultra/riter-light.png 410 502
+uit/watch-ultra/ritlijst-light.png 410 502
+uit/watch-ultra/ritoud-light.png 410 502
+uit/watch-ultra/ritpauze-light.png 410 502
+uit/watch-ultra/ritrest-light.png 410 502
+uit/watch-ultra/ritstart-light.png 410 502
+uit/watch-ultra/ritstrook-light.png 410 502
+uit/watch-ultra/ritwaarschuwing-light.png 410 502
+uit/watch/rit-light.png 416 496
+uit/watch/riter-light.png 416 496
+uit/watch/ritlijst-light.png 416 496
+uit/watch/ritoud-light.png 416 496
+uit/watch/ritpauze-light.png 416 496
+uit/watch/ritrest-light.png 416 496
+uit/watch/ritstart-light.png 416 496
+uit/watch/ritstrook-light.png 416 496
+uit/watch/ritwaarschuwing-light.png 416 496
