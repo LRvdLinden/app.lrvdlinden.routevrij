@@ -1,0 +1,1804 @@
+{
+ "sourceLanguage": "nl",
+ "strings": {
+  "Plaats": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Plaats"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ort"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Lieu"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Place"
+     }
+    }
+   }
+  },
+  "huis": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "huis"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hause"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "la maison"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "home"
+     }
+    }
+   }
+  },
+  "thuis": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "thuis"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zuhause"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chez moi"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "my home"
+     }
+    }
+   }
+  },
+  "werk": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "werk"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arbeit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "le travail"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "work"
+     }
+    }
+   }
+  },
+  "mijn werk": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mijn werk"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "meine Arbeit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mon travail"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "my work"
+     }
+    }
+   }
+  },
+  "Opdracht": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Opdracht"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Befehl"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Commande"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Command"
+     }
+    }
+   }
+  },
+  "Stop": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beende"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrête"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop"
+     }
+    }
+   }
+  },
+  "Pauzeer": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pauzeer"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pausiere"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mets en pause"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pause"
+     }
+    }
+   }
+  },
+  "Hervat": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hervat"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Setze fort"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reprends"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resume"
+     }
+    }
+   }
+  },
+  "Soort melding": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Soort melding"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Art der Meldung"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Type de signalement"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kind of report"
+     }
+    }
+   }
+  },
+  "flitser": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "flitser"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Blitzer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "radar"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "speed trap"
+     }
+    }
+   }
+  },
+  "file": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "file"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stau"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "bouchon"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "traffic jam"
+     }
+    }
+   }
+  },
+  "ongeval": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ongeval"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Unfall"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "accident"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "accident"
+     }
+    }
+   }
+  },
+  "ongeluk": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ongeluk"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Autounfall"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "collision"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "crash"
+     }
+    }
+   }
+  },
+  "stilstaande auto": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "stilstaande auto"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "stehendes Auto"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "voiture à l'arrêt"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "stopped car"
+     }
+    }
+   }
+  },
+  "auto met pech": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "auto met pech"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Auto mit Panne"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "voiture en panne"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "broken-down car"
+     }
+    }
+   }
+  },
+  "voorwerp op de weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "voorwerp op de weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Gegenstand auf der Straße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "objet sur la route"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "object on the road"
+     }
+    }
+   }
+  },
+  "obstakel": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "obstakel"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hindernis"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "obstacle"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "obstacle"
+     }
+    }
+   }
+  },
+  "slecht zicht": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "slecht zicht"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "schlechte Sicht"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mauvaise visibilité"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "poor visibility"
+     }
+    }
+   }
+  },
+  "mist": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "mist"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nebel"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "brouillard"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fog"
+     }
+    }
+   }
+  },
+  "gladde weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "gladde weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "glatte Straße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "route glissante"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "slippery road"
+     }
+    }
+   }
+  },
+  "gladheid": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "gladheid"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Glätte"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "verglas"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "ice"
+     }
+    }
+   }
+  },
+  "Navigeer naar huis of werk": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigeer naar huis of werk"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nach Hause oder zur Arbeit navigieren"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naviguer vers la maison ou le travail"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigate home or to work"
+     }
+    }
+   }
+  },
+  "Start de navigatie naar je thuis- of werkadres.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start de navigatie naar je thuis- of werkadres."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Startet die Navigation nach Hause oder zur Arbeit."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Démarre la navigation vers la maison ou le travail."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Starts navigation to your home or work address."
+     }
+    }
+   }
+  },
+  "Naar huis of naar werk?": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naar huis of naar werk?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nach Hause oder zur Arbeit?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vers la maison ou le travail ?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Home or work?"
+     }
+    }
+   }
+  },
+  "Navigeer naar ${plaats}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigeer naar ${plaats}"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigiere zu ${plaats}"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naviguer vers ${plaats}"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigate to ${plaats}"
+     }
+    }
+   }
+  },
+  "Navigeer naar een adres": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigeer naar een adres"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zu einer Adresse navigieren"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naviguer vers une adresse"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigate to an address"
+     }
+    }
+   }
+  },
+  "Zoekt een adres of plaats en start de navigatie.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zoekt een adres of plaats en start de navigatie."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sucht eine Adresse oder einen Ort und startet die Navigation."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cherche une adresse ou une ville et démarre la navigation."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finds an address or place and starts navigation."
+     }
+    }
+   }
+  },
+  "Adres": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adres"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adresse"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Adresse"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Address"
+     }
+    }
+   }
+  },
+  "Waar wil je heen?": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Waar wil je heen?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wohin möchtest du?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Où allez-vous ?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Where to?"
+     }
+    }
+   }
+  },
+  "Navigeer naar ${adres}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigeer naar ${adres}"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigiere zu ${adres}"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naviguer vers ${adres}"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigate to ${adres}"
+     }
+    }
+   }
+  },
+  "Welke bedoel je?": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Welke bedoel je?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Welche meinst du?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Laquelle voulez-vous ?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Which one do you mean?"
+     }
+    }
+   }
+  },
+  "Stop, pauzeer of hervat de navigatie": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop, pauzeer of hervat de navigatie"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Navigation beenden, pausieren oder fortsetzen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrêter, suspendre ou reprendre la navigation"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop, pause or resume navigation"
+     }
+    }
+   }
+  },
+  "Bedient de rit die nu loopt.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bedient de rit die nu loopt."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Steuert die laufende Fahrt."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Contrôle le trajet en cours."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Controls the trip that is running."
+     }
+    }
+   }
+  },
+  "Stoppen, pauzeren of hervatten?": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stoppen, pauzeren of hervatten?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Beenden, pausieren oder fortsetzen?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrêter, suspendre ou reprendre ?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop, pause or resume?"
+     }
+    }
+   }
+  },
+  "${opdracht} de navigatie": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${opdracht} de navigatie"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${opdracht} die Navigation"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${opdracht} la navigation"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "${opdracht} navigation"
+     }
+    }
+   }
+  },
+  "Hoe laat ben ik er?": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hoe laat ben ik er?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wann bin ich da?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "À quelle heure j'arrive ?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "When do I arrive?"
+     }
+    }
+   }
+  },
+  "Vertelt hoe laat je aankomt en hoe ver je nog moet.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vertelt hoe laat je aankomt en hoe ver je nog moet."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sagt, wann du ankommst und wie weit es noch ist."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Indique l'heure d'arrivée et la distance restante."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tells you when you arrive and how far you still have to go."
+     }
+    }
+   }
+  },
+  "Meld iets op de weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meld iets op de weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Etwas auf der Straße melden"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signaler quelque chose sur la route"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Report something on the road"
+     }
+    }
+   }
+  },
+  "Meldt een file, ongeval, stilstaande auto of iets anders op de plek waar je nu rijdt.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meldt een file, ongeval, stilstaande auto of iets anders op de plek waar je nu rijdt."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meldet einen Stau, einen Unfall, ein stehendes Auto oder etwas anderes dort, wo du gerade fährst."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signale un bouchon, un accident, une voiture à l'arrêt ou autre chose là où vous roulez."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reports a traffic jam, accident, stopped car or something else where you are driving now."
+     }
+    }
+   }
+  },
+  "Soort": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Soort"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Art"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Type"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Kind"
+     }
+    }
+   }
+  },
+  "Wat wil je melden?": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wat wil je melden?"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Was möchtest du melden?"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Que voulez-vous signaler ?"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "What do you want to report?"
+     }
+    }
+   }
+  },
+  "Meld ${soort}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meld ${soort}"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Melde ${soort}"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signaler ${soort}"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Report ${soort}"
+     }
+    }
+   }
+  },
+  "Loop terug naar mijn auto": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Loop terug naar mijn auto"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zu meinem Auto gehen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retourner à ma voiture"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Walk back to my car"
+     }
+    }
+   }
+  },
+  "Wijst je lopend de weg naar je parkeerplek.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Wijst je lopend de weg naar je parkeerplek."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zeigt dir zu Fuß den Weg zu deinem Parkplatz."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous guide à pied vers votre place de parking."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Guides you on foot to your parking spot."
+     }
+    }
+   }
+  },
+  "Start Meerijden": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start Meerijden"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mitfahren starten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Démarrer le suivi libre"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Start Drive along"
+     }
+    }
+   }
+  },
+  "Rijdt mee zonder route en waarschuwt je voor verkeer.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rijdt mee zonder route en waarschuwt je voor verkeer."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fährt ohne Route mit und warnt dich vor Verkehr."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous accompagne sans itinéraire et vous avertit du trafic."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Drives along without a route and warns you about traffic."
+     }
+    }
+   }
+  },
+  "Naar huis of werk": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naar huis of werk"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nach Hause oder Arbeit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Maison ou travail"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Home or work"
+     }
+    }
+   }
+  },
+  "Rit bedienen": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rit bedienen"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt steuern"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Contrôler le trajet"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Control the trip"
+     }
+    }
+   }
+  },
+  "Terug naar mijn auto": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Terug naar mijn auto"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zurück zu meinem Auto"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Retour à ma voiture"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Back to my car"
+     }
+    }
+   }
+  },
+  "Meerijden": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meerijden"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mitfahren"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Suivi libre"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Drive along"
+     }
+    }
+   }
+  },
+  "Stop de rit": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop de rit"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt beenden"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Arrêter le trajet"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Stop the trip"
+     }
+    }
+   }
+  },
+  "Pauzeer de rit": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pauzeer de rit"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt pausieren"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Mettre le trajet en pause"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Pause the trip"
+     }
+    }
+   }
+  },
+  "Onderdeel van Routevrij": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onderdeel van Routevrij"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teil von Routevrij"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Élément de Routevrij"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Part of Routevrij"
+     }
+    }
+   }
+  },
+  "Naar huis": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Naar huis"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Nach Hause"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vers la maison"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Go home"
+     }
+    }
+   }
+  },
+  "Meld verkeer": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meld verkeer"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verkehr melden"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signaler le trafic"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Report traffic"
+     }
+    }
+   }
+  },
+  "Rit hervatten": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Rit hervatten"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Fahrt fortsetzen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Reprendre le trajet"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Resume trip"
+     }
+    }
+   }
+  },
+  "Open in Routevrij": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Open in Routevrij"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In Routevrij öffnen"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ouvrir dans Routevrij"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Open in Routevrij"
+     }
+    }
+   }
+  },
+  "Onderdeel": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Onderdeel"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Teil"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Élément"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Part"
+     }
+    }
+   }
+  },
+  "Zoekt de route naar huis.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zoekt de route naar huis."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Sucht die Route nach Hause."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cherche l'itinéraire vers la maison."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Finds the route home."
+     }
+    }
+   }
+  },
+  "Meld een file, ongeval of iets anders op de weg.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Meld een file, ongeval of iets anders op de weg."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Melde einen Stau, einen Unfall oder etwas anderes auf der Straße."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Signalez un bouchon, un accident ou autre chose sur la route."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Report a traffic jam, accident or something else on the road."
+     }
+    }
+   }
+  },
+  "Waarschuwt je voor verkeer, ook zonder route.": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Waarschuwt je voor verkeer, ook zonder route."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Warnt dich vor Verkehr, auch ohne Route."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Vous avertit du trafic, même sans itinéraire."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Warns you about traffic, even without a route."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

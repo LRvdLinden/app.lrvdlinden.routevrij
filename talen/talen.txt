@@ -425,3 +425,127 @@ Je hebt nog geen parkeerplek bewaard|Du hast noch keinen Parkplatz gespeichert|V
 We kunnen dit adres niet vinden|Wir finden diese Adresse nicht|Adresse introuvable|We cannot find this address
 Je locatie staat uit. Zet hem aan in de instellingen van je telefoon.|Dein Standort ist aus. Schalte ihn in den Einstellungen deines Handys ein.|La localisation est désactivée. Activez-la dans les réglages du téléphone.|Your location is off. Turn it on in your phone settings.
 gekozen|ausgewählt|sélectionné|selected
+Hervat|Fortsetzen|Reprendre|Resume
+Oké|OK|OK|OK
+Routevrij mag de microfoon niet gebruiken|Routevrij darf das Mikrofon nicht verwenden|Routevrij n'a pas accès au micro|Routevrij may not use the microphone
+Ik heb je niet verstaan|Ich habe dich nicht verstanden|Je n'ai pas compris|I did not understand you
+Niets gevonden voor %1|Nichts gefunden für %1|Aucun résultat pour %1|Nothing found for %1
+Gevonden|Gefunden|Résultats|Found
+Zeg waar je heen wilt|Sag, wohin du möchtest|Dites où vous allez|Say where you want to go
+Zoek een adres of plaats|Adresse oder Ort suchen|Chercher une adresse ou une ville|Search for an address or place
+Tankstation|Tankstelle|Station-service|Petrol station
+Parkeren|Parken|Parking|Parking
+Jouw plekken|Deine Orte|Vos lieux|Your places
+In de buurt|In der Nähe|À proximité|Nearby
+Nog geen bestemmingen|Noch keine Ziele|Pas encore de destinations|No destinations yet
+Volgende stop overslaan|Nächsten Stopp überspringen|Ignorer la prochaine étape|Skip next stop
+Daarna: %1|Danach: %1|Ensuite : %1|Then: %1
+Andere routes|Andere Routen|Autres itinéraires|Other routes
+Overzicht|Übersicht|Aperçu|Overview
+Onthoud plek|Platz merken|Retenir la place|Remember spot
+Je rijdt te hard, maximaal %1|Du fährst zu schnell, maximal %1|Vous roulez trop vite, maximum %1|You are speeding, limit %1
+Nog %1|Noch %1|Encore %1|%1 to go
+Er loopt nu geen rit.|Gerade läuft keine Fahrt.|Aucun trajet en cours.|There is no trip running.
+Pak je iPhone erbij en open Routevrij. Je rit gaat dan vanzelf verder.|Nimm dein iPhone und öffne Routevrij. Deine Fahrt geht dann von selbst weiter.|Prenez votre iPhone et ouvrez Routevrij. Le trajet reprendra tout seul.|Pick up your iPhone and open Routevrij. Your trip then continues by itself.
+Vul eerst je thuisadres in op je iPhone.|Gib zuerst deine Adresse von Zuhause auf dem iPhone ein.|Saisissez d'abord l'adresse de votre maison sur l'iPhone.|First enter your home address on your iPhone.
+Vul eerst je werkadres in op je iPhone.|Gib zuerst deine Arbeitsadresse auf dem iPhone ein.|Saisissez d'abord l'adresse de votre travail sur l'iPhone.|First enter your work address on your iPhone.
+Vul eerst je adressen in op je iPhone.|Gib zuerst deine Adressen auf dem iPhone ein.|Saisissez d'abord vos adresses sur l'iPhone.|First enter your addresses on your iPhone.
+Open Routevrij eerst een keer op je iPhone.|Öffne Routevrij zuerst einmal auf deinem iPhone.|Ouvrez d'abord Routevrij une fois sur l'iPhone.|First open Routevrij once on your iPhone.
+Er loopt al een rit. Stop die eerst.|Es läuft schon eine Fahrt. Beende sie zuerst.|Un trajet est déjà en cours. Arrêtez-le d'abord.|A trip is already running. Stop it first.
+Zet je locatie voor Routevrij aan bij Instellingen op je iPhone.|Schalte den Standort für Routevrij in den Einstellungen deines iPhones ein.|Activez la position pour Routevrij dans les réglages de l'iPhone.|Turn on location for Routevrij in Settings on your iPhone.
+Pak je iPhone erbij en open Routevrij. Je rit start dan vanzelf.|Nimm dein iPhone und öffne Routevrij. Deine Fahrt beginnt dann von selbst.|Prenez votre iPhone et ouvrez Routevrij. Le trajet démarrera tout seul.|Pick up your iPhone and open Routevrij. Your trip then starts by itself.
+Geef op je iPhone toestemming voor je locatie en start de navigatie daar.|Erlaube auf dem iPhone den Standort und starte die Navigation dort.|Autorisez la position sur l'iPhone et démarrez la navigation là.|Allow your location on your iPhone and start navigation there.
+Starten lukt nu niet. Probeer het op je iPhone.|Starten klappt gerade nicht. Versuche es auf dem iPhone.|Impossible de démarrer. Essayez sur l'iPhone.|Starting is not working. Try it on your iPhone.
+Gestart vanaf je Watch|Von deiner Watch gestartet|Démarré depuis votre Watch|Started from your Watch
+Gemiddeld %1 km/u, maximaal %2|Schnitt %1 km/h, maximal %2|Moyenne %1 km/h, maximum %2|Average %1 km/h, limit %2
+Gemiddeld %1 km/u|Schnitt %1 km/h|Moyenne %1 km/h|Average %1 km/h
+Je hebt nog geen thuisadres. Stel het in bij Instellingen, Navigatie.|Du hast noch keine Adresse für Zuhause. Leg sie unter Einstellungen, Navigation fest.|Vous n'avez pas encore d'adresse pour la maison. Définissez-la dans Réglages, Navigation.|You have no home address yet. Set it under Settings, Navigation.
+Je hebt nog geen werkadres. Stel het in bij Instellingen, Navigatie.|Du hast noch keine Arbeitsadresse. Leg sie unter Einstellungen, Navigation fest.|Vous n'avez pas encore d'adresse pour le travail. Définissez-la dans Réglages, Navigation.|You have no work address yet. Set it under Settings, Navigation.
+Er loopt nu geen navigatie.|Gerade läuft keine Navigation.|Aucune navigation en cours.|There is no navigation running.
+Ik kan %1 niet vinden.|Ich kann %1 nicht finden.|Je ne trouve pas %1.|I cannot find %1.
+De route laat op zich wachten. Kijk in Routevrij of hij er al is.|Die Route lässt auf sich warten. Schau in Routevrij nach, ob sie schon da ist.|L'itinéraire se fait attendre. Regardez dans Routevrij s'il est prêt.|The route is taking a while. Check in Routevrij whether it is there.
+Op weg naar huis. Je bent er om %1.|Auf dem Weg nach Hause. Du bist um %1 da.|En route vers la maison. Arrivée à %1.|On your way home. You arrive at %1.
+Op weg naar je werk. Je bent er om %1.|Auf dem Weg zur Arbeit. Du bist um %1 da.|En route vers le travail. Arrivée à %1.|On your way to work. You arrive at %1.
+Op weg naar %1. Je bent er om %2.|Auf dem Weg nach %1. Du bist um %2 da.|En route vers %1. Arrivée à %2.|On your way to %1. You arrive at %2.
+Ik open Routevrij, dan gaan we verder.|Ich öffne Routevrij, dann geht es weiter.|J'ouvre Routevrij, puis on continue.|I will open Routevrij, then we continue.
+We gaan verder.|Es geht weiter.|On continue.|Off we go again.
+De navigatie is gestopt.|Die Navigation ist beendet.|La navigation est arrêtée.|Navigation has stopped.
+De navigatie staat op pauze.|Die Navigation ist pausiert.|La navigation est en pause.|Navigation is paused.
+De navigatie staat op pauze. Je moet nog %1 rijden, %2.|Die Navigation ist pausiert. Es sind noch %1 Fahrt, %2.|La navigation est en pause. Il reste %1 de route, %2.|Navigation is paused. You still have %1 to drive, %2.
+Je bent er om %1. Dat is nog %2, %3.|Du bist um %1 da. Das sind noch %2, %3.|Vous arrivez à %1. Il reste %2, %3.|You arrive at %1. That is another %2, %3.
+1 minuut|1 Minute|1 minute|1 minute
+%1 minuten|%1 Minuten|%1 minutes|%1 minutes
+%1 uur en %2|%1 Stunden und %2|%1 heures et %2|%1 hours and %2
+Dank je, gemeld.|Danke, gemeldet.|Merci, c'est signalé.|Thanks, reported.
+Je auto is %1 lopen.|Zu deinem Auto sind es %1 zu Fuß.|Votre voiture est à %1 à pied.|Your car is a %1 walk away.
+Je rit loopt al. Daarin waarschuw ik je ook.|Deine Fahrt läuft schon. Dabei warne ich dich auch.|Votre trajet est déjà en cours. Je vous y avertis aussi.|Your trip is already running. I warn you there too.
+Ik rijd met je mee.|Ich fahre mit dir mit.|Je vous accompagne.|I am driving along with you.
+We kunnen %1 niet vinden.|Wir finden %1 nicht.|Nous ne trouvons pas %1.|We cannot find %1.
+Kies een garage om erheen te rijden. Daarna wijzen we je lopend de weg naar je bestemming.|Wähle ein Parkhaus als Ziel. Danach zeigen wir dir zu Fuß den Weg.|Choisissez un parking pour vous y rendre. Nous vous guiderons ensuite à pied.|Choose a car park to drive to. After that we guide you to your destination on foot.
+Dit adres blijft op dit toestel. Apple zoekt de plek erbij.|Diese Adresse bleibt auf diesem Gerät. Apple sucht den Ort dazu.|Cette adresse reste sur cet appareil. Apple trouve le lieu correspondant.|This address stays on this device. Apple finds the place for it.
+Vergeet|Vergessen|Oublier|Forget
+Vul je adres in|Gib deine Adresse ein|Saisissez votre adresse|Enter your address
+Start de route|Startet die Route|Démarre l'itinéraire|Starts the route
+Adres wijzigen|Adresse ändern|Modifier l'adresse|Change address
+Haal uit favorieten|Aus Favoriten entfernen|Retirer des favoris|Remove from favourites
+Zet bij favorieten|Zu Favoriten hinzufügen|Ajouter aux favoris|Add to favourites
+Kaart en zoeken: Apple Kaarten. Routes: © OpenStreetMap-bijdragers, via FOSSGIS. Verkeer: NDW, Autobahn GmbH en Vlaams Verkeerscentrum.|Karte und Suche: Apple Karten. Routen: © OpenStreetMap-Mitwirkende, über FOSSGIS. Verkehr: NDW, Autobahn GmbH und Vlaams Verkeerscentrum.|Carte et recherche : Apple Plans. Itinéraires : © les contributeurs d'OpenStreetMap, via FOSSGIS. Trafic : NDW, Autobahn GmbH et Vlaams Verkeerscentrum.|Map and search: Apple Maps. Routes: © OpenStreetMap contributors, via FOSSGIS. Traffic: NDW, Autobahn GmbH and Vlaams Verkeerscentrum.
+De kaart en zoeken|Karte und Suche|La carte et la recherche|The map and search
+Apple Kaarten levert de kaart en zoekt adressen en plekken. Apple ziet wat je zoekt en welk stuk kaart je bekijkt.|Apple Karten liefert die Karte und sucht Adressen und Orte. Apple sieht, was du suchst und welchen Kartenausschnitt du ansiehst.|Apple Plans fournit la carte et cherche les adresses et lieux. Apple voit ce que vous cherchez et la zone affichée.|Apple Maps provides the map and finds addresses and places. Apple sees what you search for and which part of the map you view.
+Inspreken in de auto|Spracheingabe im Auto|Dicter dans la voiture|Speaking in the car
+Je iPhone maakt er zelf tekst van als dat kan. Anders doet Apple dat. Wij krijgen geen geluid.|Dein iPhone macht daraus selbst Text, wenn das geht. Sonst übernimmt Apple das. Wir bekommen keinen Ton.|Votre iPhone le transcrit lui-même si possible. Sinon, Apple s'en charge. Nous ne recevons aucun son.|Your iPhone turns it into text itself when it can. Otherwise Apple does. We receive no sound.
+Geen locatie|Kein Standort|Pas de position|No location
+Boven in beeld|Oben im Bild|En haut de l'écran|Top of the screen
+Tikken op je Watch|Tippen auf deiner Watch|Vibrations sur la Watch|Taps on your Watch
+Je Watch trilt voor elke afslag, voor files en ander gevaar en als je er bent. Open Routevrij op je Watch als je vertrekt en sta daar je locatie toe. Dan werkt het ook met je pols omlaag.|Deine Watch vibriert vor jedem Abbiegen, bei Staus und anderen Gefahren und bei der Ankunft. Öffne Routevrij auf der Watch, wenn du losfährst, und erlaube dort den Standort. Dann klappt es auch mit gesenktem Handgelenk.|La Watch vibre avant chaque virage, en cas de bouchon ou de danger et à l'arrivée. Ouvrez Routevrij sur la Watch au départ et autorisez-y la position. Cela marche alors aussi poignet baissé.|Your Watch taps before every turn, for traffic jams and other hazards, and when you arrive. Open Routevrij on your Watch when you leave and allow location there. Then it also works with your wrist down.
+Volume|Lautstärke|Volume|Volume
+Laat de stem horen|Stimme anhören|Écouter la voix|Play the voice
+Wis|Löschen|Effacer|Clear
+Inspreken staat aan|Spracheingabe ist an|La dictée est activée|Speaking is on
+Zet de microfoon en spraak aan|Mikrofon und Spracherkennung einschalten|Activer le micro et la reconnaissance vocale|Turn on microphone and speech
+Inspreken toestaan|Spracheingabe erlauben|Autoriser la dictée|Allow speaking
+Maak Routevrij je standaard navigatie-app|Routevrij als Standard-App für Navigation|Faire de Routevrij l'app de navigation par défaut|Make Routevrij your default navigation app
+In de auto|Im Auto|En voiture|In the car
+Met CarPlay zeg je waar je heen wilt. De microfoon staat alleen dan aan. Kies bij Standaardapps voor Navigatie, dan opent iOS routes in Routevrij.|Mit CarPlay sagst du, wohin du möchtest. Nur dann ist das Mikrofon an. Wähle bei den Standard-Apps Navigation, dann öffnet iOS Routen in Routevrij.|Avec CarPlay, vous dites où vous allez. Le micro n'est actif qu'à ce moment. Dans les apps par défaut, choisissez Navigation pour qu'iOS ouvre les itinéraires dans Routevrij.|With CarPlay you say where you want to go. The microphone is only on then. Under Default Apps choose Navigation, and iOS opens routes in Routevrij.
+Tik om de naam te wijzigen|Tippen, um den Namen zu ändern|Touchez pour modifier le nom|Tap to change the name
+Kies een route en tik op Bewaar.|Wähle eine Route und tippe auf Speichern.|Choisissez un itinéraire et touchez Enregistrer.|Choose a route and tap Save.
+Loop naar je bestemming|Zum Ziel gehen|Marcher vers la destination|Walk to your destination
+Aan de route|Direkt an der Route|Sur le trajet|On the route
+%1 van de route|%1 von der Route|À %1 du trajet|%1 off the route
+Voegt een tussenstop toe|Fügt einen Zwischenstopp hinzu|Ajoute une étape|Adds a stopover
+Jij|Du|Vous|You
+Verkeerslichten|Ampeln|Feux|Traffic lights
+Je route gaat door Zwitserland. Daar mag een app die voor flitsers kan waarschuwen niet op je telefoon staan, ook niet als dat uit staat. Verwijder Routevrij voor de grens.|Deine Route führt durch die Schweiz. Dort darf eine App, die vor Blitzern warnen kann, nicht auf dem Handy sein, auch wenn das aus ist. Lösche Routevrij vor der Grenze.|Votre itinéraire traverse la Suisse. Une app capable d'alerter sur les radars y est interdite sur le téléphone, même désactivée. Supprimez Routevrij avant la frontière.|Your route goes through Switzerland. An app that can warn about speed cameras may not be on your phone there, even when that is off. Delete Routevrij before the border.
+Menu van de rit|Menü der Fahrt|Menu du trajet|Trip menu
+Wanneer|Wann|Quand|When
+Meldingen staan uit|Mitteilungen sind aus|Les notifications sont désactivées|Notifications are off
+Open Instellingen|Einstellungen öffnen|Ouvrir les réglages|Open Settings
+Niet nu|Nicht jetzt|Plus tard|Not now
+Zet meldingen voor Routevrij aan in Instellingen, dan kunnen we je herinneren.|Schalte Mitteilungen für Routevrij in den Einstellungen ein, dann können wir dich erinnern.|Activez les notifications de Routevrij dans les réglages pour recevoir le rappel.|Turn on notifications for Routevrij in Settings, then we can remind you.
+Even kijken bij je iPhone|Frage dein iPhone|Vérification sur l'iPhone|Checking your iPhone
+Geen verbinding met je iPhone|Keine Verbindung zum iPhone|Pas de connexion avec l'iPhone|No connection to your iPhone
+Kijk op je iPhone voor de volgende afslag.|Den nächsten Schritt siehst du auf dem iPhone.|Regardez l'iPhone pour la prochaine direction.|Look at your iPhone for the next turn.
+Aankomst %1|Ankunft %1|Arrivée %1|Arrival %1
+%1, aankomst %2|%1, Ankunft %2|%1, arrivée %2|%1, arrival %2
+Hierna|Danach|Ensuite|Up next
+Over %1, %2 %3|In %1, %2 %3|Dans %1, %2 %3|In %1, %2 %3
+Je rit naar %1 blijft bewaard.|Deine Fahrt nach %1 bleibt gespeichert.|Votre trajet vers %1 est conservé.|Your trip to %1 is kept.
+Stop de rit?|Fahrt beenden?|Arrêter le trajet ?|Stop the trip?
+Stop de rit|Fahrt beenden|Arrêter le trajet|Stop the trip
+Rijd door|Weiterfahren|Continuer|Keep driving
+De rit start op je iPhone. Houd hem bij je.|Die Fahrt startet auf deinem iPhone. Hab es dabei.|Le trajet démarre sur l'iPhone. Gardez-le avec vous.|The trip starts on your iPhone. Keep it with you.
+Vul je adressen in op je iPhone, bij Instellingen, Navigatie.|Gib deine Adressen auf dem iPhone unter Einstellungen, Navigation ein.|Saisissez vos adresses sur l'iPhone, dans Réglages, Navigation.|Enter your addresses on your iPhone, under Settings, Navigation.
+Navigeren|Navigieren|Naviguer|Navigate
+Geen verbinding met je iPhone. Houd hem in de buurt en probeer het opnieuw.|Keine Verbindung zum iPhone. Halte es in der Nähe und versuche es noch einmal.|Pas de connexion avec l'iPhone. Gardez-le à proximité et réessayez.|No connection to your iPhone. Keep it nearby and try again.
+Naar huis|Nach Hause|Vers la maison|Go home
+Meld verkeer|Verkehr melden|Signaler le trafic|Report traffic
+Tik om verder te gaan|Tippen, um fortzufahren|Touchez pour continuer|Tap to continue
+Er|Da|Arrivé|There
+Zoekt|Sucht|Recherche|Searching
+Nog %1, %2|Noch %1, %2|Encore %1, %2|%1 to go, %2
+Aankomst om %1, nog %2, %3|Ankunft um %1, noch %2, %3|Arrivée à %1, encore %2, %3|Arrival at %1, %2 to go, %3
+Hervat de rit|Fahrt fortsetzen|Reprendre le trajet|Resume the trip
+Pauzeer de rit|Fahrt pausieren|Mettre le trajet en pause|Pause the trip
+, te hard|, zu schnell|, trop vite|, too fast
+, maximaal %1|, maximal %1|, maximum %1|, limit %1
+Trajectcontrole, nog %1. Gemiddeld %2%3%4|Abschnittskontrolle, noch %1. Schnitt %2%3%4|Contrôle tronçon, encore %1. Moyenne %2%3%4|Average speed check, %1 to go. Average %2%3%4

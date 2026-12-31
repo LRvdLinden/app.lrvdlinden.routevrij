@@ -1,0 +1,313 @@
+{
+ "sourceLanguage": "nl",
+ "strings": {
+  "Navigeer naar ${plaats} met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigeer naar ${plaats} met ${applicationName}",
+       "Breng me naar ${plaats} met ${applicationName}",
+       "Rijd naar ${plaats} met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigiere nach ${plaats} mit ${applicationName}",
+       "Bring mich nach ${plaats} mit ${applicationName}",
+       "Fahr nach ${plaats} mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigue vers ${plaats} avec ${applicationName}",
+       "Emmène-moi vers ${plaats} avec ${applicationName}",
+       "Roule vers ${plaats} avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigate to ${plaats} with ${applicationName}",
+       "Take me to ${plaats} with ${applicationName}",
+       "Drive to ${plaats} with ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Navigeer met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigeer met ${applicationName}",
+       "Navigeer naar een adres met ${applicationName}",
+       "Start navigatie met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigiere mit ${applicationName}",
+       "Navigiere zu einer Adresse mit ${applicationName}",
+       "Starte die Navigation mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigue avec ${applicationName}",
+       "Navigue vers une adresse avec ${applicationName}",
+       "Démarre la navigation avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Navigate with ${applicationName}",
+       "Navigate to an address with ${applicationName}",
+       "Start navigation with ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "${opdracht} navigatie met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "${opdracht} navigatie met ${applicationName}",
+       "${opdracht} de navigatie van ${applicationName}",
+       "${opdracht} de rit met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "${opdracht} die Navigation mit ${applicationName}",
+       "${opdracht} die Navigation von ${applicationName}",
+       "${opdracht} die Fahrt mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "${opdracht} la navigation avec ${applicationName}",
+       "${opdracht} la navigation de ${applicationName}",
+       "${opdracht} le trajet avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "${opdracht} navigation with ${applicationName}",
+       "${opdracht} the ${applicationName} navigation",
+       "${opdracht} the trip with ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Hoe laat ben ik er met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Hoe laat ben ik er met ${applicationName}",
+       "Vraag ${applicationName} hoe laat ik er ben",
+       "Hoe ver is het nog met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Wann bin ich da mit ${applicationName}",
+       "Frag ${applicationName}, wann ich ankomme",
+       "Wie weit ist es noch mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "À quelle heure j'arrive avec ${applicationName}",
+       "Demande à ${applicationName} quand j'arrive",
+       "C'est encore loin avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "When do I arrive with ${applicationName}",
+       "Ask ${applicationName} when I arrive",
+       "How far is it still with ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Meld een ${soort} met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Meld een ${soort} met ${applicationName}",
+       "Meld ${soort} met ${applicationName}",
+       "Meld iets op de weg met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Melde einen ${soort} mit ${applicationName}",
+       "Melde ${soort} mit ${applicationName}",
+       "Melde etwas auf der Straße mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Signale un ${soort} avec ${applicationName}",
+       "Signale ${soort} avec ${applicationName}",
+       "Signale quelque chose sur la route avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Report a ${soort} with ${applicationName}",
+       "Report ${soort} with ${applicationName}",
+       "Report something on the road with ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Loop terug naar mijn auto met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Loop terug naar mijn auto met ${applicationName}",
+       "Waar staat mijn auto met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Geh zurück zu meinem Auto mit ${applicationName}",
+       "Wo steht mein Auto mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Ramène-moi à ma voiture avec ${applicationName}",
+       "Où est ma voiture avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Walk back to my car with ${applicationName}",
+       "Where is my car with ${applicationName}"
+      ]
+     }
+    }
+   }
+  },
+  "Rijd mee met ${applicationName}": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Rijd mee met ${applicationName}",
+       "Start meerijden met ${applicationName}"
+      ]
+     }
+    },
+    "de": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Fahr mit mit ${applicationName}",
+       "Starte Mitfahren mit ${applicationName}"
+      ]
+     }
+    },
+    "fr": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Accompagne-moi avec ${applicationName}",
+       "Démarre le suivi libre avec ${applicationName}"
+      ]
+     }
+    },
+    "en": {
+     "stringSet": {
+      "state": "translated",
+      "values": [
+       "Drive along with ${applicationName}",
+       "Start drive along with ${applicationName}"
+      ]
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

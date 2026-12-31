@@ -2133,5 +2133,625 @@
 "de": "ausgewählt",
 "fr": "sélectionné",
 "en": "selected"
+},
+"Hervat": {
+"de": "Fortsetzen",
+"fr": "Reprendre",
+"en": "Resume"
+},
+"Oké": {
+"de": "OK",
+"fr": "OK",
+"en": "OK"
+},
+"Routevrij mag de microfoon niet gebruiken": {
+"de": "Routevrij darf das Mikrofon nicht verwenden",
+"fr": "Routevrij n'a pas accès au micro",
+"en": "Routevrij may not use the microphone"
+},
+"Ik heb je niet verstaan": {
+"de": "Ich habe dich nicht verstanden",
+"fr": "Je n'ai pas compris",
+"en": "I did not understand you"
+},
+"Niets gevonden voor %1": {
+"de": "Nichts gefunden für %1",
+"fr": "Aucun résultat pour %1",
+"en": "Nothing found for %1"
+},
+"Gevonden": {
+"de": "Gefunden",
+"fr": "Résultats",
+"en": "Found"
+},
+"Zeg waar je heen wilt": {
+"de": "Sag, wohin du möchtest",
+"fr": "Dites où vous allez",
+"en": "Say where you want to go"
+},
+"Zoek een adres of plaats": {
+"de": "Adresse oder Ort suchen",
+"fr": "Chercher une adresse ou une ville",
+"en": "Search for an address or place"
+},
+"Tankstation": {
+"de": "Tankstelle",
+"fr": "Station-service",
+"en": "Petrol station"
+},
+"Parkeren": {
+"de": "Parken",
+"fr": "Parking",
+"en": "Parking"
+},
+"Jouw plekken": {
+"de": "Deine Orte",
+"fr": "Vos lieux",
+"en": "Your places"
+},
+"In de buurt": {
+"de": "In der Nähe",
+"fr": "À proximité",
+"en": "Nearby"
+},
+"Nog geen bestemmingen": {
+"de": "Noch keine Ziele",
+"fr": "Pas encore de destinations",
+"en": "No destinations yet"
+},
+"Volgende stop overslaan": {
+"de": "Nächsten Stopp überspringen",
+"fr": "Ignorer la prochaine étape",
+"en": "Skip next stop"
+},
+"Daarna: %1": {
+"de": "Danach: %1",
+"fr": "Ensuite : %1",
+"en": "Then: %1"
+},
+"Andere routes": {
+"de": "Andere Routen",
+"fr": "Autres itinéraires",
+"en": "Other routes"
+},
+"Overzicht": {
+"de": "Übersicht",
+"fr": "Aperçu",
+"en": "Overview"
+},
+"Onthoud plek": {
+"de": "Platz merken",
+"fr": "Retenir la place",
+"en": "Remember spot"
+},
+"Je rijdt te hard, maximaal %1": {
+"de": "Du fährst zu schnell, maximal %1",
+"fr": "Vous roulez trop vite, maximum %1",
+"en": "You are speeding, limit %1"
+},
+"Nog %1": {
+"de": "Noch %1",
+"fr": "Encore %1",
+"en": "%1 to go"
+},
+"Er loopt nu geen rit.": {
+"de": "Gerade läuft keine Fahrt.",
+"fr": "Aucun trajet en cours.",
+"en": "There is no trip running."
+},
+"Pak je iPhone erbij en open Routevrij. Je rit gaat dan vanzelf verder.": {
+"de": "Nimm dein iPhone und öffne Routevrij. Deine Fahrt geht dann von selbst weiter.",
+"fr": "Prenez votre iPhone et ouvrez Routevrij. Le trajet reprendra tout seul.",
+"en": "Pick up your iPhone and open Routevrij. Your trip then continues by itself."
+},
+"Vul eerst je thuisadres in op je iPhone.": {
+"de": "Gib zuerst deine Adresse von Zuhause auf dem iPhone ein.",
+"fr": "Saisissez d'abord l'adresse de votre maison sur l'iPhone.",
+"en": "First enter your home address on your iPhone."
+},
+"Vul eerst je werkadres in op je iPhone.": {
+"de": "Gib zuerst deine Arbeitsadresse auf dem iPhone ein.",
+"fr": "Saisissez d'abord l'adresse de votre travail sur l'iPhone.",
+"en": "First enter your work address on your iPhone."
+},
+"Vul eerst je adressen in op je iPhone.": {
+"de": "Gib zuerst deine Adressen auf dem iPhone ein.",
+"fr": "Saisissez d'abord vos adresses sur l'iPhone.",
+"en": "First enter your addresses on your iPhone."
+},
+"Open Routevrij eerst een keer op je iPhone.": {
+"de": "Öffne Routevrij zuerst einmal auf deinem iPhone.",
+"fr": "Ouvrez d'abord Routevrij une fois sur l'iPhone.",
+"en": "First open Routevrij once on your iPhone."
+},
+"Er loopt al een rit. Stop die eerst.": {
+"de": "Es läuft schon eine Fahrt. Beende sie zuerst.",
+"fr": "Un trajet est déjà en cours. Arrêtez-le d'abord.",
+"en": "A trip is already running. Stop it first."
+},
+"Zet je locatie voor Routevrij aan bij Instellingen op je iPhone.": {
+"de": "Schalte den Standort für Routevrij in den Einstellungen deines iPhones ein.",
+"fr": "Activez la position pour Routevrij dans les réglages de l'iPhone.",
+"en": "Turn on location for Routevrij in Settings on your iPhone."
+},
+"Pak je iPhone erbij en open Routevrij. Je rit start dan vanzelf.": {
+"de": "Nimm dein iPhone und öffne Routevrij. Deine Fahrt beginnt dann von selbst.",
+"fr": "Prenez votre iPhone et ouvrez Routevrij. Le trajet démarrera tout seul.",
+"en": "Pick up your iPhone and open Routevrij. Your trip then starts by itself."
+},
+"Geef op je iPhone toestemming voor je locatie en start de navigatie daar.": {
+"de": "Erlaube auf dem iPhone den Standort und starte die Navigation dort.",
+"fr": "Autorisez la position sur l'iPhone et démarrez la navigation là.",
+"en": "Allow your location on your iPhone and start navigation there."
+},
+"Starten lukt nu niet. Probeer het op je iPhone.": {
+"de": "Starten klappt gerade nicht. Versuche es auf dem iPhone.",
+"fr": "Impossible de démarrer. Essayez sur l'iPhone.",
+"en": "Starting is not working. Try it on your iPhone."
+},
+"Gestart vanaf je Watch": {
+"de": "Von deiner Watch gestartet",
+"fr": "Démarré depuis votre Watch",
+"en": "Started from your Watch"
+},
+"Gemiddeld %1 km/u, maximaal %2": {
+"de": "Schnitt %1 km/h, maximal %2",
+"fr": "Moyenne %1 km/h, maximum %2",
+"en": "Average %1 km/h, limit %2"
+},
+"Gemiddeld %1 km/u": {
+"de": "Schnitt %1 km/h",
+"fr": "Moyenne %1 km/h",
+"en": "Average %1 km/h"
+},
+"Je hebt nog geen thuisadres. Stel het in bij Instellingen, Navigatie.": {
+"de": "Du hast noch keine Adresse für Zuhause. Leg sie unter Einstellungen, Navigation fest.",
+"fr": "Vous n'avez pas encore d'adresse pour la maison. Définissez-la dans Réglages, Navigation.",
+"en": "You have no home address yet. Set it under Settings, Navigation."
+},
+"Je hebt nog geen werkadres. Stel het in bij Instellingen, Navigatie.": {
+"de": "Du hast noch keine Arbeitsadresse. Leg sie unter Einstellungen, Navigation fest.",
+"fr": "Vous n'avez pas encore d'adresse pour le travail. Définissez-la dans Réglages, Navigation.",
+"en": "You have no work address yet. Set it under Settings, Navigation."
+},
+"Er loopt nu geen navigatie.": {
+"de": "Gerade läuft keine Navigation.",
+"fr": "Aucune navigation en cours.",
+"en": "There is no navigation running."
+},
+"Ik kan %1 niet vinden.": {
+"de": "Ich kann %1 nicht finden.",
+"fr": "Je ne trouve pas %1.",
+"en": "I cannot find %1."
+},
+"De route laat op zich wachten. Kijk in Routevrij of hij er al is.": {
+"de": "Die Route lässt auf sich warten. Schau in Routevrij nach, ob sie schon da ist.",
+"fr": "L'itinéraire se fait attendre. Regardez dans Routevrij s'il est prêt.",
+"en": "The route is taking a while. Check in Routevrij whether it is there."
+},
+"Op weg naar huis. Je bent er om %1.": {
+"de": "Auf dem Weg nach Hause. Du bist um %1 da.",
+"fr": "En route vers la maison. Arrivée à %1.",
+"en": "On your way home. You arrive at %1."
+},
+"Op weg naar je werk. Je bent er om %1.": {
+"de": "Auf dem Weg zur Arbeit. Du bist um %1 da.",
+"fr": "En route vers le travail. Arrivée à %1.",
+"en": "On your way to work. You arrive at %1."
+},
+"Op weg naar %1. Je bent er om %2.": {
+"de": "Auf dem Weg nach %1. Du bist um %2 da.",
+"fr": "En route vers %1. Arrivée à %2.",
+"en": "On your way to %1. You arrive at %2."
+},
+"Ik open Routevrij, dan gaan we verder.": {
+"de": "Ich öffne Routevrij, dann geht es weiter.",
+"fr": "J'ouvre Routevrij, puis on continue.",
+"en": "I will open Routevrij, then we continue."
+},
+"We gaan verder.": {
+"de": "Es geht weiter.",
+"fr": "On continue.",
+"en": "Off we go again."
+},
+"De navigatie is gestopt.": {
+"de": "Die Navigation ist beendet.",
+"fr": "La navigation est arrêtée.",
+"en": "Navigation has stopped."
+},
+"De navigatie staat op pauze.": {
+"de": "Die Navigation ist pausiert.",
+"fr": "La navigation est en pause.",
+"en": "Navigation is paused."
+},
+"De navigatie staat op pauze. Je moet nog %1 rijden, %2.": {
+"de": "Die Navigation ist pausiert. Es sind noch %1 Fahrt, %2.",
+"fr": "La navigation est en pause. Il reste %1 de route, %2.",
+"en": "Navigation is paused. You still have %1 to drive, %2."
+},
+"Je bent er om %1. Dat is nog %2, %3.": {
+"de": "Du bist um %1 da. Das sind noch %2, %3.",
+"fr": "Vous arrivez à %1. Il reste %2, %3.",
+"en": "You arrive at %1. That is another %2, %3."
+},
+"1 minuut": {
+"de": "1 Minute",
+"fr": "1 minute",
+"en": "1 minute"
+},
+"%1 minuten": {
+"de": "%1 Minuten",
+"fr": "%1 minutes",
+"en": "%1 minutes"
+},
+"%1 uur en %2": {
+"de": "%1 Stunden und %2",
+"fr": "%1 heures et %2",
+"en": "%1 hours and %2"
+},
+"Dank je, gemeld.": {
+"de": "Danke, gemeldet.",
+"fr": "Merci, c'est signalé.",
+"en": "Thanks, reported."
+},
+"Je auto is %1 lopen.": {
+"de": "Zu deinem Auto sind es %1 zu Fuß.",
+"fr": "Votre voiture est à %1 à pied.",
+"en": "Your car is a %1 walk away."
+},
+"Je rit loopt al. Daarin waarschuw ik je ook.": {
+"de": "Deine Fahrt läuft schon. Dabei warne ich dich auch.",
+"fr": "Votre trajet est déjà en cours. Je vous y avertis aussi.",
+"en": "Your trip is already running. I warn you there too."
+},
+"Ik rijd met je mee.": {
+"de": "Ich fahre mit dir mit.",
+"fr": "Je vous accompagne.",
+"en": "I am driving along with you."
+},
+"We kunnen %1 niet vinden.": {
+"de": "Wir finden %1 nicht.",
+"fr": "Nous ne trouvons pas %1.",
+"en": "We cannot find %1."
+},
+"Kies een garage om erheen te rijden. Daarna wijzen we je lopend de weg naar je bestemming.": {
+"de": "Wähle ein Parkhaus als Ziel. Danach zeigen wir dir zu Fuß den Weg.",
+"fr": "Choisissez un parking pour vous y rendre. Nous vous guiderons ensuite à pied.",
+"en": "Choose a car park to drive to. After that we guide you to your destination on foot."
+},
+"Dit adres blijft op dit toestel. Apple zoekt de plek erbij.": {
+"de": "Diese Adresse bleibt auf diesem Gerät. Apple sucht den Ort dazu.",
+"fr": "Cette adresse reste sur cet appareil. Apple trouve le lieu correspondant.",
+"en": "This address stays on this device. Apple finds the place for it."
+},
+"Vergeet": {
+"de": "Vergessen",
+"fr": "Oublier",
+"en": "Forget"
+},
+"Vul je adres in": {
+"de": "Gib deine Adresse ein",
+"fr": "Saisissez votre adresse",
+"en": "Enter your address"
+},
+"Start de route": {
+"de": "Startet die Route",
+"fr": "Démarre l'itinéraire",
+"en": "Starts the route"
+},
+"Adres wijzigen": {
+"de": "Adresse ändern",
+"fr": "Modifier l'adresse",
+"en": "Change address"
+},
+"Haal uit favorieten": {
+"de": "Aus Favoriten entfernen",
+"fr": "Retirer des favoris",
+"en": "Remove from favourites"
+},
+"Zet bij favorieten": {
+"de": "Zu Favoriten hinzufügen",
+"fr": "Ajouter aux favoris",
+"en": "Add to favourites"
+},
+"Kaart en zoeken: Apple Kaarten. Routes: © OpenStreetMap-bijdragers, via FOSSGIS. Verkeer: NDW, Autobahn GmbH en Vlaams Verkeerscentrum.": {
+"de": "Karte und Suche: Apple Karten. Routen: © OpenStreetMap-Mitwirkende, über FOSSGIS. Verkehr: NDW, Autobahn GmbH und Vlaams Verkeerscentrum.",
+"fr": "Carte et recherche : Apple Plans. Itinéraires : © les contributeurs d'OpenStreetMap, via FOSSGIS. Trafic : NDW, Autobahn GmbH et Vlaams Verkeerscentrum.",
+"en": "Map and search: Apple Maps. Routes: © OpenStreetMap contributors, via FOSSGIS. Traffic: NDW, Autobahn GmbH and Vlaams Verkeerscentrum."
+},
+"De kaart en zoeken": {
+"de": "Karte und Suche",
+"fr": "La carte et la recherche",
+"en": "The map and search"
+},
+"Apple Kaarten levert de kaart en zoekt adressen en plekken. Apple ziet wat je zoekt en welk stuk kaart je bekijkt.": {
+"de": "Apple Karten liefert die Karte und sucht Adressen und Orte. Apple sieht, was du suchst und welchen Kartenausschnitt du ansiehst.",
+"fr": "Apple Plans fournit la carte et cherche les adresses et lieux. Apple voit ce que vous cherchez et la zone affichée.",
+"en": "Apple Maps provides the map and finds addresses and places. Apple sees what you search for and which part of the map you view."
+},
+"Inspreken in de auto": {
+"de": "Spracheingabe im Auto",
+"fr": "Dicter dans la voiture",
+"en": "Speaking in the car"
+},
+"Je iPhone maakt er zelf tekst van als dat kan. Anders doet Apple dat. Wij krijgen geen geluid.": {
+"de": "Dein iPhone macht daraus selbst Text, wenn das geht. Sonst übernimmt Apple das. Wir bekommen keinen Ton.",
+"fr": "Votre iPhone le transcrit lui-même si possible. Sinon, Apple s'en charge. Nous ne recevons aucun son.",
+"en": "Your iPhone turns it into text itself when it can. Otherwise Apple does. We receive no sound."
+},
+"Geen locatie": {
+"de": "Kein Standort",
+"fr": "Pas de position",
+"en": "No location"
+},
+"Boven in beeld": {
+"de": "Oben im Bild",
+"fr": "En haut de l'écran",
+"en": "Top of the screen"
+},
+"Tikken op je Watch": {
+"de": "Tippen auf deiner Watch",
+"fr": "Vibrations sur la Watch",
+"en": "Taps on your Watch"
+},
+"Je Watch trilt voor elke afslag, voor files en ander gevaar en als je er bent. Open Routevrij op je Watch als je vertrekt en sta daar je locatie toe. Dan werkt het ook met je pols omlaag.": {
+"de": "Deine Watch vibriert vor jedem Abbiegen, bei Staus und anderen Gefahren und bei der Ankunft. Öffne Routevrij auf der Watch, wenn du losfährst, und erlaube dort den Standort. Dann klappt es auch mit gesenktem Handgelenk.",
+"fr": "La Watch vibre avant chaque virage, en cas de bouchon ou de danger et à l'arrivée. Ouvrez Routevrij sur la Watch au départ et autorisez-y la position. Cela marche alors aussi poignet baissé.",
+"en": "Your Watch taps before every turn, for traffic jams and other hazards, and when you arrive. Open Routevrij on your Watch when you leave and allow location there. Then it also works with your wrist down."
+},
+"Volume": {
+"de": "Lautstärke",
+"fr": "Volume",
+"en": "Volume"
+},
+"Laat de stem horen": {
+"de": "Stimme anhören",
+"fr": "Écouter la voix",
+"en": "Play the voice"
+},
+"Wis": {
+"de": "Löschen",
+"fr": "Effacer",
+"en": "Clear"
+},
+"Inspreken staat aan": {
+"de": "Spracheingabe ist an",
+"fr": "La dictée est activée",
+"en": "Speaking is on"
+},
+"Zet de microfoon en spraak aan": {
+"de": "Mikrofon und Spracherkennung einschalten",
+"fr": "Activer le micro et la reconnaissance vocale",
+"en": "Turn on microphone and speech"
+},
+"Inspreken toestaan": {
+"de": "Spracheingabe erlauben",
+"fr": "Autoriser la dictée",
+"en": "Allow speaking"
+},
+"Maak Routevrij je standaard navigatie-app": {
+"de": "Routevrij als Standard-App für Navigation",
+"fr": "Faire de Routevrij l'app de navigation par défaut",
+"en": "Make Routevrij your default navigation app"
+},
+"In de auto": {
+"de": "Im Auto",
+"fr": "En voiture",
+"en": "In the car"
+},
+"Met CarPlay zeg je waar je heen wilt. De microfoon staat alleen dan aan. Kies bij Standaardapps voor Navigatie, dan opent iOS routes in Routevrij.": {
+"de": "Mit CarPlay sagst du, wohin du möchtest. Nur dann ist das Mikrofon an. Wähle bei den Standard-Apps Navigation, dann öffnet iOS Routen in Routevrij.",
+"fr": "Avec CarPlay, vous dites où vous allez. Le micro n'est actif qu'à ce moment. Dans les apps par défaut, choisissez Navigation pour qu'iOS ouvre les itinéraires dans Routevrij.",
+"en": "With CarPlay you say where you want to go. The microphone is only on then. Under Default Apps choose Navigation, and iOS opens routes in Routevrij."
+},
+"Tik om de naam te wijzigen": {
+"de": "Tippen, um den Namen zu ändern",
+"fr": "Touchez pour modifier le nom",
+"en": "Tap to change the name"
+},
+"Kies een route en tik op Bewaar.": {
+"de": "Wähle eine Route und tippe auf Speichern.",
+"fr": "Choisissez un itinéraire et touchez Enregistrer.",
+"en": "Choose a route and tap Save."
+},
+"Loop naar je bestemming": {
+"de": "Zum Ziel gehen",
+"fr": "Marcher vers la destination",
+"en": "Walk to your destination"
+},
+"Aan de route": {
+"de": "Direkt an der Route",
+"fr": "Sur le trajet",
+"en": "On the route"
+},
+"%1 van de route": {
+"de": "%1 von der Route",
+"fr": "À %1 du trajet",
+"en": "%1 off the route"
+},
+"Voegt een tussenstop toe": {
+"de": "Fügt einen Zwischenstopp hinzu",
+"fr": "Ajoute une étape",
+"en": "Adds a stopover"
+},
+"Jij": {
+"de": "Du",
+"fr": "Vous",
+"en": "You"
+},
+"Verkeerslichten": {
+"de": "Ampeln",
+"fr": "Feux",
+"en": "Traffic lights"
+},
+"Je route gaat door Zwitserland. Daar mag een app die voor flitsers kan waarschuwen niet op je telefoon staan, ook niet als dat uit staat. Verwijder Routevrij voor de grens.": {
+"de": "Deine Route führt durch die Schweiz. Dort darf eine App, die vor Blitzern warnen kann, nicht auf dem Handy sein, auch wenn das aus ist. Lösche Routevrij vor der Grenze.",
+"fr": "Votre itinéraire traverse la Suisse. Une app capable d'alerter sur les radars y est interdite sur le téléphone, même désactivée. Supprimez Routevrij avant la frontière.",
+"en": "Your route goes through Switzerland. An app that can warn about speed cameras may not be on your phone there, even when that is off. Delete Routevrij before the border."
+},
+"Menu van de rit": {
+"de": "Menü der Fahrt",
+"fr": "Menu du trajet",
+"en": "Trip menu"
+},
+"Wanneer": {
+"de": "Wann",
+"fr": "Quand",
+"en": "When"
+},
+"Meldingen staan uit": {
+"de": "Mitteilungen sind aus",
+"fr": "Les notifications sont désactivées",
+"en": "Notifications are off"
+},
+"Open Instellingen": {
+"de": "Einstellungen öffnen",
+"fr": "Ouvrir les réglages",
+"en": "Open Settings"
+},
+"Niet nu": {
+"de": "Nicht jetzt",
+"fr": "Plus tard",
+"en": "Not now"
+},
+"Zet meldingen voor Routevrij aan in Instellingen, dan kunnen we je herinneren.": {
+"de": "Schalte Mitteilungen für Routevrij in den Einstellungen ein, dann können wir dich erinnern.",
+"fr": "Activez les notifications de Routevrij dans les réglages pour recevoir le rappel.",
+"en": "Turn on notifications for Routevrij in Settings, then we can remind you."
+},
+"Even kijken bij je iPhone": {
+"de": "Frage dein iPhone",
+"fr": "Vérification sur l'iPhone",
+"en": "Checking your iPhone"
+},
+"Geen verbinding met je iPhone": {
+"de": "Keine Verbindung zum iPhone",
+"fr": "Pas de connexion avec l'iPhone",
+"en": "No connection to your iPhone"
+},
+"Kijk op je iPhone voor de volgende afslag.": {
+"de": "Den nächsten Schritt siehst du auf dem iPhone.",
+"fr": "Regardez l'iPhone pour la prochaine direction.",
+"en": "Look at your iPhone for the next turn."
+},
+"Aankomst %1": {
+"de": "Ankunft %1",
+"fr": "Arrivée %1",
+"en": "Arrival %1"
+},
+"%1, aankomst %2": {
+"de": "%1, Ankunft %2",
+"fr": "%1, arrivée %2",
+"en": "%1, arrival %2"
+},
+"Hierna": {
+"de": "Danach",
+"fr": "Ensuite",
+"en": "Up next"
+},
+"Over %1, %2 %3": {
+"de": "In %1, %2 %3",
+"fr": "Dans %1, %2 %3",
+"en": "In %1, %2 %3"
+},
+"Je rit naar %1 blijft bewaard.": {
+"de": "Deine Fahrt nach %1 bleibt gespeichert.",
+"fr": "Votre trajet vers %1 est conservé.",
+"en": "Your trip to %1 is kept."
+},
+"Stop de rit?": {
+"de": "Fahrt beenden?",
+"fr": "Arrêter le trajet ?",
+"en": "Stop the trip?"
+},
+"Stop de rit": {
+"de": "Fahrt beenden",
+"fr": "Arrêter le trajet",
+"en": "Stop the trip"
+},
+"Rijd door": {
+"de": "Weiterfahren",
+"fr": "Continuer",
+"en": "Keep driving"
+},
+"De rit start op je iPhone. Houd hem bij je.": {
+"de": "Die Fahrt startet auf deinem iPhone. Hab es dabei.",
+"fr": "Le trajet démarre sur l'iPhone. Gardez-le avec vous.",
+"en": "The trip starts on your iPhone. Keep it with you."
+},
+"Vul je adressen in op je iPhone, bij Instellingen, Navigatie.": {
+"de": "Gib deine Adressen auf dem iPhone unter Einstellungen, Navigation ein.",
+"fr": "Saisissez vos adresses sur l'iPhone, dans Réglages, Navigation.",
+"en": "Enter your addresses on your iPhone, under Settings, Navigation."
+},
+"Navigeren": {
+"de": "Navigieren",
+"fr": "Naviguer",
+"en": "Navigate"
+},
+"Geen verbinding met je iPhone. Houd hem in de buurt en probeer het opnieuw.": {
+"de": "Keine Verbindung zum iPhone. Halte es in der Nähe und versuche es noch einmal.",
+"fr": "Pas de connexion avec l'iPhone. Gardez-le à proximité et réessayez.",
+"en": "No connection to your iPhone. Keep it nearby and try again."
+},
+"Naar huis": {
+"de": "Nach Hause",
+"fr": "Vers la maison",
+"en": "Go home"
+},
+"Meld verkeer": {
+"de": "Verkehr melden",
+"fr": "Signaler le trafic",
+"en": "Report traffic"
+},
+"Tik om verder te gaan": {
+"de": "Tippen, um fortzufahren",
+"fr": "Touchez pour continuer",
+"en": "Tap to continue"
+},
+"Er": {
+"de": "Da",
+"fr": "Arrivé",
+"en": "There"
+},
+"Zoekt": {
+"de": "Sucht",
+"fr": "Recherche",
+"en": "Searching"
+},
+"Nog %1, %2": {
+"de": "Noch %1, %2",
+"fr": "Encore %1, %2",
+"en": "%1 to go, %2"
+},
+"Aankomst om %1, nog %2, %3": {
+"de": "Ankunft um %1, noch %2, %3",
+"fr": "Arrivée à %1, encore %2, %3",
+"en": "Arrival at %1, %2 to go, %3"
+},
+"Hervat de rit": {
+"de": "Fahrt fortsetzen",
+"fr": "Reprendre le trajet",
+"en": "Resume the trip"
+},
+"Pauzeer de rit": {
+"de": "Fahrt pausieren",
+"fr": "Mettre le trajet en pause",
+"en": "Pause the trip"
+},
+", te hard": {
+"de": ", zu schnell",
+"fr": ", trop vite",
+"en": ", too fast"
+},
+", maximaal %1": {
+"de": ", maximal %1",
+"fr": ", maximum %1",
+"en": ", limit %1"
+},
+"Trajectcontrole, nog %1. Gemiddeld %2%3%4": {
+"de": "Abschnittskontrolle, noch %1. Schnitt %2%3%4",
+"fr": "Contrôle tronçon, encore %1. Moyenne %2%3%4",
+"en": "Average speed check, %1 to go. Average %2%3%4"
 }
 }

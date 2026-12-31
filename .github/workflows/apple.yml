@@ -1,0 +1,62 @@
+# Compileert de iPhone-, iPad-, widget- en Watch-app zonder ondertekening, om bouwfouten vroeg te zien. Publiceert niets.
+# Het resultaat komt als opmerking bij de commit.
+name: Apple
+
+on:
+  push:
+    branches: [main]
+    paths: ["ios/**", "talen/**", ".github/workflows/apple.yml"]
+  workflow_dispatch:
+    inputs:
+      mac:
+        description: Soort Mac (bij drukte een ander type, bijvoorbeeld macos-15 of macos-15-intel)
+        default: macos-latest
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apple-${{ github.ref }}-${{ inputs.mac || 'push' }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ inputs.mac || 'macos-latest' }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: iOS, scheme: Routevrij, destination: "generic/platform=iOS Simulator" }
+          - { name: watchOS, scheme: RoutevrijWatch, destination: "generic/platform=watchOS Simulator" }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nieuwste Xcode
+        run: |
+          XC=$(ls -d /Applications/Xcode*.app | grep -vi beta | sort -V | tail -1)
+          sudo xcode-select -s "$XC"
+          xcodebuild -version
+      - name: Bouwen
+        working-directory: ios
+        run: |
+          set +e
+          defaults write com.apple.dt.Xcode IDEBuildingContinueBuildingAfterErrors -bool YES
+          xcodebuild -project Routevrij.xcodeproj -scheme "${{ matrix.scheme }}" -destination "${{ matrix.destination }}" -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build > "$RUNNER_TEMP/build.log" 2>&1
+          status=$?
+          grep -E "error:|BUILD (SUCCEEDED|FAILED)" "$RUNNER_TEMP/build.log" | sort -u | head -200
+          app=$(ls -d ~/Library/Developer/Xcode/DerivedData/*/Build/Products/Debug-*/*.app 2>/dev/null | head -3)
+          for a in $app; do echo "== $a"; ls "$a" | grep -E "lproj|talen.json|ttf"; ls "$a"/*.lproj | head -30; done
+          exit $status
+      - name: Resultaat bij de commit zetten
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          log="$RUNNER_TEMP/build.log"; [ -f "$log" ] || exit 0
+          { echo "### ${{ matrix.name }}: $(grep -Eo 'BUILD (SUCCEEDED|FAILED)' "$log" | tail -1), $(xcodebuild -version | head -1)"; echo '```'
+            grep -E "error:" "$log" | sed "s|$GITHUB_WORKSPACE/||" | sort -u | head -120
+            grep -E "warning:" "$log" | grep -v "ld: warning" | sed "s|$GITHUB_WORKSPACE/||" | sort -u | head -40
+            tail -3 "$log"; echo '```'; } > "$RUNNER_TEMP/comment.md"
+          gh api "repos/${{ github.repository }}/commits/${{ github.sha }}/comments" -F body=@"$RUNNER_TEMP/comment.md" > /dev/null

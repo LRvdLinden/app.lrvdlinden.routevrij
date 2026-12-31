@@ -1,0 +1,63 @@
+# Vaste teksten voor Siri, Opdrachten en het Bedieningspaneel (iOS wil die in een String Catalog). nl|de|fr|en
+Plaats|Ort|Lieu|Place
+huis|Hause|la maison|home
+thuis|Zuhause|chez moi|my home
+werk|Arbeit|le travail|work
+mijn werk|meine Arbeit|mon travail|my work
+Opdracht|Befehl|Commande|Command
+Stop|Beende|Arrête|Stop
+Pauzeer|Pausiere|Mets en pause|Pause
+Hervat|Setze fort|Reprends|Resume
+Soort melding|Art der Meldung|Type de signalement|Kind of report
+flitser|Blitzer|radar|speed trap
+file|Stau|bouchon|traffic jam
+ongeval|Unfall|accident|accident
+ongeluk|Autounfall|collision|crash
+stilstaande auto|stehendes Auto|voiture à l'arrêt|stopped car
+auto met pech|Auto mit Panne|voiture en panne|broken-down car
+voorwerp op de weg|Gegenstand auf der Straße|objet sur la route|object on the road
+obstakel|Hindernis|obstacle|obstacle
+slecht zicht|schlechte Sicht|mauvaise visibilité|poor visibility
+mist|Nebel|brouillard|fog
+gladde weg|glatte Straße|route glissante|slippery road
+gladheid|Glätte|verglas|ice
+Navigeer naar huis of werk|Nach Hause oder zur Arbeit navigieren|Naviguer vers la maison ou le travail|Navigate home or to work
+Start de navigatie naar je thuis- of werkadres.|Startet die Navigation nach Hause oder zur Arbeit.|Démarre la navigation vers la maison ou le travail.|Starts navigation to your home or work address.
+Naar huis of naar werk?|Nach Hause oder zur Arbeit?|Vers la maison ou le travail ?|Home or work?
+Navigeer naar ${plaats}|Navigiere zu ${plaats}|Naviguer vers ${plaats}|Navigate to ${plaats}
+Navigeer naar een adres|Zu einer Adresse navigieren|Naviguer vers une adresse|Navigate to an address
+Zoekt een adres of plaats en start de navigatie.|Sucht eine Adresse oder einen Ort und startet die Navigation.|Cherche une adresse ou une ville et démarre la navigation.|Finds an address or place and starts navigation.
+Adres|Adresse|Adresse|Address
+Waar wil je heen?|Wohin möchtest du?|Où allez-vous ?|Where to?
+Navigeer naar ${adres}|Navigiere zu ${adres}|Naviguer vers ${adres}|Navigate to ${adres}
+Welke bedoel je?|Welche meinst du?|Laquelle voulez-vous ?|Which one do you mean?
+Stop, pauzeer of hervat de navigatie|Navigation beenden, pausieren oder fortsetzen|Arrêter, suspendre ou reprendre la navigation|Stop, pause or resume navigation
+Bedient de rit die nu loopt.|Steuert die laufende Fahrt.|Contrôle le trajet en cours.|Controls the trip that is running.
+Stoppen, pauzeren of hervatten?|Beenden, pausieren oder fortsetzen?|Arrêter, suspendre ou reprendre ?|Stop, pause or resume?
+${opdracht} de navigatie|${opdracht} die Navigation|${opdracht} la navigation|${opdracht} navigation
+Hoe laat ben ik er?|Wann bin ich da?|À quelle heure j'arrive ?|When do I arrive?
+Vertelt hoe laat je aankomt en hoe ver je nog moet.|Sagt, wann du ankommst und wie weit es noch ist.|Indique l'heure d'arrivée et la distance restante.|Tells you when you arrive and how far you still have to go.
+Meld iets op de weg|Etwas auf der Straße melden|Signaler quelque chose sur la route|Report something on the road
+Meldt een file, ongeval, stilstaande auto of iets anders op de plek waar je nu rijdt.|Meldet einen Stau, einen Unfall, ein stehendes Auto oder etwas anderes dort, wo du gerade fährst.|Signale un bouchon, un accident, une voiture à l'arrêt ou autre chose là où vous roulez.|Reports a traffic jam, accident, stopped car or something else where you are driving now.
+Soort|Art|Type|Kind
+Wat wil je melden?|Was möchtest du melden?|Que voulez-vous signaler ?|What do you want to report?
+Meld ${soort}|Melde ${soort}|Signaler ${soort}|Report ${soort}
+Loop terug naar mijn auto|Zurück zu meinem Auto gehen|Retourner à ma voiture|Walk back to my car
+Wijst je lopend de weg naar je parkeerplek.|Zeigt dir zu Fuß den Weg zu deinem Parkplatz.|Vous guide à pied vers votre place de parking.|Guides you on foot to your parking spot.
+Start Meerijden|Mitfahren starten|Démarrer le suivi libre|Start Drive along
+Rijdt mee zonder route en waarschuwt je voor verkeer.|Fährt ohne Route mit und warnt dich vor Verkehr.|Vous accompagne sans itinéraire et vous avertit du trafic.|Drives along without a route and warns you about traffic.
+Naar huis of werk|Nach Hause oder Arbeit|Maison ou travail|Home or work
+Rit bedienen|Fahrt steuern|Contrôler le trajet|Control the trip
+Terug naar mijn auto|Zurück zu meinem Auto|Retour à ma voiture|Back to my car
+Meerijden|Mitfahren|Suivi libre|Drive along
+Stop de rit|Fahrt beenden|Arrêter le trajet|Stop the trip
+Pauzeer de rit|Fahrt pausieren|Mettre le trajet en pause|Pause the trip
+Onderdeel van Routevrij|Teil von Routevrij|Élément de Routevrij|Part of Routevrij
+Naar huis|Nach Hause|Vers la maison|Go home
+Meld verkeer|Verkehr melden|Signaler le trafic|Report traffic
+Rit hervatten|Fahrt fortsetzen|Reprendre le trajet|Resume trip
+Open in Routevrij|In Routevrij öffnen|Ouvrir dans Routevrij|Open in Routevrij
+Onderdeel|Teil|Élément|Part
+Zoekt de route naar huis.|Sucht die Route nach Hause.|Cherche l'itinéraire vers la maison.|Finds the route home.
+Meld een file, ongeval of iets anders op de weg.|Melde einen Stau, einen Unfall oder etwas anderes auf der Straße.|Signalez un bouchon, un accident ou autre chose sur la route.|Report a traffic jam, accident or something else on the road.
+Waarschuwt je voor verkeer, ook zonder route.|Warnt dich vor Verkehr, auch ohne Route.|Vous avertit du trafic, même sans itinéraire.|Warns you about traffic, even without a route.

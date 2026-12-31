@@ -1,0 +1,35 @@
+{
+ "sourceLanguage": "nl",
+ "strings": {
+  "NSLocationWhenInUseUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Zo blijft je Watch tijdens een rit afslagen tonen en trillen, ook met je pols omlaag. Je locatie blijft op je Watch."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "So zeigt deine Watch während der Fahrt weiter Hinweise und vibriert, auch mit gesenktem Handgelenk. Dein Standort bleibt auf der Watch."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Ainsi, la Watch continue d'afficher les directions et de vibrer pendant le trajet, même poignet baissé. Votre position reste sur la Watch."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This keeps your Watch showing turns and tapping during a trip, even with your wrist down. Your location stays on your Watch."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}

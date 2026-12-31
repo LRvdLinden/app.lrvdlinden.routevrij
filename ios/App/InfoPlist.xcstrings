@@ -1,0 +1,93 @@
+{
+ "sourceLanguage": "nl",
+ "strings": {
+  "NSLocationWhenInUseUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Je locatie is nodig om je de weg te wijzen. Voor een route gaat je vertrekpunt naar onze server, zonder te vertellen wie je bent. We bewaren het niet. Meld je zelf iets, dan bewaren we die plek hooguit 24 uur."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Dein Standort ist nötig, um dir den Weg zu zeigen. Für eine Route geht dein Startpunkt an unseren Server, ohne zu sagen, wer du bist. Wir speichern ihn nicht. Meldest du selbst etwas, speichern wir diesen Ort höchstens 24 Stunden."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Votre position est nécessaire pour vous guider. Pour un itinéraire, votre point de départ est envoyé à notre serveur sans dire qui vous êtes. Nous ne le conservons pas. Si vous signalez quelque chose, nous gardons ce lieu 24 heures au maximum."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Your location is needed to show you the way. For a route, your starting point goes to our server without saying who you are. We do not keep it. If you report something yourself, we keep that place for at most 24 hours."
+     }
+    }
+   }
+  },
+  "NSMicrophoneUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In de auto zeg je waar je heen wilt. De microfoon staat alleen aan terwijl je dat zegt."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Im Auto sagst du, wohin du möchtest. Das Mikrofon ist nur an, während du sprichst."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "En voiture, vous dites où vous allez. Le micro n'est actif que pendant que vous parlez."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "In the car you say where you want to go. The microphone is only on while you say it."
+     }
+    }
+   }
+  },
+  "NSSpeechRecognitionUsageDescription": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Hiermee maken we van wat je zegt een adres. Dat gebeurt op je iPhone of via Apple. Wij krijgen geen geluid."
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Damit wird aus dem, was du sagst, eine Adresse. Das passiert auf deinem iPhone oder über Apple. Wir bekommen keinen Ton."
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Cela transforme ce que vous dites en adresse, sur votre iPhone ou via Apple. Nous ne recevons aucun son."
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "This turns what you say into an address. It happens on your iPhone or through Apple. We receive no sound."
+     }
+    }
+   }
+  }
+ },
+ "version": "1.0"
+}
