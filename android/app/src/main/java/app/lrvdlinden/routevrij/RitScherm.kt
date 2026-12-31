@@ -79,7 +79,7 @@ fun beeldVan(soort: String) = when (soort) { "file" -> R.drawable.verkeer_file; 
     } }
     val weg = { blad = "" }
     when (blad) {
-        "melden" -> Blad(weg) { MeldInhoud { weg(); rit.meld(it) } }
+        "melden" -> Blad(weg) { MeldInhoud(rit.meldKeuzes) { weg(); rit.meld(it) } }
         "menu" -> Blad(weg) { MenuInhoud(rit) { blad = it; if (it == "instellingen") { weg(); staat.naviPagina = true } } }
         "stops" -> Blad(weg) { StopsInhoud(rit.via, rit.doel?.naam.orEmpty(), false, rit::zetTussen, { rit.voegToe(Plek("adres", it.naam, it.lat, it.lon)) }, weg) }
         "langs" -> Blad(weg) { LangsInhoud(rit) { weg(); rit.voegToe(it) } }

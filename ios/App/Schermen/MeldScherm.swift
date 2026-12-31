@@ -9,7 +9,7 @@ struct MeldScherm: View {
         NavigationStack {
             ScrollView {
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: letters.isAccessibilitySize ? 1 : 2), spacing: 12) {
-                    ForEach(MeldSoort.allCases) { s in
+                    ForEach(Melder.keuzes) { s in
                         Button { stuur(s) } label: {
                             HStack(spacing: 12) {
                                 Image("verkeer_" + s.rawValue).resizable().frame(width: 50, height: 50)
@@ -19,7 +19,7 @@ struct MeldScherm: View {
                         }.buttonStyle(.plain).disabled(bezig != nil)
                     }
                 }.padding(16)
-                Text(tr("Meld alleen als het veilig kan. Een flitser is een snelheidscontrole.")).font(.footnote).foregroundStyle(Theme.grijs).padding(.horizontal, 20).padding(.bottom, 16).frame(maxWidth: .infinity, alignment: .leading)
+                Text(Melder.keuzes.contains(.flitser) ? tr("Meld alleen als het veilig kan. Een flitser is een snelheidscontrole.") : tr("Meld alleen als het veilig kan.")).font(.footnote).foregroundStyle(Theme.grijs).padding(.horizontal, 20).padding(.bottom, 16).frame(maxWidth: .infinity, alignment: .leading)
             }
             .background(Theme.grond.ignoresSafeArea()).navigationTitle(tr("Wat zie je?")).navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Sluit")) { dicht() } } }

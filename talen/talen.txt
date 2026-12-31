@@ -155,7 +155,9 @@ Thuis, werk en je ritten staan alleen op deze telefoon. Je locatie is nodig om j
 Gebruik mijn locatie|Meinen Standort verwenden|Utiliser ma position|Use my location
 Overslaan|Überspringen|Passer|Skip
 Nu niet|Jetzt nicht|Pas maintenant|Not now
-Hier hebben we geen verkeer en geen meldingen|Hier haben wir keinen Verkehr und keine Meldungen|Ni trafic ni signalements disponibles ici|We have no traffic or reports here
+Hier hebben we geen live verkeer|Hier haben wir keinen Live-Verkehr|Pas de trafic en direct ici|We have no live traffic here
+Meld alleen als het veilig kan.|Melde nur, wenn es sicher ist.|Signalez seulement si vous pouvez le faire sans danger.|Only report when it is safe.
+Een flitser melden kan alleen in Nederland.|Blitzer kannst du nur in den Niederlanden melden.|Un radar ne peut être signalé qu'aux Pays-Bas.|You can only report speed traps in the Netherlands.
 Let op je weg|Achte auf die Straße|Attention à la route|Watch the road
 Verkeer ophalen|Verkehr wird geladen|Chargement du trafic|Getting traffic
 Niets bijzonders op je weg|Nichts Besonderes auf deinem Weg|Rien à signaler sur votre route|Nothing special on your way

@@ -86,7 +86,8 @@ class NaviOpslag(c: Context) {
     var auto by mutableStateOf(runCatching { JSONObject(p.getString("auto", null)!!).let { Parkeerplek(it.getDouble("lat"), it.getDouble("lon"), it.getLong("at")) } }.getOrNull()); private set
     var gepland by mutableStateOf(runCatching { JSONObject(p.getString("gepland", null)!!).let { Gepland(leesPlek(it.getJSONObject("doel")), it.getJSONArray("tussen").elk(::leesVia), it.getString("modus"), it.getLong("vertrek"), it.getLong("er")) } }.getOrNull()); private set
     /** Willekeurig nummer dat alleen meegaat als je zelf iets meldt of bevestigt, nooit bij een route. Zo telt één toestel niet dubbel. */
-    val nummer: String get() = p.getString("nummer", null) ?: UUID.randomUUID().toString().also { bewaar("nummer", it) }
+    val nummer: String get() { val dag = (System.currentTimeMillis() / 86_400_000).toString()      // elke dag een nieuw, zodat meldingen van verschillende dagen niet te koppelen zijn
+        return p.getString("nummer", null)?.takeIf { p.getString("nummerDag", null) == dag } ?: UUID.randomUUID().toString().also { bewaar("nummer", it); bewaar("nummerDag", dag) } }
     val rit: BewaardeRit? get() = leesRit(p.getString("rit", null))
 
     fun zet(k: NaviKeuzes) { keuzes = k; bewaar("keuzes", k.json().toString()) }

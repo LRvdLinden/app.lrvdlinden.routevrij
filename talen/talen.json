@@ -784,10 +784,20 @@
 "fr": "Pas maintenant",
 "en": "Not now"
 },
-"Hier hebben we geen verkeer en geen meldingen": {
-"de": "Hier haben wir keinen Verkehr und keine Meldungen",
-"fr": "Ni trafic ni signalements disponibles ici",
-"en": "We have no traffic or reports here"
+"Hier hebben we geen live verkeer": {
+"de": "Hier haben wir keinen Live-Verkehr",
+"fr": "Pas de trafic en direct ici",
+"en": "We have no live traffic here"
+},
+"Meld alleen als het veilig kan.": {
+"de": "Melde nur, wenn es sicher ist.",
+"fr": "Signalez seulement si vous pouvez le faire sans danger.",
+"en": "Only report when it is safe."
+},
+"Een flitser melden kan alleen in Nederland.": {
+"de": "Blitzer kannst du nur in den Niederlanden melden.",
+"fr": "Un radar ne peut être signalé qu'aux Pays-Bas.",
+"en": "You can only report speed traps in the Netherlands."
 },
 "Let op je weg": {
 "de": "Achte auf die Straße",

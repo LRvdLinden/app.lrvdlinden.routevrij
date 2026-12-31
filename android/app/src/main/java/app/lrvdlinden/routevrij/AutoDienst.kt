@@ -168,7 +168,7 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
     private fun terug() { runCatching { screenManager.popToRoot() } }
     private fun bestemmingen() = AutoLijst(carContext, tr("Recent en opgeslagen")) { val navi = staat.navi
         navi.routes.map { r -> AutoRegel(r.naam, routeOnder(r)) { terug(); rit.begin(r.doel, r.tussen, r.modus) } } + (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).map { p -> AutoRegel(p.naam, if (navi.isFavoriet(p)) tr("Favoriet") else null) { terug(); rit.begin(p) } } }
-    private fun melden() = AutoLijst(carContext, tr("Melden")) { Rit.MELDINGEN.map { (w, t) -> AutoRegel(t, beeld = beeldVan(w)) { terug(); rit.meld(w) } } }
+    private fun melden() = AutoLijst(carContext, tr("Melden")) { rit.meldKeuzes.map { (w, t) -> AutoRegel(t, beeld = beeldVan(w)) { terug(); rit.meld(w) } } }
     private fun meer() = AutoLijst(carContext, tr("Je rit")) { listOfNotNull(AutoRegel(tr("Stop langs de route"), tr("Koffie, toilet, supermarkt of eten")) { screenManager.push(langs()) }, AutoRegel(tr("Tussenstop zoeken"), tr("Adres of plaats")) { screenManager.push(AutoZoek(carContext, staat, true)) },
         rit.via.firstOrNull()?.let { x -> AutoRegel(tr("Sla volgende stop over"), x.naam) { terug(); rit.slaOver() } }, AutoRegel(if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem(); terug() }, AutoRegel(if (rit.overzicht) tr("Terug naar de rit") else tr("Hele route")) { rit.overzicht = !rit.overzicht; terug() }) }
     private fun langs() = AutoLijst(carContext, tr("Langs de route")) { Rit.LANGS.map { (w, t) -> AutoRegel(t) { screenManager.push(gevonden(w, t)) } } }

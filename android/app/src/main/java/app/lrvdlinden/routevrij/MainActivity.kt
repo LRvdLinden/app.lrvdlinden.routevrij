@@ -110,7 +110,7 @@ class MainActivity : ComponentActivity() {
     if (staat.naviPagina) NaviPagina(staat) { staat.naviPagina = false }
     if (staat.naviZoek) NaviZoek(staat) { staat.naviZoek = false }
     staat.eigen?.let { w -> EigenPlekBlad(staat, w) { staat.eigen = null } }
-    if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud { staat.meldt = false; rit.meld(it) } }
+    if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud(rit.meldKeuzes) { staat.meldt = false; rit.meld(it) } }
     if (!rit.bezig || staat.naviPagina) rit.bericht?.let { Bericht(it, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp, 0.dp, 20.dp, 24.dp)) }
     staat.wacht?.let { o -> androidx.compose.material3.AlertDialog({ staat.wacht = null }, { androidx.compose.material3.TextButton({ staat.voer(o) }) { Text(tr("Stop en ga verder"), fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton({ staat.wacht = null }) { Text(tr("Blijf rijden")) } },
         title = { Groot(tr("Je bent al onderweg"), maat = 24) }, text = { Text(tr("Je rijdt naar %1. Wil je die rit stoppen?", rit.doel?.naam.orEmpty())) }, containerColor = K.vlak) }

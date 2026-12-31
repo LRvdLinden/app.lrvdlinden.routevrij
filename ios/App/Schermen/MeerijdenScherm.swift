@@ -49,7 +49,7 @@ struct MeerijdenScherm: View {
                 Spacer(minLength: 0); if let l = x.limiet { SnelheidBord(limiet: l) }
             } else {
                 Image(systemName: m.fout == nil ? "steeringwheel" : "location.slash.fill").font(.system(size: 30, weight: .semibold)).foregroundStyle(Theme.limoen).frame(width: 52, height: 52)
-                VStack(alignment: .leading, spacing: 2) { Text(m.fout == nil ? tr("Meerijden") : tr("Geen locatie")).font(.groot(26, .title)); Text(m.fout ?? (m.plek == nil ? tr("Even zoeken") : !m.bekend && !m.inNl ? tr("Hier hebben we geen verkeer en geen meldingen") : !m.bekend ? tr("Verkeer ophalen") : tr("Niets bijzonders op je weg"))).font(.headline).foregroundStyle(.white.opacity(0.85)) }
+                VStack(alignment: .leading, spacing: 2) { Text(m.fout == nil ? tr("Meerijden") : tr("Geen locatie")).font(.groot(26, .title)); Text(m.fout ?? (m.plek == nil ? tr("Even zoeken") : !m.bekend && !m.inNl ? tr("Hier hebben we geen live verkeer") : !m.bekend ? tr("Verkeer ophalen") : tr("Niets bijzonders op je weg"))).font(.headline).foregroundStyle(.white.opacity(0.85)) }
                 Spacer(minLength: 0)
             }
         }

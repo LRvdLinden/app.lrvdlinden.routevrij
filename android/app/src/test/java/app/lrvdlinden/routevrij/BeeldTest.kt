@@ -42,7 +42,7 @@ class BeeldTest {
     @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun naviKlein() = rit("navi-klein", "navi")
     @Test @Config(sdk = [34], qualifiers = "w891dp-h411dp-land-xhdpi") fun liggend() = rit("liggend", "rijstrook")
     @Test fun bestemming() = blad("bestemming") { remember { plekken() }; BestemmingInhoud(app.staat, false, {}) {} }
-    @Test fun melden() = blad("melden") { MeldInhoud {} }
+    @Test fun melden() = blad("melden") { MeldInhoud(rit.meldKeuzes) {} }
     @Test fun vertrek() = blad("vertrek") { VertrekInhoud(Vertrek(true, Vertrek.straks(9 * 60)), 3000, "Amersfoort", {}, {}) }
     @Test fun thuis() = blad("thuis") { EigenPlekInhoud("Thuis", null, false, Punt(52.2, 5.9), false, { _, _ -> }, {}) }
 }

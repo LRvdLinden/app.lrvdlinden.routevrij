@@ -250,6 +250,10 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
 
     // ---- melden en bevestigen
 
+    /** Flitsers melden kan alleen in Nederland; daarbuiten is ervoor waarschuwen vaak verboden. De server beslist precies, hier volstaat grof. */
+    private fun inNl(la: Double, lo: Double) = la in 50.75..53.6 && lo in 3.3..7.25
+    val meldKeuzes get() = MELDINGEN.filter { it.first != "flitser" || fix?.let { p -> inNl(p.latitude, p.longitude) } ?: (Taal.land == "NL") }
+
     /** Meldt iets op de plek waar je nu bent. Alleen na een tik van de gebruiker. */
     fun meld(soort: String) { if (MELDINGEN.none { it.first == soort }) return
         scope.launch {
@@ -258,7 +262,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
             if (h == null) { zegBericht(tr("We weten niet waar je bent. Zet je locatie aan.")); return@launch }
             runCatching { Net.melding(soort, Punt(h.latitude, h.longitude), if (h.hasBearing() && h.speed > 3) h.bearing.toInt() else null, navi.nummer) }
                 .onSuccess { eigen += it; listOf("v", "f", "b").forEach { x -> gezegd += x + it }; zegBericht(tr("Dank je, gemeld")); laatsteVerkeer = minOf(laatsteVerkeer, nuSec() - 110); laatsteRond = minOf(laatsteRond, nuSec() - 50) }
-                .onFailure { if (it is CancellationException) throw it; zegBericht((it as? ServerFout)?.tekst ?: if (it is ServerFout) tr("Melden lukt nu niet. Probeer het zo nog eens.") else tr("Melden lukt niet zonder internet.")) }
+                .onFailure { if (it is CancellationException) throw it; zegBericht((it as? ServerFout)?.tekst?.takeIf { Taal.code == "nl" } ?: if (it is ServerFout && soort == "flitser" && !inNl(h.latitude, h.longitude)) tr("Een flitser melden kan alleen in Nederland.") else if (it is ServerFout) tr("Melden lukt nu niet. Probeer het zo nog eens.") else tr("Melden lukt niet zonder internet.")) }
         }
     }
     fun zegBericht(t: String) { bericht = t; berichtTaak?.cancel(); berichtTaak = scope.launch { delay(4000); bericht = null } }

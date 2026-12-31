@@ -22,16 +22,23 @@ final class Melder {
         let n = UUID().uuidString.lowercased(); Winkel.d.set(n, forKey: "navi.nummer"); Winkel.d.set(dag, forKey: "navi.nummerDag"); return n
     }
 
+    /// Flitsers melden kan alleen in Nederland; daarbuiten is ervoor waarschuwen vaak verboden. De server beslist precies, hier volstaat grof.
+    static var keuzes: [MeldSoort] {
+        let p = Rit.shared.plek ?? Meerijden.shared.plek ?? Staat.shared.locatie.plek?.coordinate
+        let nl = p.map { (50.75...53.6).contains($0.latitude) && (3.3...7.25).contains($0.longitude) } ?? (Taal.land == "NL")
+        return MeldSoort.allCases.filter { $0 != .flitser || nl }
+    }
+
     func toon(_ t: String) {
         berichtTaak?.cancel(); bericht = t; UIAccessibility.post(notification: .announcement, argument: t)
         berichtTaak = Task { try? await Task.sleep(for: .seconds(4)); if !Task.isCancelled { bericht = nil } }
     }
 
     func meld(_ s: MeldSoort, bij p: CLLocation) async -> Bool {
-        struct Body: Encodable { let taal = Taal.code; let soort: String, lat, lon: Double, koers: Int?, install: String }
+        struct Body: Encodable { let v = 3; let soort: String, lat, lon: Double, koers: Int?, install: String }
         struct Uit: Decodable { let mid: String? }
         let (d, code) = await stuur("navi/melding", Body(soort: s.rawValue, lat: p.coordinate.latitude, lon: p.coordinate.longitude, koers: p.speed > 3 && p.course >= 0 ? Int(p.course) % 360 : nil, install: Self.nummer))
-        guard code == 200, let d else { toon(fout(d, code)); return false }
+        guard code == 200, let d else { toon(code == 400 && s == .flitser ? tr("Een flitser melden kan alleen in Nederland.") : fout(d, code)); return false }
         if let m = (try? JSONDecoder().decode(Uit.self, from: d))?.mid { eigen.insert(m) }
         toon(tr("Dank je, gemeld")); return true
     }
@@ -58,7 +65,7 @@ final class Melder {
     }
     private func fout(_ d: Data?, _ code: Int) -> String {
         struct Uit: Decodable { let error: String }
-        if let d, code >= 400, code < 500, code != 404, let u = try? JSONDecoder().decode(Uit.self, from: d) { return u.error }
+        if Taal.code == "nl", let d, code >= 400, code < 500, code != 404, let u = try? JSONDecoder().decode(Uit.self, from: d) { return u.error }
         return code == 0 ? tr("Melden lukt niet zonder internet.") : tr("Melden lukt nu niet. Probeer het zo nog eens.")
     }
     #if DEBUG

@@ -158,7 +158,7 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         open(tr("Bestemming"), [deel(zoek, nil), deel(vast, tr("Jouw plekken")), deel(fav, tr("Favorieten")), deel(rijen(p.recent.filter { !p.isFavoriet($0) }, "clock", min(6, max - vast.count - fav.count - buurt.count)), tr("Recent")), deel(buurt, tr("In de buurt"))], leeg: tr("Nog geen bestemmingen"))
     }
     private func toonMelden() {
-        open(tr("Wat zie je?"), [deel(MeldSoort.allCases.map { s in rij(s.naam, nil, s.symbool) { [weak self] in _ = await Rit.shared.meld(s); self?.terugNaarKaart() } }, nil)], leeg: "")
+        open(tr("Wat zie je?"), [deel(Melder.keuzes.map { s in rij(s.naam, nil, s.symbool) { [weak self] in _ = await Rit.shared.meld(s); self?.terugNaarKaart() } }, nil)], leeg: "")
     }
     /// Een tussenstop langs het stuk dat nog komt.
     private func toonLangs() {

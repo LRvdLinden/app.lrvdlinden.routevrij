@@ -12,7 +12,7 @@ class Mee(private val meting: TrajectMeting = TrajectMeting(), private val keuze
     var bekend = false; private set
     private var gehaald = 0L
     fun mislukt(nu: Long = System.currentTimeMillis()) { if (nu - gehaald > 300_000) bekend = false }
-    val regel get() = if (!rond.inNl && !rond.vers) tr("Hier hebben we geen verkeer en geen meldingen") else if (straks != null || flits != null) tr("Let op je weg") else if (!bekend) tr("Verkeer ophalen") else tr("Niets bijzonders op je weg")
+    val regel get() = if (!rond.inNl && !rond.vers) tr("Hier hebben we geen live verkeer") else if (straks != null || flits != null) tr("Let op je weg") else if (!bekend) tr("Verkeer ophalen") else tr("Niets bijzonders op je weg")
     /** Het eerste dat eraan komt, met de afstand in meters (hemelsbreed). */
     var straks: Pair<NaviMelding, Double>? = null; private set
     var flits: Pair<NaviFlits, Double>? = null; private set
