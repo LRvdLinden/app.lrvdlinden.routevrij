@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://routevrij.lrvdlinden.app/sitemap.xml

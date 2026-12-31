@@ -1,0 +1,22 @@
+# © 2026 PixelForges. Alle rechten voorbehouden / All rights reserved. https://pixelforges.nl · hallo@pixelforges.nl
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://routevrij.lrvdlinden.app%{REQUEST_URI} [L,R=301]
+Options -Indexes
+ErrorDocument 404 /404.html
+AddType application/vnd.android.package-archive .apk
+AddType application/manifest+json .webmanifest
+AddType font/woff2 .woff2
+<IfModule mod_headers.c>
+  Header set Referrer-Policy "no-referrer"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+  <FilesMatch "android\.json$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/png "access plus 30 days"
+</IfModule>
