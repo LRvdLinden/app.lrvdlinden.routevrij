@@ -98,43 +98,43 @@ object AdresZoeker {
     DisposableEffect(v) { onDispose { v.onPause(); v.onStop(); v.onDestroy() } }; AndroidView({ v }, m) }
 
 /** Thuis of Werk instellen of wijzigen. Alles blijft op het toestel; het adres gaat alleen naar de adreszoeker. */
-@Composable fun EigenPlekBlad(staat: Staat, wat: String, weg: () -> Unit) = Blad(weg) { val n = staat.navi; val thuis = wat == "Thuis"
+@Composable fun EigenPlekBlad(staat: Staat, wat: String, weg: () -> Unit) = Blad(weg) { val n = staat.navi; val thuis = wat == Staat.THUIS
     EigenPlekInhoud(wat, if (thuis) n.thuisAdres else n.werkAdres, (if (thuis) n.thuis else n.werk) != null, staat.hier?.let { Punt(it.first, it.second) }, rijdtNu(staat.rit),
-        { p, a -> val x = Plek(wat.lowercase(), wat, p.lat, p.lon); if (thuis) n.zetThuis(x, a) else n.zetWerk(x, a); weg(); staat.rit.zegBericht("$wat is opgeslagen.") },
+        { p, a -> val x = Plek(wat.lowercase(), tr(wat), p.lat, p.lon); if (thuis) n.zetThuis(x, a) else n.zetWerk(x, a); weg(); staat.rit.zegBericht(if (thuis) tr("Thuis is opgeslagen") else tr("Werk is opgeslagen")) },
         { if (thuis) n.zetThuis(null) else n.zetWerk(null); weg() }) }
 fun rijdtNu(r: Rit) = r.onderweg && (r.v?.kmu ?: r.mee?.kmu ?: 0.0) > 8
 
 @Composable fun ColumnScope.EigenPlekInhoud(wat: String, begin: EigenAdres?, bestaat: Boolean, hier: Punt?, rijdt: Boolean, bewaar: (Punt, EigenAdres) -> Unit, verwijder: () -> Unit, demo: AdresUitslag? = null, kaart: @Composable (Punt, Modifier) -> Unit = { p, m -> PlekKaartje(p, m) }) {
     val c = LocalContext.current; val focus = LocalFocusManager.current; var a by remember { mutableStateOf(begin ?: EigenAdres()) }; var uit by remember { mutableStateOf(demo) }; var zoekt by remember { mutableStateOf(false) }; var ineens by remember { mutableStateOf(false) }; var landen by remember { mutableStateOf(false) }
     var keus by remember { mutableStateOf((demo as? AdresUitslag.Gevonden)?.l?.singleOrNull()?.let { Punt(it.lat, it.lon) to (begin ?: EigenAdres()).copy(tekst = it.naam) }) }
-    Groot(if (bestaat) "$wat wijzigen" else "$wat instellen", maat = 28)
-    if (rijdt) { Klein("Een adres invullen kan als je stilstaat."); return }
+    Groot(if (wat == Staat.THUIS) (if (bestaat) tr("Thuis wijzigen") else tr("Thuis instellen")) else if (bestaat) tr("Werk wijzigen") else tr("Werk instellen"), maat = 28)
+    if (rijdt) { Klein(tr("Een adres invullen kan als je stilstaat.")); return }
     keus?.let { (p, x) ->
-        Box(Modifier.fillMaxWidth().height(210.dp).clip(RoundedCornerShape(24.dp)).background(K.lijn)) { kaart(p, Modifier.fillMaxSize()); Box(Modifier.align(Alignment.Center).size(48.dp).shadow(8.dp, CircleShape).background(if (K.donker) Limoen else Paars, CircleShape), Alignment.Center) { Icon(if (wat == "Thuis") Icons.Outlined.Home else Icons.Outlined.WorkOutline, null, tint = if (K.donker) Inkt else Color.White) } }
-        Text(x.tekst.ifEmpty { x.regel }, fontWeight = FontWeight.Bold); Klein("Klopt dit? Controleer de plek op de kaart.")
-        Knop("Opslaan", Modifier.fillMaxWidth()) { bewaar(p, x) }; Knop("Terug", Modifier.fillMaxWidth(), stil = true) { keus = null; if ((uit as? AdresUitslag.Gevonden)?.l?.size == 1) uit = null }
+        Box(Modifier.fillMaxWidth().height(210.dp).clip(RoundedCornerShape(24.dp)).background(K.lijn)) { kaart(p, Modifier.fillMaxSize()); Box(Modifier.align(Alignment.Center).size(48.dp).shadow(8.dp, CircleShape).background(if (K.donker) Limoen else Paars, CircleShape), Alignment.Center) { Icon(if (wat == Staat.THUIS) Icons.Outlined.Home else Icons.Outlined.WorkOutline, null, tint = if (K.donker) Inkt else Color.White) } }
+        Text(x.tekst.ifEmpty { x.regel }, fontWeight = FontWeight.Bold); Klein(tr("Klopt dit? Controleer de plek op de kaart."))
+        Knop(tr("Opslaan"), Modifier.fillMaxWidth()) { bewaar(p, x) }; Knop(tr("Terug"), Modifier.fillMaxWidth(), stil = true) { keus = null; if ((uit as? AdresUitslag.Gevonden)?.l?.size == 1) uit = null }
         return }
-    if (ineens) { AdresVeld("Adres, plaats of locatie", true, {}) { x -> keus = Punt(x.lat, x.lon) to EigenAdres.ontleed(x.naam) }; Knop("Los invullen", Modifier.fillMaxWidth(), stil = true) { ineens = false }; return }
+    if (ineens) { AdresVeld(tr("Adres, plaats of locatie"), true, {}) { x -> keus = Punt(x.lat, x.lon) to EigenAdres.ontleed(x.naam) }; Knop(tr("Los invullen"), Modifier.fillMaxWidth(), stil = true) { ineens = false }; return }
     LaunchedEffect(zoekt) { if (zoekt) { val u = AdresZoeker.zoek(a); uit = u; (u as? AdresUitslag.Gevonden)?.l?.singleOrNull()?.let { keus = Punt(it.lat, it.lon) to a.copy(tekst = it.naam) }; zoekt = false } }
     fun zoek() { if (a.compleet) { focus.clearFocus(); uit = null; zoekt = true } }
     @Composable fun veld(t: String, w: String, m: Modifier, laatste: Boolean = false, zet: (String) -> Unit) = OutlinedTextField(w, { uit = null; zet(it.take(80)) }, m, label = { Text(t, maxLines = 1) }, singleLine = true, shape = RoundedCornerShape(16.dp), colors = velden(),
         keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = if (laatste) ImeAction.Search else ImeAction.Next), keyboardActions = KeyboardActions(onSearch = { zoek() }))
-    veld("Straat", a.straat, Modifier.fillMaxWidth()) { a = a.copy(straat = it) }
-    if (LocalDensity.current.fontScale > 1.25f) { veld("Huisnummer", a.nummer, Modifier.fillMaxWidth()) { a = a.copy(nummer = it) }; veld("Plaats", a.plaats, Modifier.fillMaxWidth(), true) { a = a.copy(plaats = it) } }
-    else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { veld("Huisnummer", a.nummer, Modifier.weight(1f)) { a = a.copy(nummer = it) }; veld("Plaats", a.plaats, Modifier.weight(1.4f), true) { a = a.copy(plaats = it) } }
-    Klein("Zet een toevoeging bij het nummer, zoals 12A of 12-2.")
-    Box { Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(K.vlak).clickable(role = Role.DropdownList) { landen = true }.padding(16.dp, 14.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Klein("Land"); Text(landNaam(a.land), fontWeight = FontWeight.SemiBold) }; Icon(Icons.Outlined.ExpandMore, null, tint = K.grijs) }
+    veld(tr("Straat"), a.straat, Modifier.fillMaxWidth()) { a = a.copy(straat = it) }
+    if (LocalDensity.current.fontScale > 1.25f) { veld(tr("Huisnummer"), a.nummer, Modifier.fillMaxWidth()) { a = a.copy(nummer = it) }; veld(tr("Plaats"), a.plaats, Modifier.fillMaxWidth(), true) { a = a.copy(plaats = it) } }
+    else Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { veld(tr("Huisnummer"), a.nummer, Modifier.weight(1f)) { a = a.copy(nummer = it) }; veld(tr("Plaats"), a.plaats, Modifier.weight(1.4f), true) { a = a.copy(plaats = it) } }
+    Klein(tr("Zet een toevoeging bij het nummer, zoals 12A of 12-2."))
+    Box { Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(K.vlak).clickable(role = Role.DropdownList) { landen = true }.padding(16.dp, 14.dp), verticalAlignment = Alignment.CenterVertically) { Column(Modifier.weight(1f)) { Klein(tr("Land")); Text(landNaam(a.land), fontWeight = FontWeight.SemiBold) }; Icon(Icons.Outlined.ExpandMore, null, tint = K.grijs) }
         DropdownMenu(landen, { landen = false }) { LANDEN.forEach { l -> DropdownMenuItem({ Text(landNaam(l)) }, { a = a.copy(land = l); uit = null; landen = false }) } } }
     when (val u = uit) {
-        AdresUitslag.Niet -> Text("We kunnen dit adres niet vinden. Controleer straat, huisnummer en plaats.", color = K.bezetTekst, fontWeight = FontWeight.SemiBold)
-        AdresUitslag.GeenVerbinding -> Text("Zoeken lukt nu niet. Controleer je internet.", color = K.bezetTekst, fontWeight = FontWeight.SemiBold)
-        is AdresUitslag.GeenNummer -> { Text("We vinden de straat wel, maar dit huisnummer niet.", color = K.bezetTekst, fontWeight = FontWeight.SemiBold); Knop("Toch gebruiken", Modifier.fillMaxWidth(), stil = true) { keus = Punt(u.bij.lat, u.bij.lon) to a.copy(tekst = "") } }
-        is AdresUitslag.Gevonden -> { Text("Welk adres bedoel je?", fontWeight = FontWeight.Bold); Vlak(ruimte = 6.dp) { u.l.forEach { t -> Regel(Icons.Outlined.Place, t.naam) { keus = Punt(t.lat, t.lon) to a.copy(nummer = t.nummer.ifEmpty { a.nummer }, tekst = t.naam) } } } }
+        AdresUitslag.Niet -> Text(tr("We kunnen dit adres niet vinden. Controleer straat, huisnummer en plaats."), color = K.bezetTekst, fontWeight = FontWeight.SemiBold)
+        AdresUitslag.GeenVerbinding -> Text(tr("Zoeken lukt nu niet. Controleer je internet."), color = K.bezetTekst, fontWeight = FontWeight.SemiBold)
+        is AdresUitslag.GeenNummer -> { Text(tr("We vinden de straat wel, maar dit huisnummer niet."), color = K.bezetTekst, fontWeight = FontWeight.SemiBold); Knop(tr("Toch gebruiken"), Modifier.fillMaxWidth(), stil = true) { keus = Punt(u.bij.lat, u.bij.lon) to a.copy(tekst = "") } }
+        is AdresUitslag.Gevonden -> { Text(tr("Welk adres bedoel je?"), fontWeight = FontWeight.Bold); Vlak(ruimte = 6.dp) { u.l.forEach { t -> Regel(Icons.Outlined.Place, t.naam) { keus = Punt(t.lat, t.lon) to a.copy(nummer = t.nummer.ifEmpty { a.nummer }, tekst = t.naam) } } } }
         null -> {}
     }
-    Knop(if (zoekt) "Even zoeken" else "Adres zoeken", Modifier.fillMaxWidth(), Icons.Outlined.Search, aan = a.compleet && !zoekt) { zoek() }
-    Vlak(ruimte = 6.dp) { Regel(Icons.Outlined.TravelExplore, "Zoek in één keer", "Typ het hele adres of een plek") { ineens = true }
-        if (hier != null) Regel(Icons.Outlined.NearMe, "Mijn plek nu") { keus = hier to EigenAdres(tekst = "Mijn plek nu") } }
-    if (bestaat) Knop("Verwijderen", Modifier.fillMaxWidth(), Icons.Outlined.Delete, stil = true, klik = verwijder)
-    Klein("Het adres blijft op dit toestel en gaat alleen naar de adreszoeker.")
+    Knop(if (zoekt) tr("Even zoeken") else tr("Adres zoeken"), Modifier.fillMaxWidth(), Icons.Outlined.Search, aan = a.compleet && !zoekt) { zoek() }
+    Vlak(ruimte = 6.dp) { Regel(Icons.Outlined.TravelExplore, tr("Zoek in één keer"), tr("Typ het hele adres of een plek")) { ineens = true }
+        if (hier != null) Regel(Icons.Outlined.NearMe, tr("Mijn plek nu")) { keus = hier to EigenAdres(tekst = tr("Mijn plek nu")) } }
+    if (bestaat) Knop(tr("Verwijderen"), Modifier.fillMaxWidth(), Icons.Outlined.Delete, stil = true, klik = verwijder)
+    Klein(tr("Het adres blijft op dit toestel en gaat alleen naar de adreszoeker."))
 }

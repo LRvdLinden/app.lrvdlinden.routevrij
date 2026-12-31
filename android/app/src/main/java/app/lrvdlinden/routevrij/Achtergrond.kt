@@ -18,7 +18,7 @@ fun app(c: Context) = c.applicationContext as RoutevrijApp
 
 object Meldingen {
     fun kanalen(c: Context) = c.getSystemService(NotificationManager::class.java).createNotificationChannels(listOf(
-        NotificationChannel("navi", "Navigatie", NotificationManager.IMPORTANCE_LOW), NotificationChannel("vertrek", "Herinnering vertrek", NotificationManager.IMPORTANCE_HIGH)))
+        NotificationChannel("navi", tr("Navigatie"), NotificationManager.IMPORTANCE_LOW), NotificationChannel("vertrek", tr("Herinnering vertrek"), NotificationManager.IMPORTANCE_HIGH)))
     fun mag(c: Context) = NotificationManagerCompat.from(c).areNotificationsEnabled() && (Build.VERSION.SDK_INT < 33 || ContextCompat.checkSelfPermission(c, Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
     fun open(c: Context, uri: Uri): PendingIntent = PendingIntent.getActivity(c, uri.toString().hashCode(), Intent(Intent.ACTION_VIEW, uri, c, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
     @Suppress("MissingPermission") fun toon(c: Context, kanaal: String, id: Int, titel: String, tekst: String, uri: Uri) {

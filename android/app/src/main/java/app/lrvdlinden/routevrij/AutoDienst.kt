@@ -72,7 +72,7 @@ class KaartOpVlak(private val c: android.content.Context, private val rit: Rit, 
 private class AutoTraject(c: android.content.Context, private val rit: Rit, private val dpi: Float) : android.view.View(c) {
     var vrij = android.graphics.Rect(); private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
     override fun onDraw(k: Canvas) { val t = rit.v?.traject ?: rit.mee?.traject ?: return; if (rit.gepauzeerd) return; val g = rit.v?.gemiddeld ?: rit.mee?.gemiddeld; val fout = g != null && t.limiet > 0 && Math.round(g) > t.limiet
-        val tekst = (if (g == null) "Trajectcontrole" else "Gemiddeld ${Math.round(g)}") + if (t.limiet > 0) ", max ${t.limiet}" else ""; p.textSize = 22 * dpi; p.isFakeBoldText = true; val b = p.measureText(tekst) + 32 * dpi; val h = 44 * dpi; val x = vrij.exactCenterX() - b / 2; val y = vrij.bottom - h - 12 * dpi
+        val tekst = (if (g == null) tr("Trajectcontrole") else tr("Gemiddeld %1", Math.round(g))) + if (t.limiet > 0) ", max ${t.limiet}" else ""; p.textSize = 22 * dpi; p.isFakeBoldText = true; val b = p.measureText(tekst) + 32 * dpi; val h = 44 * dpi; val x = vrij.exactCenterX() - b / 2; val y = vrij.bottom - h - 12 * dpi
         p.color = if (fout) 0xFFFF9A4D.toInt() else 0xFF1C1533.toInt(); k.drawRoundRect(x, y, x + b, y + h, h / 2, h / 2, p); p.color = if (fout) 0xFF1C1533.toInt() else -1; k.drawText(tekst, x + 16 * dpi, y + h / 2 - (p.ascent() + p.descent()) / 2, p) }
 }
 
@@ -99,9 +99,9 @@ private fun grens(c: CarContext, soort: Int, std: Int) = runCatching { c.getCarS
 /** Een regel in een lijst op het autoscherm. */
 class AutoRegel(val titel: String, val onder: String? = null, val beeld: Int? = null, val klik: () -> Unit)
 /** Lijst met tikbare regels. Tijdens het rijden mogen er meestal zes in beeld; wat er niet op past staat achter "Meer". Null is nog laden. */
-internal class AutoLijst(c: CarContext, private val titel: String, private val leeg: String = "Niets gevonden", private val regels: () -> List<AutoRegel>?) : Screen(c) {
+internal class AutoLijst(c: CarContext, private val titel: String, private val leeg: String = tr("Niets gevonden"), private val regels: () -> List<AutoRegel>?) : Screen(c) {
     override fun onGetTemplate(): Template { val l = regels(); val b = ListTemplate.Builder().setTitle(titel).setHeaderAction(Action.BACK); if (l == null) return b.setLoading(true).build()
-        val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_LIST, 6); val toon = if (l.size > n) l.take(n - 1) + AutoRegel("Meer") { screenManager.push(AutoLijst(carContext, titel) { regels()?.drop(n - 1) }) } else l
+        val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_LIST, 6); val toon = if (l.size > n) l.take(n - 1) + AutoRegel(tr("Meer")) { screenManager.push(AutoLijst(carContext, titel) { regels()?.drop(n - 1) }) } else l
         return b.setSingleList(ItemList.Builder().setNoItemsMessage(leeg).apply { toon.forEach { x -> addItem(Row.Builder().setTitle(x.titel).apply { x.onder?.let { addText(it) }; x.beeld?.let { setImage(plaatje(carContext, it)) } }.setOnClickListener { x.klik() }.build()) } }.build()).build() }
 }
 
@@ -113,7 +113,7 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
         nav.setNavigationManagerCallback(object : NavigationManagerCallback { override fun onStopNavigation() { rit.stop() } })
         lifecycleScope.launch { snapshotFlow { listOf(rit.fase, rit.keuze, rit.voorstel, rit.stil, rit.zoekt, rit.v?.stap, rit.v?.straks?.id, rit.gepauzeerd, rit.mee?.straks?.first?.id, rit.via.size, rit.navi.auto, rit.navi.thuis, rit.navi.werk, rit.navi.recent, staat.hier == null, rit.overzicht) }.collect { meldStand(); invalidate() } }
         lifecycleScope.launch { snapshotFlow { rit.bericht }.collect { t -> t?.let(::toast) } }
-        lifecycleScope.launch { snapshotFlow { rit.bevestig }.collect { x -> if (x == null) weg("vraag") else alarm("vraag", "Is dit er nog?", x.vraag.tekst, beeldVan(x.vraag.soort), 8000, "Ja" to { rit.antwoord(true) }, "Nee" to { rit.antwoord(false) }) } }
+        lifecycleScope.launch { snapshotFlow { rit.bevestig }.collect { x -> if (x == null) weg("vraag") else alarm("vraag", tr("Is dit er nog?"), x.vraag.tekst, beeldVan(x.vraag.soort), 8000, tr("Ja") to { rit.antwoord(true) }, tr("Nee") to { rit.antwoord(false) }) } }
         lifecycleScope.launch { snapshotFlow { rit.tik }.collect { waarschuw(); if (rit.fase == Fase.MEERIJDEN && System.currentTimeMillis() - laatste > 1500) { laatste = System.currentTimeMillis(); invalidate() }; if (rit.fase == Fase.RIJDEN && System.currentTimeMillis() - laatste > 1500) { laatste = System.currentTimeMillis(); reisstand(); invalidate() } } }
     }
     /** Wat het autoscherm aankan; onbekend zolang de verbinding nog wordt opgezet. */
@@ -129,10 +129,10 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
     private fun waarschuw() {
         if (!rit.onderweg) return; val g = rit.v; val m = rit.mee; val kmu = g?.kmu ?: m?.kmu ?: return
         val f = g?.flits?.let { it to it.op - g.op } ?: m?.flits; val x = g?.straks?.let { it to it.op - g.op } ?: m?.straks; val t = g?.traject ?: m?.traject; val gem = (g?.gemiddeld ?: m?.gemiddeld)?.let { Math.round(it) }
-        if (f != null && getoond.add("f" + f.first.id)) alarm("flits", "${NaviTekst.flits(f.first.soort)} over ${NaviTekst.afstand(f.second)}", f.first.limiet.takeIf { it > 0 }?.let { "Maximumsnelheid $it" }, beeldVan(f.first.soort), 10_000)
-        else if (x != null && x.first.soort in Voortgang.LET_OP && x.second < maxOf(600.0, kmu * 15) && getoond.add("v" + x.first.id)) alarm("verkeer", NaviTekst.melding(x.first), "Over ${NaviTekst.afstand(maxOf(0.0, x.second))}", beeldVan(x.first.soort), 10_000)
-        if (t == null) teHard = null else if (gem != null && getoond.add("t" + t.id)) alarm("traject", "Trajectcontrole, gemiddeld $gem", if (t.limiet > 0) "Maximumsnelheid ${t.limiet}" else null, R.drawable.verkeer_traject, 10_000)
-        else if (gem != null && t.limiet > 0 && gem > t.limiet) { if (teHard != t.id) { teHard = t.id; alarm("traject", "Je gemiddelde is $gem", "De maximumsnelheid is ${t.limiet}", R.drawable.verkeer_traject, 10_000) } } else teHard = null
+        if (f != null && getoond.add("f" + f.first.id)) alarm("flits", tr("%1 over %2", NaviTekst.flits(f.first.soort), NaviTekst.afstand(f.second)), f.first.limiet.takeIf { it > 0 }?.let { tr("Maximumsnelheid %1", it) }, beeldVan(f.first.soort), 10_000)
+        else if (x != null && x.first.soort in Voortgang.LET_OP && x.second < maxOf(600.0, kmu * 15) && getoond.add("v" + x.first.id)) alarm("verkeer", NaviTekst.melding(x.first), tr("Over %1", NaviTekst.afstand(maxOf(0.0, x.second))), beeldVan(x.first.soort), 10_000)
+        if (t == null) teHard = null else if (gem != null && getoond.add("t" + t.id)) alarm("traject", tr("Trajectcontrole, gemiddeld %1", gem), if (t.limiet > 0) tr("Maximumsnelheid %1", t.limiet) else null, R.drawable.verkeer_traject, 10_000)
+        else if (gem != null && t.limiet > 0 && gem > t.limiet) { if (teHard != t.id) { teHard = t.id; alarm("traject", tr("Je gemiddelde is %1", gem), tr("De maximumsnelheid is %1", t.limiet), R.drawable.verkeer_traject, 10_000) } } else teHard = null
     }
     override fun onDestroy(owner: LifecycleOwner) { if (bezig) runCatching { nav.navigationEnded() } }
     private fun meldStand() {
@@ -140,54 +140,54 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
         val nu = rit.fase == Fase.RIJDEN; if (nu != bezig) { bezig = nu; runCatching { if (nu) nav.navigationStarted() else nav.navigationEnded() } }
         val x = rit.voorstel; if (x != null && x !== gemeld) { gemeld = x
             val a = Alert.Builder(x.hashCode(), CarText.create(x.kop), 20_000).setSubtitle(CarText.create(x.tekst)).setIcon(beeld(teken(96, 96) { DrawScopeStap(NaviStap("aanhouden", "licht_rechts", "", "", "", "", null, 0, null, 0, 0, 0), this, Color.White, Limoen) }))
-                .addAction(Action.Builder().setTitle(x.ja).setFlags(Action.FLAG_PRIMARY).setOnClickListener { rit.neemVoorstel() }.build()).addAction(Action.Builder().setTitle("Blijf").setOnClickListener { rit.wijsAf() }.build()).build()
+                .addAction(Action.Builder().setTitle(x.ja).setFlags(Action.FLAG_PRIMARY).setOnClickListener { rit.neemVoorstel() }.build()).addAction(Action.Builder().setTitle(tr("Blijf")).setOnClickListener { rit.wijsAf() }.build()).build()
             runCatching { carContext.getCarService(AppManager::class.java).showAlert(a) } }
     }
     private fun duurNaar(s: Int, m: Double) = TravelEstimate.Builder(meet(m), DateTimeWithZone.create(System.currentTimeMillis() + s * 1000L, TimeZone.getDefault())).setRemainingTimeSeconds(s.toLong()).setRemainingTimeColor(if (rit.v?.komend?.any { it.soort == "file" } == true) CarColor.YELLOW else CarColor.GREEN).build()
-    private fun reisstand() { val g = rit.v ?: return; runCatching { nav.updateTrip(Trip.Builder().addStep(stap(g), duurNaar((g.totStap / maxOf(3.0, g.kmu / 3.6)).toInt(), g.totStap)).addDestination(Destination.Builder().setName(rit.doel?.naam ?: "Bestemming").build(), duurNaar(rit.restSeconden, g.restMeters)).build()) } }
+    private fun reisstand() { val g = rit.v ?: return; runCatching { nav.updateTrip(Trip.Builder().addStep(stap(g), duurNaar((g.totStap / maxOf(3.0, g.kmu / 3.6)).toInt(), g.totStap)).addDestination(Destination.Builder().setName(rit.doel?.naam ?: tr("Bestemming")).build(), duurNaar(rit.restSeconden, g.restMeters)).build()) } }
 
-    override fun onGetTemplate(): Template = when (rit.fase) { Fase.UIT -> kies(); Fase.KIEZEN -> routes(); Fase.RIJDEN -> if (rit.gepauzeerd) bericht("Gepauzeerd", rit.doel?.naam, knop("Hervatten") { rit.hervat() }, knop("Stop") { rit.stop() }) else rijden(); Fase.MEERIJDEN -> meerijden(); Fase.ZOEKEN -> bericht(null); Fase.FOUT -> bericht(rit.fout)
-        Fase.ER -> bericht("Je bent er", rit.doel?.naam, *listOfNotNull(if (rit.modus == "auto") knop("Onthoud waar ik sta") { rit.parkeer(); rit.zegBericht("We onthouden waar je auto staat."); rit.stop() } else null, knop("Klaar") { rit.stop() }).toTypedArray()) }
+    override fun onGetTemplate(): Template = when (rit.fase) { Fase.UIT -> kies(); Fase.KIEZEN -> routes(); Fase.RIJDEN -> if (rit.gepauzeerd) bericht(tr("Gepauzeerd"), rit.doel?.naam, knop(tr("Hervatten")) { rit.hervat() }, knop(tr("Stop")) { rit.stop() }) else rijden(); Fase.MEERIJDEN -> meerijden(); Fase.ZOEKEN -> bericht(null); Fase.FOUT -> bericht(rit.fout)
+        Fase.ER -> bericht(tr("Je bent er"), rit.doel?.naam, *listOfNotNull(if (rit.modus == "auto") knop(tr("Onthoud waar ik sta")) { rit.parkeer(); rit.zegBericht(tr("We onthouden waar je auto staat.")); rit.stop() } else null, knop(tr("Klaar")) { rit.stop() }).toTypedArray()) }
 
     private fun balk(vararg a: Action) = ActionStrip.Builder().apply { a.forEach(::addAction) }.build()
     private fun knop(t: String, f: () -> Unit) = Action.Builder().setTitle(t).setOnClickListener { f() }.build()
     /** Zonder rit: Thuis, Werk en waar je laatst heen reed. */
     private fun kies(): Template {
-        val l = ItemList.Builder().setNoItemsMessage("Kies Zoeken om een adres te vinden"); val bak = SpannableHier(); val navi = staat.navi; val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST, 6)
+        val l = ItemList.Builder().setNoItemsMessage(tr("Kies Zoeken om een adres te vinden")); val bak = SpannableHier(); val navi = staat.navi; val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_PLACE_LIST, 6)
         fun regel(naam: String, onder: String?, q: Pair<Double, Double>?, klik: () -> Unit) { val m = if (q == null) null else staat.hier?.let { meters(it.first, it.second, q.first, q.second) }
             // zonder afstand keurt de bibliotheek een regel alleen goed als hij naar een volgend scherm leidt
             l.addItem(Row.Builder().setTitle(if (m != null) bak.met(naam, m) else naam).apply { onder?.let { addText(it) }; if (m == null) setBrowsable(true) }.setOnClickListener { klik() }.build()) }
         val eigen = listOfNotNull(navi.thuis, navi.werk); eigen.forEach { p -> regel(p.naam, null, p.lat to p.lon) { rit.begin(p) } }
         val rest = navi.favorieten + navi.recent.filterNot(navi::isFavoriet); val meer = navi.routes.isNotEmpty() || rest.size > n - eigen.size
-        rest.take((n - eigen.size - if (meer) 1 else 0).coerceAtLeast(0)).forEach { p -> regel(p.naam, if (navi.isFavoriet(p)) "Favoriet" else null, p.lat to p.lon) { rit.begin(p) } }
-        if (meer) regel("Recent en opgeslagen", null, null) { screenManager.push(bestemmingen()) }
+        rest.take((n - eigen.size - if (meer) 1 else 0).coerceAtLeast(0)).forEach { p -> regel(p.naam, if (navi.isFavoriet(p)) tr("Favoriet") else null, p.lat to p.lon) { rit.begin(p) } }
+        if (meer) regel(tr("Recent en opgeslagen"), null, null) { screenManager.push(bestemmingen()) }
         // twee knoppen mag, waarvan een met tekst
-        return PlaceListNavigationTemplate.Builder().setTitle("Routevrij").setHeaderAction(Action.APP_ICON).setItemList(l.build()).setActionStrip(balk(knop("Zoeken") { screenManager.push(AutoZoek(carContext, staat)) }, icoon(R.drawable.ic_meerijden) { rit.meerijden() })).build()
+        return PlaceListNavigationTemplate.Builder().setTitle("Routevrij").setHeaderAction(Action.APP_ICON).setItemList(l.build()).setActionStrip(balk(knop(tr("Zoeken")) { screenManager.push(AutoZoek(carContext, staat)) }, icoon(R.drawable.ic_meerijden) { rit.meerijden() })).build()
     }
     private fun icoon(res: Int, f: () -> Unit) = Action.Builder().setIcon(plaatje(carContext, res)).setOnClickListener { f() }.build()
     private fun terug() { runCatching { screenManager.popToRoot() } }
-    private fun bestemmingen() = AutoLijst(carContext, "Recent en opgeslagen") { val navi = staat.navi
-        navi.routes.map { r -> AutoRegel(r.naam, routeOnder(r)) { terug(); rit.begin(r.doel, r.tussen, r.modus) } } + (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).map { p -> AutoRegel(p.naam, if (navi.isFavoriet(p)) "Favoriet" else null) { terug(); rit.begin(p) } } }
-    private fun melden() = AutoLijst(carContext, "Melden") { Rit.MELDINGEN.map { (w, t) -> AutoRegel(t, beeld = beeldVan(w)) { terug(); rit.meld(w) } } }
-    private fun meer() = AutoLijst(carContext, "Je rit") { listOfNotNull(AutoRegel("Stop langs de route", "Koffie, toilet, supermarkt of eten") { screenManager.push(langs()) }, AutoRegel("Tussenstop zoeken", "Adres of plaats") { screenManager.push(AutoZoek(carContext, staat, true)) },
-        rit.via.firstOrNull()?.let { x -> AutoRegel("Sla volgende stop over", x.naam) { terug(); rit.slaOver() } }, AutoRegel(if (rit.stil) "Stem aan" else "Stem uit") { rit.wisselStem(); terug() }, AutoRegel(if (rit.overzicht) "Terug naar de rit" else "Hele route") { rit.overzicht = !rit.overzicht; terug() }) }
-    private fun langs() = AutoLijst(carContext, "Langs de route") { Rit.LANGS.map { (w, t) -> AutoRegel(t) { screenManager.push(gevonden(w, t)) } } }
+    private fun bestemmingen() = AutoLijst(carContext, tr("Recent en opgeslagen")) { val navi = staat.navi
+        navi.routes.map { r -> AutoRegel(r.naam, routeOnder(r)) { terug(); rit.begin(r.doel, r.tussen, r.modus) } } + (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).map { p -> AutoRegel(p.naam, if (navi.isFavoriet(p)) tr("Favoriet") else null) { terug(); rit.begin(p) } } }
+    private fun melden() = AutoLijst(carContext, tr("Melden")) { Rit.MELDINGEN.map { (w, t) -> AutoRegel(t, beeld = beeldVan(w)) { terug(); rit.meld(w) } } }
+    private fun meer() = AutoLijst(carContext, tr("Je rit")) { listOfNotNull(AutoRegel(tr("Stop langs de route"), tr("Koffie, toilet, supermarkt of eten")) { screenManager.push(langs()) }, AutoRegel(tr("Tussenstop zoeken"), tr("Adres of plaats")) { screenManager.push(AutoZoek(carContext, staat, true)) },
+        rit.via.firstOrNull()?.let { x -> AutoRegel(tr("Sla volgende stop over"), x.naam) { terug(); rit.slaOver() } }, AutoRegel(if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem(); terug() }, AutoRegel(if (rit.overzicht) tr("Terug naar de rit") else tr("Hele route")) { rit.overzicht = !rit.overzicht; terug() }) }
+    private fun langs() = AutoLijst(carContext, tr("Langs de route")) { Rit.LANGS.map { (w, t) -> AutoRegel(t) { screenManager.push(gevonden(w, t)) } } }
     private fun gevonden(w: String, t: String): Screen { var l: List<LangsPlek>? = null; var fout = false; lateinit var s: Screen
-        s = AutoLijst(carContext, t, "Niets gevonden langs je route") { if (fout) listOf(AutoRegel("Zoeken lukt nu niet") { s.screenManager.pop() }) else l?.map { p -> AutoRegel(p.naam, langsOnder(p)) { terug(); rit.voegToe(Plek("langs", p.naam, p.lat, p.lon)) } } }
+        s = AutoLijst(carContext, t, tr("Niets gevonden langs je route")) { if (fout) listOf(AutoRegel(tr("Zoeken lukt nu niet")) { s.screenManager.pop() }) else l?.map { p -> AutoRegel(p.naam, langsOnder(p)) { terug(); rit.voegToe(Plek("langs", p.naam, p.lat, p.lon)) } } }
         lifecycleScope.launch { runCatching { rit.zoekLangs(w) }.onSuccess { l = it }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it; fout = true }; s.invalidate() }; return s }
     private class SpannableHier { fun met(t: String, m: Double): CharSequence = android.text.SpannableString("$t \u00b7  ").apply { setSpan(DistanceSpan.create(meet(m)), length - 1, length, android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE) } }
     private fun routes(): Template {
         val l = ItemList.Builder().setSelectedIndex(rit.keuze).setOnSelectedListener { rit.kies(it) }.setOnItemsVisibilityChangedListener { _, _ -> }
-        fun kenmerk(r: NaviRoute) = listOfNotNull(r.kenmerk.ifEmpty { null }, if (r.tol) "bevat tol" else null, if (r.veer) "met veerpont" else null).joinToString(", ").replaceFirstChar { it.uppercase() }
+        fun kenmerk(r: NaviRoute) = listOfNotNull(r.kenmerk.ifEmpty { null }?.let { tr(it) }, if (r.tol) tr("bevat tol") else null, if (r.veer) tr("met veerpont") else null).joinToString(", ").replaceFirstChar { it.uppercase() }
         rit.routes.take(3).forEachIndexed { i, r -> val s = r.totaal
-            val t = android.text.SpannableString("  \u00b7 ${if (r.via.isEmpty()) "Route ${i + 1}" else "Via ${r.via}"}").apply { setSpan(DurationSpan.create(s.toLong()), 0, 1, android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE) }
-            l.addItem(Row.Builder().setTitle(t).addText(if (r.vertraging >= 60) "${r.vertraging / 60} min file" else "Geen files").apply { kenmerk(r).takeIf { it.isNotEmpty() }?.let { addText(it) } }.build()) }
-        return RoutePreviewNavigationTemplate.Builder().setTitle(rit.doel?.naam ?: "Route").setHeaderAction(Action.BACK).setItemList(l.build()).setNavigateAction(knop("Start") { rit.start() }).build()
+            val t = android.text.SpannableString("  \u00b7 ${if (r.via.isEmpty()) tr("Route %1", i + 1) else tr("Via %1", r.via)}").apply { setSpan(DurationSpan.create(s.toLong()), 0, 1, android.text.Spanned.SPAN_INCLUSIVE_INCLUSIVE) }
+            l.addItem(Row.Builder().setTitle(t).addText(if (r.vertraging >= 60) tr("%1 min file", r.vertraging / 60) else tr("Geen files")).apply { kenmerk(r).takeIf { it.isNotEmpty() }?.let { addText(it) } }.build()) }
+        return RoutePreviewNavigationTemplate.Builder().setTitle(rit.doel?.naam ?: tr("Route")).setHeaderAction(Action.BACK).setItemList(l.build()).setNavigateAction(knop(tr("Start")) { rit.start() }).build()
     }
-    private fun bericht(t: String?, onder: String? = null, vararg knoppen: Action = arrayOf(knop("Sluit") { rit.stop() })): Template = NavigationTemplate.Builder().setActionStrip(balk(*knoppen)).apply { if (t == null) setNavigationInfo(RoutingInfo.Builder().setLoading(true).build()) else setNavigationInfo(MessageInfo.Builder(t).apply { onder?.let { setText(it) } }.build()) }.build()
+    private fun bericht(t: String?, onder: String? = null, vararg knoppen: Action = arrayOf(knop(tr("Sluit")) { rit.stop() })): Template = NavigationTemplate.Builder().setActionStrip(balk(*knoppen)).apply { if (t == null) setNavigationInfo(RoutingInfo.Builder().setLoading(true).build()) else setNavigationInfo(MessageInfo.Builder(t).apply { onder?.let { setText(it) } }.build()) }.build()
     private fun meerijden(): Template { val m = rit.mee; val f = m?.flits; val x = m?.straks
-        return NavigationTemplate.Builder().setBackgroundColor(PAARS).setActionStrip(balk(knop("Melden") { screenManager.push(melden()) }, knop("Zoeken") { screenManager.push(AutoZoek(carContext, staat)) }, knop("Stop") { rit.stop() }))
-            .apply { val (kop, onder, b) = if (f != null) Triple(NaviTekst.flits(f.first.soort), "Over ${NaviTekst.afstand(f.second)}", f.first.soort) else if (x != null) Triple(NaviTekst.melding(x.first), "Over ${NaviTekst.afstand(x.second)}", x.first.soort) else return@apply
+        return NavigationTemplate.Builder().setBackgroundColor(PAARS).setActionStrip(balk(knop(tr("Melden")) { screenManager.push(melden()) }, knop(tr("Zoeken")) { screenManager.push(AutoZoek(carContext, staat)) }, knop(tr("Stop")) { rit.stop() }))
+            .apply { val (kop, onder, b) = if (f != null) Triple(NaviTekst.flits(f.first.soort), tr("Over %1", NaviTekst.afstand(f.second)), f.first.soort) else if (x != null) Triple(NaviTekst.melding(x.first), tr("Over %1", NaviTekst.afstand(x.second)), x.first.soort) else return@apply
                 setNavigationInfo(MessageInfo.Builder(kop).setText(onder).setImage(plaatje(carContext, beeldVan(b))).build()) }.build() }
 
     private fun stap(g: Voortgang): Step {
@@ -208,7 +208,7 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
         val g = rit.v ?: return bericht(null); val info = if (rit.zoekt) RoutingInfo.Builder().setLoading(true).build() else RoutingInfo.Builder().setCurrentStep(stap(g), meet(g.totStap)).build()
         return NavigationTemplate.Builder().setNavigationInfo(info).setDestinationTravelEstimate(duurNaar(rit.restSeconden, g.restMeters)).setBackgroundColor(PAARS)
             // hooguit vier knoppen; op de kaart zelf alleen iconen
-            .setActionStrip(balk(knop("Melden") { screenManager.push(melden()) }, knop("Meer") { screenManager.push(meer()) }, knop("Stop") { rit.stop() }))
+            .setActionStrip(balk(knop(tr("Melden")) { screenManager.push(melden()) }, knop(tr("Meer")) { screenManager.push(meer()) }, knop(tr("Stop")) { rit.stop() }))
             .apply { if (niveau >= 2) setMapActionStrip(balk(icoon(if (rit.stil) R.drawable.ic_stem_uit else R.drawable.ic_stem) { rit.wisselStem() }, icoon(if (rit.overzicht) R.drawable.ic_meerijden else R.drawable.ic_overzicht) { rit.overzicht = !rit.overzicht })) }.build()
     }
     private companion object { val PAARS = CarColor.createCustom(0xFF44209A.toInt(), 0xFF44209A.toInt()) }
@@ -217,6 +217,6 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
 private class AutoZoek(c: CarContext, private val staat: Staat, private val stop: Boolean = false) : Screen(c) {
     private var l: List<Adres>? = null; private var taak: kotlinx.coroutines.Job? = null
     private fun zoek(t: String) { taak?.cancel(); if (t.length < 3) { l = null; invalidate(); return }; taak = lifecycleScope.launch { delay(400); l = zoekOveral(t, staat.hier?.let { Punt(it.first, it.second) }); invalidate() } }
-    override fun onGetTemplate(): Template = SearchTemplate.Builder(object : SearchTemplate.SearchCallback { override fun onSearchTextChanged(t: String) = zoek(t); override fun onSearchSubmitted(t: String) = zoek(t) }).setHeaderAction(Action.BACK).setSearchHint("Adres of plaats").setShowKeyboardByDefault(true)
-        .setItemList(ItemList.Builder().setNoItemsMessage(if (l == null) "Zoek waar je heen wilt" else "Niets gevonden").apply { l.orEmpty().take(6).forEach { a -> addItem(Row.Builder().setTitle(a.naam).setOnClickListener { screenManager.popToRoot(); val p = Plek("adres", a.naam, a.lat, a.lon); if (stop) staat.rit.voegToe(p) else staat.rit.begin(p) }.build()) } }.build()).build()
+    override fun onGetTemplate(): Template = SearchTemplate.Builder(object : SearchTemplate.SearchCallback { override fun onSearchTextChanged(t: String) = zoek(t); override fun onSearchSubmitted(t: String) = zoek(t) }).setHeaderAction(Action.BACK).setSearchHint(tr("Adres of plaats")).setShowKeyboardByDefault(true)
+        .setItemList(ItemList.Builder().setNoItemsMessage(if (l == null) tr("Zoek waar je heen wilt") else tr("Niets gevonden")).apply { l.orEmpty().take(6).forEach { a -> addItem(Row.Builder().setTitle(a.naam).setOnClickListener { screenManager.popToRoot(); val p = Plek("adres", a.naam, a.lat, a.lon); if (stop) staat.rit.voegToe(p) else staat.rit.begin(p) }.build()) } }.build()).build()
 }

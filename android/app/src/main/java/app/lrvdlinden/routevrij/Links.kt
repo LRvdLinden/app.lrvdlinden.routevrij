@@ -34,7 +34,7 @@ object Links {
         if (PLEK.matches(q)) return plek(q)?.let { Opdracht.Naar(it, modus, vermijd) }
         return schoon(q, 200).takeIf { it.length >= 2 }?.let { Opdracht.Zoek(it, modus, vermijd) } }
     private fun plek(t: String): Plek? { val m = PLEK.find(t) ?: return null; val la = m.groupValues[1].toDoubleOrNull() ?: return null; val lo = m.groupValues[2].toDoubleOrNull() ?: return null
-        return if (geldig(la, lo)) Plek("adres", schoon(m.groupValues[3], 80).ifEmpty { "Gekozen plek" }, la, lo) else null }
+        return if (geldig(la, lo)) Plek("adres", schoon(m.groupValues[3], 80).ifEmpty { tr("Gekozen plek") }, la, lo) else null }
     fun geldig(la: Double, lo: Double) = la.isFinite() && lo.isFinite() && la in -85.0..85.0 && lo in -180.0..180.0 && !(la == 0.0 && lo == 0.0)
     /** Geen regeleindes, stuurtekens of tekens die de leesrichting omdraaien. */
     fun schoon(t: String, max: Int) = t.map { if (it.isISOControl() || Character.getType(it) == Character.FORMAT.toInt()) ' ' else it }.joinToString("").replace(Regex("""\s+"""), " ").trim().take(max).trim()

@@ -83,18 +83,18 @@ class MainActivity : ComponentActivity() {
     Box(Modifier.fillMaxSize()) {
         kaart(Modifier.fillMaxSize())
         Column(Modifier.align(Alignment.TopEnd).statusBarsPadding().padding(14.dp, 10.dp), Arrangement.spacedBy(10.dp)) {
-            GlasKnop(Icons.Outlined.Settings, "Instellingen") { staat.instellingen = true }
-            GlasKnop(Icons.Outlined.NearMe, "Naar mijn locatie") { if (staat.magLocatie()) staat.locatie(true) else vraag.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
-            GlasKnop(Icons.Outlined.Campaign, "Melden") { staat.meldt = true }
+            GlasKnop(Icons.Outlined.Settings, tr("Instellingen")) { staat.instellingen = true }
+            GlasKnop(Icons.Outlined.NearMe, tr("Naar mijn locatie")) { if (staat.magLocatie()) staat.locatie(true) else vraag.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
+            GlasKnop(Icons.Outlined.Campaign, tr("Melden")) { staat.meldt = true }
         }
         Column(Modifier.align(Alignment.BottomCenter).widthIn(max = 620.dp).fillMaxWidth().shadow(18.dp, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).background(K.grond, RoundedCornerShape(topStart = 30.dp, topEnd = 30.dp)).navigationBarsPadding().padding(16.dp), Arrangement.spacedBy(12.dp)) {
-            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(K.vlak).clickable(role = Role.Button) { staat.naviZoek = true }.heightIn(min = 60.dp).padding(horizontal = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Search, null, tint = K.accent); Text("Waar wil je heen?", fontWeight = FontWeight.Bold, fontSize = 19.sp) }
+            Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(K.vlak).clickable(role = Role.Button) { staat.naviZoek = true }.heightIn(min = 60.dp).padding(horizontal = 18.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Search, null, tint = K.accent); Text(tr("Waar wil je heen?"), fontWeight = FontWeight.Bold, fontSize = 19.sp) }
             Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(8.dp)) {
-                Tegel(Icons.Outlined.Home, "Thuis", navi.thuis != null, Modifier.weight(1f)) { navi.thuis?.let { rit.begin(it) } ?: run { staat.eigen = Staat.THUIS } }
-                Tegel(Icons.Outlined.WorkOutline, "Werk", navi.werk != null, Modifier.weight(1f)) { navi.werk?.let { rit.begin(it) } ?: run { staat.eigen = Staat.WERK } }
-                Tegel(Icons.Outlined.Explore, "Meerijden", true, Modifier.weight(1.15f)) { rit.meerijden() }
+                Tegel(Icons.Outlined.Home, tr("Thuis"), navi.thuis != null, Modifier.weight(1f)) { navi.thuis?.let { rit.begin(it) } ?: run { staat.eigen = Staat.THUIS } }
+                Tegel(Icons.Outlined.WorkOutline, tr("Werk"), navi.werk != null, Modifier.weight(1f)) { navi.werk?.let { rit.begin(it) } ?: run { staat.eigen = Staat.WERK } }
+                Tegel(Icons.Outlined.Explore, tr("Meerijden"), true, Modifier.weight(1.15f)) { rit.meerijden() }
             }
-            if (navi.auto != null) Vlak(ruimte = 4.dp) { Regel(Icons.AutoMirrored.Outlined.DirectionsWalk, "Loop terug naar je auto") { rit.loopNaarAuto() } }
+            if (navi.auto != null) Vlak(ruimte = 4.dp) { Regel(Icons.AutoMirrored.Outlined.DirectionsWalk, tr("Loop terug naar je auto")) { rit.loopNaarAuto() } }
             (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).take(if (navi.auto != null) 1 else 2).takeIf { it.isNotEmpty() }?.let { l -> Vlak(ruimte = 4.dp) { l.forEach { p -> Regel(if (navi.isFavoriet(p)) Icons.Outlined.StarBorder else Icons.Outlined.History, p.naam) { rit.begin(p) } } } }
         }
     }
@@ -109,13 +109,13 @@ class MainActivity : ComponentActivity() {
     staat.eigen?.let { w -> EigenPlekBlad(staat, w) { staat.eigen = null } }
     if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud { staat.meldt = false; rit.meld(it) } }
     if (!rit.bezig || staat.naviPagina) rit.bericht?.let { Bericht(it, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp, 0.dp, 20.dp, 24.dp)) }
-    staat.wacht?.let { o -> androidx.compose.material3.AlertDialog({ staat.wacht = null }, { androidx.compose.material3.TextButton({ staat.voer(o) }) { Text("Stop en ga verder", fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton({ staat.wacht = null }) { Text("Blijf rijden") } },
-        title = { Groot("Je bent al onderweg", maat = 24) }, text = { Text("Je rijdt naar ${rit.doel?.naam.orEmpty()}. Wil je die rit stoppen?") }, containerColor = K.vlak) }
+    staat.wacht?.let { o -> androidx.compose.material3.AlertDialog({ staat.wacht = null }, { androidx.compose.material3.TextButton({ staat.voer(o) }) { Text(tr("Stop en ga verder"), fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton({ staat.wacht = null }) { Text(tr("Blijf rijden")) } },
+        title = { Groot(tr("Je bent al onderweg"), maat = 24) }, text = { Text(tr("Je rijdt naar %1. Wil je die rit stoppen?", rit.doel?.naam.orEmpty())) }, containerColor = K.vlak) }
     var bewaard by remember { mutableStateOf(navi.rit.takeIf { !rit.bezig }) }      // draait het scherm onderweg, dan is dit de rit van nu
     bewaard?.takeIf { !rit.bezig }?.let { b -> val weg = { bewaard = null; navi.bewaarRit(null) }
         if (!b.geldig(System.currentTimeMillis())) SideEffect { weg() }
-        else androidx.compose.material3.AlertDialog(weg, { androidx.compose.material3.TextButton({ bewaard = null; rit.verder(b) }) { Text("Verder", fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton(weg) { Text("Nee") } },
-            title = { Groot("Verder met je rit naar ${b.doel.naam}?", maat = 24) }, text = if (b.via.isEmpty()) null else ({ Text("Met ${b.via.size} ${if (b.via.size == 1) "stop" else "stops"} onderweg.") }), containerColor = K.vlak) }
+        else androidx.compose.material3.AlertDialog(weg, { androidx.compose.material3.TextButton({ bewaard = null; rit.verder(b) }) { Text(tr("Verder"), fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton(weg) { Text(tr("Nee")) } },
+            title = { Groot(tr("Verder met je rit naar %1?", b.doel.naam), maat = 24) }, text = if (b.via.isEmpty()) null else ({ Text(if (b.via.size == 1) tr("Met 1 stop onderweg.") else tr("Met %1 stops onderweg.", b.via.size)) }), containerColor = K.vlak) }
 }
 
 @Composable fun Welkom(klaar: () -> Unit) {
@@ -125,16 +125,16 @@ class MainActivity : ComponentActivity() {
         HorizontalPager(pager, Modifier.weight(1f)) { i ->
             Column(Modifier.fillMaxSize(), Arrangement.spacedBy(18.dp, Alignment.CenterVertically)) {
                 WelkomBeeld(i, Modifier.fillMaxWidth().weight(1f, false).heightIn(max = 340.dp).fillMaxHeight().clip(RoundedCornerShape(32.dp)))
-                Groot(listOf("Navigeren zonder volger", "Zie wat eraan komt", "Jouw ritten blijven van jou")[i], maat = 34)
-                Text(listOf("Geen account, geen reclame en niemand die meekijkt waar je heen gaat.", "Afslagen met stem en rijstroken, live files in Nederland, Duitsland en Vlaanderen, ook in de auto op het scherm.",
-                    "Thuis, werk en je ritten staan alleen op deze telefoon. Je locatie is nodig om je de weg te wijzen.")[i], color = K.grijs, fontSize = 18.sp, lineHeight = 26.sp)
+                Groot(listOf(tr("Navigeren zonder volger"), tr("Zie wat eraan komt"), tr("Jouw ritten blijven van jou"))[i], maat = 34)
+                Text(listOf(tr("Geen account, geen reclame en niemand die meekijkt waar je heen gaat."), tr("Afslagen met stem en rijstroken, live files in Nederland, Duitsland en Vlaanderen, ook in de auto op het scherm."),
+                    tr("Thuis, werk en je ritten staan alleen op deze telefoon. Je locatie is nodig om je de weg te wijzen."))[i], color = K.grijs, fontSize = 18.sp, lineHeight = 26.sp)
             }
         }
         Row(Modifier.padding(vertical = 20.dp).align(Alignment.CenterHorizontally), Arrangement.spacedBy(8.dp)) { repeat(3) { Box(Modifier.size(if (it == pager.currentPage) 22.dp else 8.dp, 8.dp).clip(CircleShape).background(if (it == pager.currentPage) K.accent else K.lijn)) } }
-        Knop(if (pager.currentPage < 2) "Verder" else "Gebruik mijn locatie", Modifier.fillMaxWidth()) {
+        Knop(if (pager.currentPage < 2) tr("Verder") else tr("Gebruik mijn locatie"), Modifier.fillMaxWidth()) {
             if (pager.currentPage < 2) scope.launch { pager.animateScrollToPage(pager.currentPage + 1) } else vraag.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
         }
-        Text(if (pager.currentPage < 2) "Overslaan" else "Nu niet", Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = klaar).padding(14.dp), K.grijs, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        Text(if (pager.currentPage < 2) tr("Overslaan") else tr("Nu niet"), Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button, onClick = klaar).padding(14.dp), K.grijs, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
     }
 }
 /** De pijl uit het icoon, op weg: het spoor achter hem vervaagt. */

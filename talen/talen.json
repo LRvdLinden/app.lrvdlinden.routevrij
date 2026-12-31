@@ -1,0 +1,2132 @@
+{
+"Navigatie": {
+"de": "Navigation",
+"fr": "Navigation",
+"en": "Navigation"
+},
+"Herinnering vertrek": {
+"de": "Erinnerung zur Abfahrt",
+"fr": "Rappel de départ",
+"en": "Departure reminder"
+},
+"Trajectcontrole": {
+"de": "Abschnittskontrolle",
+"fr": "Contrôle tronçon",
+"en": "Average speed check"
+},
+"Gemiddeld %1": {
+"de": "Schnitt %1",
+"fr": "Moyenne %1",
+"en": "Average %1"
+},
+"Niets gevonden": {
+"de": "Nichts gefunden",
+"fr": "Aucun résultat",
+"en": "Nothing found"
+},
+"Meer": {
+"de": "Mehr",
+"fr": "Plus",
+"en": "More"
+},
+"Is dit er nog?": {
+"de": "Ist das noch da?",
+"fr": "C'est toujours là ?",
+"en": "Is this still there?"
+},
+"Ja": {
+"de": "Ja",
+"fr": "Oui",
+"en": "Yes"
+},
+"Nee": {
+"de": "Nein",
+"fr": "Non",
+"en": "No"
+},
+"%1 over %2": {
+"de": "%1 in %2",
+"fr": "%1 dans %2",
+"en": "%1 in %2"
+},
+"Maximumsnelheid %1": {
+"de": "Tempolimit %1",
+"fr": "Vitesse maximale %1",
+"en": "Speed limit %1"
+},
+"Over %1": {
+"de": "In %1",
+"fr": "Dans %1",
+"en": "In %1"
+},
+"Trajectcontrole, gemiddeld %1": {
+"de": "Abschnittskontrolle, Schnitt %1",
+"fr": "Contrôle tronçon, moyenne %1",
+"en": "Average speed check, average %1"
+},
+"Je gemiddelde is %1": {
+"de": "Dein Schnitt ist %1",
+"fr": "Votre moyenne est de %1",
+"en": "Your average is %1"
+},
+"De maximumsnelheid is %1": {
+"de": "Das Tempolimit ist %1",
+"fr": "La vitesse maximale est de %1",
+"en": "The speed limit is %1"
+},
+"Blijf": {
+"de": "Bleiben",
+"fr": "Rester",
+"en": "Stay"
+},
+"Bestemming": {
+"de": "Ziel",
+"fr": "Destination",
+"en": "Destination"
+},
+"Gepauzeerd": {
+"de": "Pausiert",
+"fr": "En pause",
+"en": "Paused"
+},
+"Hervatten": {
+"de": "Fortsetzen",
+"fr": "Reprendre",
+"en": "Resume"
+},
+"Stop": {
+"de": "Stopp",
+"fr": "Arrêter",
+"en": "Stop"
+},
+"Je bent er": {
+"de": "Du bist da",
+"fr": "Vous êtes arrivé",
+"en": "You have arrived"
+},
+"Onthoud waar ik sta": {
+"de": "Parkplatz merken",
+"fr": "Retenir où je suis garé",
+"en": "Remember where I parked"
+},
+"We onthouden waar je auto staat.": {
+"de": "Wir merken uns, wo dein Auto steht.",
+"fr": "Nous retenons où se trouve votre voiture.",
+"en": "We will remember where your car is."
+},
+"Klaar": {
+"de": "Fertig",
+"fr": "Terminé",
+"en": "Done"
+},
+"Kies Zoeken om een adres te vinden": {
+"de": "Tippe auf Suchen, um eine Adresse zu finden",
+"fr": "Touchez Rechercher pour trouver une adresse",
+"en": "Choose Search to find an address"
+},
+"Favoriet": {
+"de": "Favorit",
+"fr": "Favori",
+"en": "Favourite"
+},
+"Recent en opgeslagen": {
+"de": "Zuletzt und gespeichert",
+"fr": "Récents et enregistrés",
+"en": "Recent and saved"
+},
+"Zoeken": {
+"de": "Suchen",
+"fr": "Rechercher",
+"en": "Search"
+},
+"Melden": {
+"de": "Melden",
+"fr": "Signaler",
+"en": "Report"
+},
+"Je rit": {
+"de": "Deine Fahrt",
+"fr": "Votre trajet",
+"en": "Your trip"
+},
+"Stop langs de route": {
+"de": "Stopp an der Route",
+"fr": "Arrêt sur le trajet",
+"en": "Stop along the route"
+},
+"Koffie, toilet, supermarkt of eten": {
+"de": "Kaffee, Toilette, Supermarkt oder Essen",
+"fr": "Café, toilettes, supermarché ou repas",
+"en": "Coffee, toilet, supermarket or food"
+},
+"Tussenstop zoeken": {
+"de": "Zwischenstopp suchen",
+"fr": "Chercher une étape",
+"en": "Find a stopover"
+},
+"Adres of plaats": {
+"de": "Adresse oder Ort",
+"fr": "Adresse ou lieu",
+"en": "Address or place"
+},
+"Sla volgende stop over": {
+"de": "Nächsten Stopp überspringen",
+"fr": "Ignorer la prochaine étape",
+"en": "Skip next stop"
+},
+"Stem aan": {
+"de": "Stimme an",
+"fr": "Activer la voix",
+"en": "Voice on"
+},
+"Stem uit": {
+"de": "Stimme aus",
+"fr": "Couper la voix",
+"en": "Voice off"
+},
+"Terug naar de rit": {
+"de": "Zurück zur Fahrt",
+"fr": "Retour au trajet",
+"en": "Back to the trip"
+},
+"Hele route": {
+"de": "Ganze Route",
+"fr": "Tout l'itinéraire",
+"en": "Whole route"
+},
+"Langs de route": {
+"de": "An der Route",
+"fr": "Le long du trajet",
+"en": "Along the route"
+},
+"Niets gevonden langs je route": {
+"de": "Nichts an deiner Route gefunden",
+"fr": "Rien trouvé sur votre trajet",
+"en": "Nothing found along your route"
+},
+"Zoeken lukt nu niet": {
+"de": "Die Suche klappt gerade nicht",
+"fr": "La recherche ne fonctionne pas pour le moment",
+"en": "Search is not working right now"
+},
+"bevat tol": {
+"de": "mit Maut",
+"fr": "avec péage",
+"en": "has tolls"
+},
+"met veerpont": {
+"de": "mit Fähre",
+"fr": "avec ferry",
+"en": "with ferry"
+},
+"Route %1": {
+"de": "Route %1",
+"fr": "Itinéraire %1",
+"en": "Route %1"
+},
+"Via %1": {
+"de": "Über %1",
+"fr": "Via %1",
+"en": "Via %1"
+},
+"%1 min file": {
+"de": "%1 Min. Stau",
+"fr": "%1 min de bouchons",
+"en": "%1 min of traffic"
+},
+"Geen files": {
+"de": "Kein Stau",
+"fr": "Pas de bouchons",
+"en": "No traffic jams"
+},
+"Route": {
+"de": "Route",
+"fr": "Itinéraire",
+"en": "Route"
+},
+"Start": {
+"de": "Start",
+"fr": "Démarrer",
+"en": "Start"
+},
+"Sluit": {
+"de": "Schließen",
+"fr": "Fermer",
+"en": "Close"
+},
+"Zoek waar je heen wilt": {
+"de": "Suche dein Ziel",
+"fr": "Cherchez votre destination",
+"en": "Search for where you want to go"
+},
+"Auto": {
+"de": "Auto",
+"fr": "Voiture",
+"en": "Car"
+},
+"Fiets": {
+"de": "Fahrrad",
+"fr": "Vélo",
+"en": "Bike"
+},
+"Lopen": {
+"de": "Zu Fuß",
+"fr": "À pied",
+"en": "Walk"
+},
+"Zoeken kan als je stilstaat.": {
+"de": "Suchen geht, wenn du stehst.",
+"fr": "Vous pouvez chercher à l'arrêt.",
+"en": "You can search when you have stopped."
+},
+"Wis de zoekopdracht": {
+"de": "Suche löschen",
+"fr": "Effacer la recherche",
+"en": "Clear the search"
+},
+"Niets gevonden. Probeer straat, plaats en land.": {
+"de": "Nichts gefunden. Versuche Straße, Ort und Land.",
+"fr": "Aucun résultat. Essayez rue, ville et pays.",
+"en": "Nothing found. Try street, town and country."
+},
+"Waar wil je heen?": {
+"de": "Wohin möchtest du?",
+"fr": "Où allez-vous ?",
+"en": "Where to?"
+},
+"Instellingen voor navigatie": {
+"de": "Navigationseinstellungen",
+"fr": "Réglages de navigation",
+"en": "Navigation settings"
+},
+"Thuis": {
+"de": "Zuhause",
+"fr": "Maison",
+"en": "Home"
+},
+"Werk": {
+"de": "Arbeit",
+"fr": "Travail",
+"en": "Work"
+},
+"Thuis instellen": {
+"de": "Zuhause festlegen",
+"fr": "Définir la maison",
+"en": "Set home"
+},
+"Werk instellen": {
+"de": "Arbeit festlegen",
+"fr": "Définir le travail",
+"en": "Set work"
+},
+"Thuis wijzigen": {
+"de": "Zuhause ändern",
+"fr": "Modifier la maison",
+"en": "Change home"
+},
+"Werk wijzigen": {
+"de": "Arbeit ändern",
+"fr": "Modifier le travail",
+"en": "Change work"
+},
+"Thuis is opgeslagen": {
+"de": "Zuhause ist gespeichert",
+"fr": "Maison enregistrée",
+"en": "Home saved"
+},
+"Werk is opgeslagen": {
+"de": "Arbeit ist gespeichert",
+"fr": "Travail enregistré",
+"en": "Work saved"
+},
+"Adres, plaats of locatie": {
+"de": "Adresse, Ort oder Standort",
+"fr": "Adresse, ville ou lieu",
+"en": "Address, town or place"
+},
+"Loop terug naar je auto": {
+"de": "Zurück zu deinem Auto gehen",
+"fr": "Retourner à votre voiture",
+"en": "Walk back to your car"
+},
+"%1, geparkeerd om %2": {
+"de": "%1, geparkt um %2",
+"fr": "%1, garée à %2",
+"en": "%1, parked at %2"
+},
+"Geparkeerd om %1": {
+"de": "Geparkt um %1",
+"fr": "Garée à %1",
+"en": "Parked at %1"
+},
+"Vergeet de parkeerplek": {
+"de": "Parkplatz vergessen",
+"fr": "Oublier la place de parking",
+"en": "Forget the parking spot"
+},
+"Meerijden": {
+"de": "Mitfahren",
+"fr": "Suivi libre",
+"en": "Drive along"
+},
+"Zonder route, wel met waarschuwingen op je weg": {
+"de": "Ohne Route, aber mit Warnungen auf deinem Weg",
+"fr": "Sans itinéraire, mais avec les alertes sur votre route",
+"en": "No route, but with alerts on your way"
+},
+"Opgeslagen routes": {
+"de": "Gespeicherte Routen",
+"fr": "Itinéraires enregistrés",
+"en": "Saved routes"
+},
+"Favorieten": {
+"de": "Favoriten",
+"fr": "Favoris",
+"en": "Favourites"
+},
+"Recent": {
+"de": "Zuletzt",
+"fr": "Récents",
+"en": "Recent"
+},
+"Zoek waar je heen wilt, ook in het buitenland.": {
+"de": "Suche dein Ziel, auch im Ausland.",
+"fr": "Cherchez votre destination, même à l'étranger.",
+"en": "Search for where you want to go, abroad too."
+},
+"Geen favoriet meer": {
+"de": "Kein Favorit mehr",
+"fr": "Retirer des favoris",
+"en": "Remove from favourites"
+},
+"Maak %1 favoriet": {
+"de": "%1 zu Favoriten",
+"fr": "Ajouter %1 aux favoris",
+"en": "Make %1 a favourite"
+},
+"Stops": {
+"de": "Stopps",
+"fr": "Étapes",
+"en": "Stops"
+},
+"Voeg een adres toe waar je langs wilt op weg naar %1.": {
+"de": "Füge eine Adresse hinzu, an der du auf dem Weg nach %1 halten möchtest.",
+"fr": "Ajoutez une adresse où passer en allant vers %1.",
+"en": "Add an address to pass on your way to %1."
+},
+"Omhoog": {
+"de": "Nach oben",
+"fr": "Monter",
+"en": "Move up"
+},
+"Omlaag": {
+"de": "Nach unten",
+"fr": "Descendre",
+"en": "Move down"
+},
+"Verwijder %1": {
+"de": "%1 entfernen",
+"fr": "Supprimer %1",
+"en": "Remove %1"
+},
+"Sleep de stops in de volgorde die je wilt.": {
+"de": "Ziehe die Stopps in die gewünschte Reihenfolge.",
+"fr": "Faites glisser les étapes dans l'ordre voulu.",
+"en": "Drag the stops into the order you want."
+},
+"Stop toevoegen": {
+"de": "Stopp hinzufügen",
+"fr": "Ajouter une étape",
+"en": "Add stop"
+},
+"Meer dan %1 stops past niet in één rit.": {
+"de": "Mehr als %1 Stopps passen nicht in eine Fahrt.",
+"fr": "Un trajet ne peut pas avoir plus de %1 étapes.",
+"en": "A trip cannot have more than %1 stops."
+},
+"Wat zie je?": {
+"de": "Was siehst du?",
+"fr": "Que voyez-vous ?",
+"en": "What do you see?"
+},
+"Meld alleen als het veilig kan. Een flitser is een snelheidscontrole.": {
+"de": "Melde nur, wenn es sicher ist. Ein Blitzer ist eine Geschwindigkeitskontrolle.",
+"fr": "Signalez seulement si vous pouvez le faire sans danger. Un radar est un contrôle de vitesse.",
+"en": "Only report when it is safe. A speed trap is a speed check."
+},
+"Zoeken langs je route": {
+"de": "Suche an deiner Route",
+"fr": "Recherche le long du trajet",
+"en": "Searching along your route"
+},
+"Zoeken lukt nu niet. Controleer je internet.": {
+"de": "Die Suche klappt gerade nicht. Prüfe deine Internetverbindung.",
+"fr": "La recherche ne fonctionne pas. Vérifiez votre connexion.",
+"en": "Search is not working. Check your internet."
+},
+"Niets gevonden langs je route.": {
+"de": "Nichts an deiner Route gefunden.",
+"fr": "Rien trouvé sur votre trajet.",
+"en": "Nothing found along your route."
+},
+"Over %1, %2 van de route": {
+"de": "In %1, %2 von der Route",
+"fr": "Dans %1, à %2 du trajet",
+"en": "In %1, %2 off the route"
+},
+"Over %1, aan de route": {
+"de": "In %1, direkt an der Route",
+"fr": "Dans %1, sur le trajet",
+"en": "In %1, on the route"
+},
+"Nu dicht": {
+"de": "Jetzt geschlossen",
+"fr": "Fermé maintenant",
+"en": "Closed now"
+},
+"Vol": {
+"de": "Voll",
+"fr": "Complet",
+"en": "Full"
+},
+"%1 van %2 plekken vrij": {
+"de": "%1 von %2 Plätzen frei",
+"fr": "%1 places libres sur %2",
+"en": "%1 of %2 spaces free"
+},
+"%1 plekken vrij": {
+"de": "%1 Plätze frei",
+"fr": "%1 places libres",
+"en": "%1 spaces free"
+},
+"%1 plekken": {
+"de": "%1 Plätze",
+"fr": "%1 places",
+"en": "%1 spaces"
+},
+"op %1": {
+"de": "in %1",
+"fr": "à %1",
+"en": "%1 away"
+},
+"Wanneer vertrek je?": {
+"de": "Wann fährst du los?",
+"fr": "Quand partez-vous ?",
+"en": "When are you leaving?"
+},
+"Nu": {
+"de": "Jetzt",
+"fr": "Maintenant",
+"en": "Now"
+},
+"Vertrek om": {
+"de": "Abfahrt",
+"fr": "Départ à",
+"en": "Leave at"
+},
+"Aankomst om": {
+"de": "Ankunft",
+"fr": "Arrivée à",
+"en": "Arrive at"
+},
+"Kies een tijd": {
+"de": "Zeit wählen",
+"fr": "Choisir une heure",
+"en": "Choose a time"
+},
+"Aankomst": {
+"de": "Ankunft",
+"fr": "Arrivée",
+"en": "Arrival"
+},
+"Vertrek": {
+"de": "Abfahrt",
+"fr": "Départ",
+"en": "Departure"
+},
+"Een schatting met het verkeer van nu, %1 onderweg.": {
+"de": "Geschätzt mit dem Verkehr von jetzt, %1 unterwegs.",
+"fr": "Estimation avec le trafic actuel, %1 de trajet.",
+"en": "An estimate with current traffic, %1 on the road."
+},
+"Dat red je niet meer. Kies een latere tijd.": {
+"de": "Das schaffst du nicht mehr. Wähle eine spätere Zeit.",
+"fr": "Ce n'est plus possible. Choisissez une heure plus tardive.",
+"en": "You will not make that. Choose a later time."
+},
+"Je vertrekt al binnen 10 minuten, een herinnering is niet meer nodig.": {
+"de": "Du fährst schon in den nächsten 10 Minuten los, eine Erinnerung ist nicht mehr nötig.",
+"fr": "Vous partez dans moins de 10 minutes, un rappel n'est plus nécessaire.",
+"en": "You leave within 10 minutes, so you do not need a reminder."
+},
+"Herinner mij om %1": {
+"de": "Erinnere mich um %1",
+"fr": "Me rappeler à %1",
+"en": "Remind me at %1"
+},
+"Vertrek je nu, dan ben je er om %1": {
+"de": "Wenn du jetzt losfährst, bist du um %1 da",
+"fr": "En partant maintenant, vous arrivez à %1",
+"en": "Leave now and you arrive at %1"
+},
+"Vertrek om %1 om er om %2 te zijn": {
+"de": "Fahr um %1 los, um %2 bist du da",
+"fr": "Partez à %1 pour arriver à %2",
+"en": "Leave at %1 to arrive at %2"
+},
+"Een adres invullen kan als je stilstaat.": {
+"de": "Eine Adresse kannst du eingeben, wenn du stehst.",
+"fr": "Vous pouvez saisir une adresse à l'arrêt.",
+"en": "You can enter an address when you have stopped."
+},
+"Klopt dit? Controleer de plek op de kaart.": {
+"de": "Stimmt das? Prüfe den Ort auf der Karte.",
+"fr": "C'est correct ? Vérifiez l'endroit sur la carte.",
+"en": "Is this right? Check the place on the map."
+},
+"Opslaan": {
+"de": "Speichern",
+"fr": "Enregistrer",
+"en": "Save"
+},
+"Terug": {
+"de": "Zurück",
+"fr": "Retour",
+"en": "Back"
+},
+"Los invullen": {
+"de": "Einzeln eingeben",
+"fr": "Remplir les champs",
+"en": "Fill in separately"
+},
+"Straat": {
+"de": "Straße",
+"fr": "Rue",
+"en": "Street"
+},
+"Huisnummer": {
+"de": "Hausnummer",
+"fr": "Numéro",
+"en": "House number"
+},
+"Plaats": {
+"de": "Ort",
+"fr": "Ville",
+"en": "Town"
+},
+"Zet een toevoeging bij het nummer, zoals 12A of 12-2.": {
+"de": "Schreib einen Zusatz direkt zur Nummer, zum Beispiel 12A.",
+"fr": "Ajoutez le complément au numéro, comme 12A ou 12 bis.",
+"en": "Put any addition with the number, such as 12A."
+},
+"Land": {
+"de": "Land",
+"fr": "Pays",
+"en": "Country"
+},
+"We kunnen dit adres niet vinden. Controleer straat, huisnummer en plaats.": {
+"de": "Wir finden diese Adresse nicht. Prüfe Straße, Hausnummer und Ort.",
+"fr": "Adresse introuvable. Vérifiez la rue, le numéro et la ville.",
+"en": "We cannot find this address. Check the street, number and town."
+},
+"We vinden de straat wel, maar dit huisnummer niet.": {
+"de": "Wir finden die Straße, aber nicht diese Hausnummer.",
+"fr": "Nous trouvons la rue, mais pas ce numéro.",
+"en": "We found the street, but not this house number."
+},
+"Toch gebruiken": {
+"de": "Trotzdem verwenden",
+"fr": "Utiliser quand même",
+"en": "Use anyway"
+},
+"Welk adres bedoel je?": {
+"de": "Welche Adresse meinst du?",
+"fr": "Quelle adresse cherchez-vous ?",
+"en": "Which address do you mean?"
+},
+"Even zoeken": {
+"de": "Suche läuft",
+"fr": "Recherche en cours",
+"en": "Searching"
+},
+"Adres zoeken": {
+"de": "Adresse suchen",
+"fr": "Chercher l'adresse",
+"en": "Find address"
+},
+"Zoek in één keer": {
+"de": "Alles auf einmal suchen",
+"fr": "Rechercher en une fois",
+"en": "Search in one go"
+},
+"Typ het hele adres of een plek": {
+"de": "Gib die ganze Adresse oder einen Ort ein",
+"fr": "Saisissez l'adresse complète ou un lieu",
+"en": "Type the full address or a place"
+},
+"Mijn plek nu": {
+"de": "Mein jetziger Standort",
+"fr": "Ma position actuelle",
+"en": "Where I am now"
+},
+"Verwijderen": {
+"de": "Entfernen",
+"fr": "Supprimer",
+"en": "Remove"
+},
+"Het adres blijft op dit toestel en gaat alleen naar de adreszoeker.": {
+"de": "Die Adresse bleibt auf diesem Gerät und geht nur an die Adresssuche.",
+"fr": "L'adresse reste sur cet appareil et n'est transmise qu'au service de recherche d'adresses.",
+"en": "The address stays on this device and only goes to the address search."
+},
+"Gekozen plek": {
+"de": "Gewählter Ort",
+"fr": "Lieu choisi",
+"en": "Chosen place"
+},
+"Instellingen": {
+"de": "Einstellungen",
+"fr": "Réglages",
+"en": "Settings"
+},
+"Naar mijn locatie": {
+"de": "Zu meinem Standort",
+"fr": "Vers ma position",
+"en": "To my location"
+},
+"Stop en ga verder": {
+"de": "Stoppen und weiter",
+"fr": "Arrêter et continuer",
+"en": "Stop and continue"
+},
+"Blijf rijden": {
+"de": "Weiterfahren",
+"fr": "Continuer le trajet",
+"en": "Keep driving"
+},
+"Je bent al onderweg": {
+"de": "Du bist schon unterwegs",
+"fr": "Vous êtes déjà en route",
+"en": "You are already on your way"
+},
+"Je rijdt naar %1. Wil je die rit stoppen?": {
+"de": "Du fährst nach %1. Möchtest du diese Fahrt beenden?",
+"fr": "Vous allez vers %1. Voulez-vous arrêter ce trajet ?",
+"en": "You are driving to %1. Do you want to stop that trip?"
+},
+"Verder": {
+"de": "Weiter",
+"fr": "Continuer",
+"en": "Continue"
+},
+"Verder met je rit naar %1?": {
+"de": "Fahrt nach %1 fortsetzen?",
+"fr": "Reprendre le trajet vers %1 ?",
+"en": "Continue your trip to %1?"
+},
+"Met 1 stop onderweg.": {
+"de": "Mit 1 Stopp unterwegs.",
+"fr": "Avec 1 étape.",
+"en": "With 1 stop on the way."
+},
+"Met %1 stops onderweg.": {
+"de": "Mit %1 Stopps unterwegs.",
+"fr": "Avec %1 étapes.",
+"en": "With %1 stops on the way."
+},
+"Navigeren zonder volger": {
+"de": "Navigieren ohne Verfolger",
+"fr": "Naviguer sans être suivi",
+"en": "Navigate without a follower"
+},
+"Zie wat eraan komt": {
+"de": "Sieh, was kommt",
+"fr": "Voyez ce qui arrive",
+"en": "See what is ahead"
+},
+"Jouw ritten blijven van jou": {
+"de": "Deine Fahrten bleiben deine",
+"fr": "Vos trajets restent à vous",
+"en": "Your trips stay yours"
+},
+"Geen account, geen reclame en niemand die meekijkt waar je heen gaat.": {
+"de": "Kein Konto, keine Werbung und niemand, der mitschaut, wohin du fährst.",
+"fr": "Pas de compte, pas de publicité et personne pour voir où vous allez.",
+"en": "No account, no ads and nobody watching where you go."
+},
+"Afslagen met stem en rijstroken, live files in Nederland, Duitsland en Vlaanderen, ook in de auto op het scherm.": {
+"de": "Abbiegehinweise mit Stimme und Fahrstreifen, Live-Staus in den Niederlanden, Deutschland und Flandern, auch auf dem Display im Auto.",
+"fr": "Indications vocales et voies à suivre, trafic en direct aux Pays-Bas, en Allemagne et en Flandre, aussi sur l'écran de la voiture.",
+"en": "Turns with voice and lanes, live traffic in the Netherlands, Germany and Flanders, on your car screen too."
+},
+"Thuis, werk en je ritten staan alleen op deze telefoon. Je locatie is nodig om je de weg te wijzen.": {
+"de": "Zuhause, Arbeit und deine Fahrten stehen nur auf diesem Handy. Dein Standort ist nötig, um dir den Weg zu zeigen.",
+"fr": "Maison, travail et trajets restent sur ce téléphone. Votre position est nécessaire pour vous guider.",
+"en": "Home, work and your trips are only on this phone. Your location is needed to show you the way."
+},
+"Gebruik mijn locatie": {
+"de": "Meinen Standort verwenden",
+"fr": "Utiliser ma position",
+"en": "Use my location"
+},
+"Overslaan": {
+"de": "Überspringen",
+"fr": "Passer",
+"en": "Skip"
+},
+"Nu niet": {
+"de": "Jetzt nicht",
+"fr": "Pas maintenant",
+"en": "Not now"
+},
+"Hier hebben we geen verkeer en geen meldingen": {
+"de": "Hier haben wir keinen Verkehr und keine Meldungen",
+"fr": "Ni trafic ni signalements disponibles ici",
+"en": "We have no traffic or reports here"
+},
+"Let op je weg": {
+"de": "Achte auf die Straße",
+"fr": "Attention à la route",
+"en": "Watch the road"
+},
+"Verkeer ophalen": {
+"de": "Verkehr wird geladen",
+"fr": "Chargement du trafic",
+"en": "Getting traffic"
+},
+"Niets bijzonders op je weg": {
+"de": "Nichts Besonderes auf deinem Weg",
+"fr": "Rien à signaler sur votre route",
+"en": "Nothing special on your way"
+},
+"Snelheidscontrole": {
+"de": "Geschwindigkeitskontrolle",
+"fr": "Contrôle de vitesse",
+"en": "Speed check"
+},
+"%1 kilometer": {
+"de": "%1 Kilometern",
+"fr": "%1 kilomètres",
+"en": "%1 kilometres"
+},
+"anderhalve kilometer": {
+"de": "anderthalb Kilometern",
+"fr": "un kilomètre et demi",
+"en": "one and a half kilometres"
+},
+"1 kilometer": {
+"de": "1 Kilometer",
+"fr": "1 kilomètre",
+"en": "1 kilometre"
+},
+"%1 meter": {
+"de": "%1 Metern",
+"fr": "%1 mètres",
+"en": "%1 metres"
+},
+"Houd de rechterrijstrook aan": {
+"de": "Bleib auf dem rechten Fahrstreifen",
+"fr": "Restez sur la voie de droite",
+"en": "Stay in the right lane"
+},
+"Houd de linkerrijstrook aan": {
+"de": "Bleib auf dem linken Fahrstreifen",
+"fr": "Restez sur la voie de gauche",
+"en": "Stay in the left lane"
+},
+"Kies een van de twee rechter rijstroken": {
+"de": "Nimm einen der zwei rechten Fahrstreifen",
+"fr": "Prenez l'une des deux voies de droite",
+"en": "Use one of the two right lanes"
+},
+"Kies een van de twee linker rijstroken": {
+"de": "Nimm einen der zwei linken Fahrstreifen",
+"fr": "Prenez l'une des deux voies de gauche",
+"en": "Use one of the two left lanes"
+},
+"Kies een van de drie rechter rijstroken": {
+"de": "Nimm einen der drei rechten Fahrstreifen",
+"fr": "Prenez l'une des trois voies de droite",
+"en": "Use one of the three right lanes"
+},
+"Kies een van de drie linker rijstroken": {
+"de": "Nimm einen der drei linken Fahrstreifen",
+"fr": "Prenez l'une des trois voies de gauche",
+"en": "Use one of the three left lanes"
+},
+"Kies een van de rechter rijstroken": {
+"de": "Nimm einen der rechten Fahrstreifen",
+"fr": "Prenez l'une des voies de droite",
+"en": "Use one of the right lanes"
+},
+"Kies een van de linker rijstroken": {
+"de": "Nimm einen der linken Fahrstreifen",
+"fr": "Prenez l'une des voies de gauche",
+"en": "Use one of the left lanes"
+},
+"Kies de tweede rijstrook van links": {
+"de": "Nimm den zweiten Fahrstreifen von links",
+"fr": "Prenez la deuxième voie en partant de la gauche",
+"en": "Use the second lane from the left"
+},
+"Kies de derde rijstrook van links": {
+"de": "Nimm den dritten Fahrstreifen von links",
+"fr": "Prenez la troisième voie en partant de la gauche",
+"en": "Use the third lane from the left"
+},
+"Kies de vierde rijstrook van links": {
+"de": "Nimm den vierten Fahrstreifen von links",
+"fr": "Prenez la quatrième voie en partant de la gauche",
+"en": "Use the fourth lane from the left"
+},
+"Kies de vijfde rijstrook van links": {
+"de": "Nimm den fünften Fahrstreifen von links",
+"fr": "Prenez la cinquième voie en partant de la gauche",
+"en": "Use the fifth lane from the left"
+},
+"Alle rijstroken dicht": {
+"de": "Alle Fahrstreifen gesperrt",
+"fr": "Toutes les voies fermées",
+"en": "All lanes closed"
+},
+"Rechterrijstrook dicht": {
+"de": "Rechter Fahrstreifen gesperrt",
+"fr": "Voie de droite fermée",
+"en": "Right lane closed"
+},
+"Linkerrijstrook dicht": {
+"de": "Linker Fahrstreifen gesperrt",
+"fr": "Voie de gauche fermée",
+"en": "Left lane closed"
+},
+"Rijstrook %1 dicht": {
+"de": "Fahrstreifen %1 gesperrt",
+"fr": "Voie %1 fermée",
+"en": "Lane %1 closed"
+},
+"%1 rijstroken dicht": {
+"de": "%1 Fahrstreifen gesperrt",
+"fr": "%1 voies fermées",
+"en": "%1 lanes closed"
+},
+"ben je er": {
+"de": "bist du da",
+"fr": "vous serez arrivé",
+"en": "you will have arrived"
+},
+"ben je bij je tussenstop": {
+"de": "bist du an deinem Zwischenstopp",
+"fr": "vous serez à votre étape",
+"en": "you will reach your stopover"
+},
+"Roodlichtcamera": {
+"de": "Ampelblitzer",
+"fr": "Radar de feu rouge",
+"en": "Red light camera"
+},
+"Flitspaal": {
+"de": "Blitzer",
+"fr": "Radar fixe",
+"en": "Speed camera"
+},
+"Langzaam verkeer": {
+"de": "Zähfließender Verkehr",
+"fr": "Circulation ralentie",
+"en": "Slow traffic"
+},
+"Ongeval": {
+"de": "Unfall",
+"fr": "Accident",
+"en": "Accident"
+},
+"Stilstaande auto": {
+"de": "Stehendes Auto",
+"fr": "Voiture à l'arrêt",
+"en": "Stopped car"
+},
+"Iets op de weg": {
+"de": "Etwas auf der Straße",
+"fr": "Objet sur la route",
+"en": "Something on the road"
+},
+"Wegwerkzaamheden": {
+"de": "Baustelle",
+"fr": "Travaux",
+"en": "Roadworks"
+},
+"Weg afgesloten": {
+"de": "Straße gesperrt",
+"fr": "Route fermée",
+"en": "Road closed"
+},
+"Brug open": {
+"de": "Brücke offen",
+"fr": "Pont ouvert",
+"en": "Bridge open"
+},
+"Slecht zicht": {
+"de": "Schlechte Sicht",
+"fr": "Mauvaise visibilité",
+"en": "Poor visibility"
+},
+"Gladde weg": {
+"de": "Glatte Fahrbahn",
+"fr": "Route glissante",
+"en": "Slippery road"
+},
+"Er nadert een ambulance. Maak rustig ruimte": {
+"de": "Ein Rettungswagen kommt. Mach in Ruhe Platz",
+"fr": "Une ambulance approche. Laissez-la passer calmement",
+"en": "An ambulance is coming. Calmly make room"
+},
+"Melding": {
+"de": "Meldung",
+"fr": "Signalement",
+"en": "Report"
+},
+"%1 min": {
+"de": "%1 Min.",
+"fr": "%1 min",
+"en": "%1 min"
+},
+"%1 uur": {
+"de": "%1 Std.",
+"fr": "%1 h",
+"en": "%1 hr"
+},
+"%1 u %2 min": {
+"de": "%1 Std. %2 Min.",
+"fr": "%1 h %2 min",
+"en": "%1 hr %2 min"
+},
+"De maximumsnelheid is %1.": {
+"de": "Das Tempolimit ist %1.",
+"fr": "La vitesse maximale est de %1.",
+"en": "The speed limit is %1."
+},
+"Let op. Hier begint een trajectcontrole.": {
+"de": "Achtung. Hier beginnt eine Abschnittskontrolle.",
+"fr": "Attention. Un contrôle tronçon commence ici.",
+"en": "Attention. An average speed check starts here."
+},
+"Let op. Over %1 begint een trajectcontrole.": {
+"de": "Achtung. In %1 beginnt eine Abschnittskontrolle.",
+"fr": "Attention. Dans %1, début d'un contrôle tronçon.",
+"en": "Attention. An average speed check starts in %1."
+},
+"Let op. Hier is een snelheidscontrole gemeld.": {
+"de": "Achtung. Hier wurde eine Geschwindigkeitskontrolle gemeldet.",
+"fr": "Attention. Un contrôle de vitesse est signalé ici.",
+"en": "Attention. A speed check has been reported here."
+},
+"Let op. Over %1 is een snelheidscontrole gemeld.": {
+"de": "Achtung. In %1 wurde eine Geschwindigkeitskontrolle gemeldet.",
+"fr": "Attention. Dans %1, un contrôle de vitesse est signalé.",
+"en": "Attention. A speed check has been reported in %1."
+},
+"Let op. Hier een roodlichtcamera.": {
+"de": "Achtung. Hier ist ein Ampelblitzer.",
+"fr": "Attention. Radar de feu rouge ici.",
+"en": "Attention. Red light camera here."
+},
+"Let op. Over %1 een roodlichtcamera.": {
+"de": "Achtung. In %1 kommt ein Ampelblitzer.",
+"fr": "Attention. Dans %1, radar de feu rouge.",
+"en": "Attention. Red light camera in %1."
+},
+"Let op. Hier een flitspaal.": {
+"de": "Achtung. Hier ist ein Blitzer.",
+"fr": "Attention. Radar fixe ici.",
+"en": "Attention. Speed camera here."
+},
+"Let op. Over %1 een flitspaal.": {
+"de": "Achtung. In %1 kommt ein Blitzer.",
+"fr": "Attention. Dans %1, radar fixe.",
+"en": "Attention. Speed camera in %1."
+},
+"Let op. Er nadert een ambulance. Maak rustig ruimte.": {
+"de": "Achtung. Ein Rettungswagen kommt. Mach in Ruhe Platz.",
+"fr": "Attention. Une ambulance approche. Laissez-la passer calmement.",
+"en": "Attention. An ambulance is coming. Calmly make room."
+},
+"Let op. Over %1, %2.": {
+"de": "Achtung. In %1: %2.",
+"fr": "Attention. Dans %1, %2.",
+"en": "Attention. In %1, %2."
+},
+"Bij de verkeerslichten: %1": {
+"de": "An der Ampel: %1",
+"fr": "Aux feux : %1",
+"en": "At the traffic lights, %1"
+},
+"Over %1, %2.": {
+"de": "In %1: %2.",
+"fr": "Dans %1, %2.",
+"en": "In %1, %2."
+},
+"Werkt alleen in Nederland. In Duitsland, Frankrijk en Zwitserland zijn flitswaarschuwingen verboden. In Zwitserland mag een app die dit kan niet eens op je telefoon staan. Verwijder Routevrij voordat je Zwitserland in rijdt.": {
+"de": "Funktioniert nur in den Niederlanden. In Deutschland, Frankreich und der Schweiz sind Blitzerwarnungen verboten. In der Schweiz darf eine App, die das kann, nicht einmal auf deinem Handy sein. Lösche Routevrij, bevor du in die Schweiz fährst.",
+"fr": "Fonctionne uniquement aux Pays-Bas. Les alertes radar sont interdites en Allemagne, en France et en Suisse. En Suisse, une app capable d'alerter ne peut même pas se trouver sur votre téléphone. Supprimez Routevrij avant d'entrer en Suisse.",
+"en": "Only works in the Netherlands. Speed camera alerts are banned in Germany, France and Switzerland. In Switzerland, an app that can do this may not even be on your phone. Delete Routevrij before you drive into Switzerland."
+},
+"Jouw icoon": {
+"de": "Dein Symbol",
+"fr": "Votre icône",
+"en": "Your icon"
+},
+"Routes": {
+"de": "Routen",
+"fr": "Itinéraires",
+"en": "Routes"
+},
+"Snelwegen vermijden": {
+"de": "Autobahnen meiden",
+"fr": "Éviter les autoroutes",
+"en": "Avoid motorways"
+},
+"Over gewone wegen, meestal langzamer": {
+"de": "Über normale Straßen, meist langsamer",
+"fr": "Par les routes ordinaires, souvent plus lent",
+"en": "On ordinary roads, usually slower"
+},
+"Tol vermijden": {
+"de": "Maut meiden",
+"fr": "Éviter les péages",
+"en": "Avoid tolls"
+},
+"Zonder tolwegen als dat kan": {
+"de": "Ohne Mautstraßen, wenn das geht",
+"fr": "Sans route à péage si possible",
+"en": "Without toll roads if possible"
+},
+"Veerponten vermijden": {
+"de": "Fähren meiden",
+"fr": "Éviter les ferrys",
+"en": "Avoid ferries"
+},
+"Liever om het water heen": {
+"de": "Lieber um das Wasser herum",
+"fr": "Plutôt contourner l'eau",
+"en": "Rather go around the water"
+},
+"Rustige route": {
+"de": "Ruhige Route",
+"fr": "Itinéraire tranquille",
+"en": "Calm route"
+},
+"Over wegen waar je hooguit 90 km/u rijdt": {
+"de": "Über Straßen mit höchstens 90 km/h",
+"fr": "Par des routes à 90 km/h maximum",
+"en": "On roads with at most 90 km/h"
+},
+"Zelf omrijden bij file": {
+"de": "Stau selbst umfahren",
+"fr": "Contourner les bouchons",
+"en": "Drive around traffic jams"
+},
+"Als een andere route minstens 3 minuten scheelt": {
+"de": "Wenn eine andere Route mindestens 3 Minuten spart",
+"fr": "Si un autre itinéraire fait gagner au moins 3 minutes",
+"en": "When another route saves at least 3 minutes"
+},
+"Vermijden lukt niet altijd. Zit er toch tol of een veerpont in de route, dan zie je dat voor je vertrekt.": {
+"de": "Meiden klappt nicht immer. Hat die Route doch Maut oder eine Fähre, siehst du das vor der Abfahrt.",
+"fr": "Éviter n'est pas toujours possible. S'il reste un péage ou un ferry, vous le voyez avant de partir.",
+"en": "Avoiding is not always possible. If the route still has a toll or ferry, you see that before you leave."
+},
+"Kaart": {
+"de": "Karte",
+"fr": "Carte",
+"en": "Map"
+},
+"Rijrichting boven": {
+"de": "Fahrtrichtung oben",
+"fr": "Sens de la marche",
+"en": "Heading up"
+},
+"Noorden boven": {
+"de": "Norden oben",
+"fr": "Nord en haut",
+"en": "North up"
+},
+"Kaart in 3D": {
+"de": "Karte in 3D",
+"fr": "Carte en 3D",
+"en": "3D map"
+},
+"Schuin van achteren": {
+"de": "Schräg von hinten",
+"fr": "Vue inclinée de l'arrière",
+"en": "Tilted, from behind"
+},
+"Stem": {
+"de": "Stimme",
+"fr": "Voix",
+"en": "Voice"
+},
+"Gesproken aanwijzingen": {
+"de": "Gesprochene Hinweise",
+"fr": "Indications vocales",
+"en": "Spoken directions"
+},
+"Muziek gaat even zachter": {
+"de": "Musik wird kurz leiser",
+"fr": "La musique baisse un instant",
+"en": "Music goes quieter for a moment"
+},
+"Alleen waarschuwingen": {
+"de": "Nur Warnungen",
+"fr": "Alertes seulement",
+"en": "Alerts only"
+},
+"Geen afslagen, wel files en gevaar": {
+"de": "Keine Abbiegehinweise, aber Staus und Gefahren",
+"fr": "Pas de directions, mais les bouchons et dangers",
+"en": "No turns, but traffic jams and hazards"
+},
+"Zacht": {
+"de": "Leise",
+"fr": "Faible",
+"en": "Soft"
+},
+"Normaal": {
+"de": "Normal",
+"fr": "Normal",
+"en": "Normal"
+},
+"Hard": {
+"de": "Laut",
+"fr": "Fort",
+"en": "Loud"
+},
+"Waarschuwingen": {
+"de": "Warnungen",
+"fr": "Alertes",
+"en": "Alerts"
+},
+"Files": {
+"de": "Staus",
+"fr": "Bouchons",
+"en": "Traffic jams"
+},
+"En langzaam rijdend verkeer": {
+"de": "Und zähfließender Verkehr",
+"fr": "Et circulation ralentie",
+"en": "And slow traffic"
+},
+"Ongevallen en pech": {
+"de": "Unfälle und Pannen",
+"fr": "Accidents et pannes",
+"en": "Accidents and breakdowns"
+},
+"Ook slecht zicht, gladheid en iets op de weg": {
+"de": "Auch schlechte Sicht, Glätte und Gegenstände auf der Straße",
+"fr": "Aussi mauvaise visibilité, verglas et objets sur la route",
+"en": "Also poor visibility, slippery roads and objects"
+},
+"Wegwerk": {
+"de": "Baustellen",
+"fr": "Travaux",
+"en": "Roadworks"
+},
+"Werkzaamheden op je route": {
+"de": "Bauarbeiten auf deiner Route",
+"fr": "Chantiers sur votre trajet",
+"en": "Works on your route"
+},
+"Open bruggen": {
+"de": "Offene Brücken",
+"fr": "Ponts ouverts",
+"en": "Open bridges"
+},
+"Een brug die open is of zo open gaat": {
+"de": "Eine Brücke, die offen ist oder gleich öffnet",
+"fr": "Un pont ouvert ou sur le point de s'ouvrir",
+"en": "A bridge that is open or about to open"
+},
+"Verkeerslichten tonen": {
+"de": "Ampeln anzeigen",
+"fr": "Afficher les feux",
+"en": "Show traffic lights"
+},
+"De eerstvolgende twee, alleen in Nederland": {
+"de": "Die nächsten zwei, nur in den Niederlanden",
+"fr": "Les deux prochains, aux Pays-Bas uniquement",
+"en": "The next two, only in the Netherlands"
+},
+"Snelheid te hoog": {
+"de": "Zu schnell",
+"fr": "Vitesse trop élevée",
+"en": "Speeding"
+},
+"Kleurt rood als je meer dan 5 km/u te hard rijdt": {
+"de": "Wird rot, wenn du mehr als 5 km/h zu schnell fährst",
+"fr": "Passe au rouge au-delà de 5 km/h de trop",
+"en": "Turns red when you drive more than 5 km/h too fast"
+},
+"Flitspalen en trajectcontroles": {
+"de": "Blitzer und Abschnittskontrollen",
+"fr": "Radars et contrôles tronçon",
+"en": "Speed cameras and average speed checks"
+},
+"Alleen in Nederland": {
+"de": "Nur in den Niederlanden",
+"fr": "Aux Pays-Bas uniquement",
+"en": "Only in the Netherlands"
+},
+"Meldingen van anderen": {
+"de": "Meldungen von anderen",
+"fr": "Signalements des autres",
+"en": "Reports from others"
+},
+"Meldingen van anderen tonen": {
+"de": "Meldungen von anderen anzeigen",
+"fr": "Afficher les signalements des autres",
+"en": "Show reports from others"
+},
+"Wat andere gebruikers van Routevrij onderweg melden": {
+"de": "Was andere Nutzer unterwegs melden",
+"fr": "Ce que les autres utilisateurs signalent en route",
+"en": "What other users report on the road"
+},
+"Vraag mij om te bevestigen": {
+"de": "Mich um Bestätigung bitten",
+"fr": "Me demander de confirmer",
+"en": "Ask me to confirm"
+},
+"Kort de vraag of iets er nog is": {
+"de": "Kurz die Frage, ob etwas noch da ist",
+"fr": "Une brève question pour savoir si c'est toujours là",
+"en": "A short question whether something is still there"
+},
+"Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat.": {
+"de": "Wenn du etwas meldest, speichern wir Art, Ort, Richtung und Zeit mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden löschen wir das.",
+"fr": "Quand vous signalez quelque chose, nous conservons le type, le lieu, la direction et l'heure avec un code qui ne permet pas de vous identifier. Tout est effacé dans les 24 heures.",
+"en": "When you report something, we keep the type, place, direction and time with a code that cannot be traced to you. We delete it within 24 hours."
+},
+"Thuis en Werk": {
+"de": "Zuhause und Arbeit",
+"fr": "Maison et travail",
+"en": "Home and work"
+},
+"Tik om te wijzigen": {
+"de": "Tippen zum Ändern",
+"fr": "Touchez pour modifier",
+"en": "Tap to change"
+},
+"Hernoem %1": {
+"de": "%1 umbenennen",
+"fr": "Renommer %1",
+"en": "Rename %1"
+},
+"Wis recente bestemmingen": {
+"de": "Letzte Ziele löschen",
+"fr": "Effacer les destinations récentes",
+"en": "Clear recent destinations"
+},
+"Je plekken, ritten en waar je auto staat blijven op dit toestel.": {
+"de": "Deine Orte, Fahrten und dein Parkplatz bleiben auf diesem Gerät.",
+"fr": "Vos lieux, vos trajets et votre place de parking restent sur cet appareil.",
+"en": "Your places, trips and parking spot stay on this device."
+},
+"Aanzetten": {
+"de": "Einschalten",
+"fr": "Activer",
+"en": "Turn on"
+},
+"Laat uit": {
+"de": "Aus lassen",
+"fr": "Laisser désactivé",
+"en": "Leave off"
+},
+"Route hernoemen": {
+"de": "Route umbenennen",
+"fr": "Renommer l'itinéraire",
+"en": "Rename route"
+},
+"Bewaar": {
+"de": "Speichern",
+"fr": "Enregistrer",
+"en": "Save"
+},
+"Annuleren": {
+"de": "Abbrechen",
+"fr": "Annuler",
+"en": "Cancel"
+},
+"Naam": {
+"de": "Name",
+"fr": "Nom",
+"en": "Name"
+},
+"1 tussenstop": {
+"de": "1 Zwischenstopp",
+"fr": "1 étape",
+"en": "1 stopover"
+},
+"%1 tussenstops": {
+"de": "%1 Zwischenstopps",
+"fr": "%1 étapes",
+"en": "%1 stopovers"
+},
+"Pijl": {
+"de": "Pfeil",
+"fr": "Flèche",
+"en": "Arrow"
+},
+"Stip": {
+"de": "Punkt",
+"fr": "Point",
+"en": "Dot"
+},
+"Routevrij heeft je locatie nodig om te navigeren. Geef toestemming en probeer het opnieuw.": {
+"de": "Routevrij braucht deinen Standort zum Navigieren. Erlaube den Zugriff und versuche es noch einmal.",
+"fr": "Routevrij a besoin de votre position pour naviguer. Donnez l'autorisation et réessayez.",
+"en": "Routevrij needs your location to navigate. Allow it and try again."
+},
+"We kunnen je locatie niet vinden. Probeer het buiten nog eens.": {
+"de": "Wir finden deinen Standort nicht. Versuche es draußen noch einmal.",
+"fr": "Position introuvable. Réessayez à l'extérieur.",
+"en": "We cannot find your location. Try again outside."
+},
+"Er is nu geen route te vinden. Controleer je internet en probeer het opnieuw.": {
+"de": "Gerade ist keine Route zu finden. Prüfe deine Internetverbindung und versuche es noch einmal.",
+"fr": "Aucun itinéraire trouvé. Vérifiez votre connexion et réessayez.",
+"en": "No route can be found right now. Check your internet and try again."
+},
+"Rijd %1 door. %2.": {
+"de": "Fahr auf den nächsten %1 geradeaus. Dann: %2.",
+"fr": "Roulez pendant %1. %2.",
+"en": "Drive on for %1. %2."
+},
+"Fiets %1 door. %2.": {
+"de": "Fahr auf den nächsten %1 geradeaus. Dann: %2.",
+"fr": "Roulez pendant %1. %2.",
+"en": "Cycle on for %1. %2."
+},
+"Loop %1 door. %2.": {
+"de": "Geh auf den nächsten %1 geradeaus. Dann: %2.",
+"fr": "Marchez pendant %1. %2.",
+"en": "Walk on for %1. %2."
+},
+"We gaan verder. Over %1, %2.": {
+"de": "Es geht weiter. In %1: %2.",
+"fr": "On continue. Dans %1, %2.",
+"en": "Off we go again. In %1, %2."
+},
+"Je kunt hooguit %1 stops toevoegen.": {
+"de": "Du kannst höchstens %1 Stopps hinzufügen.",
+"fr": "Vous pouvez ajouter %1 étapes au maximum.",
+"en": "You can add up to %1 stops."
+},
+"%1 is toegevoegd.": {
+"de": "%1 wurde hinzugefügt.",
+"fr": "%1 a été ajouté.",
+"en": "%1 has been added."
+},
+"%1 overgeslagen.": {
+"de": "%1 übersprungen.",
+"fr": "%1 ignoré.",
+"en": "%1 skipped."
+},
+"%1 minuten sneller": {
+"de": "%1 Minuten schneller",
+"fr": "%1 minutes de moins",
+"en": "%1 minutes faster"
+},
+"We rijden zo om, tenzij je blijft.": {
+"de": "Wir fahren gleich um, außer du bleibst.",
+"fr": "Nous allons changer de route, sauf si vous restez.",
+"en": "We will change route shortly, unless you stay."
+},
+"Wil je omrijden?": {
+"de": "Möchtest du umfahren?",
+"fr": "Voulez-vous changer de route ?",
+"en": "Do you want to change route?"
+},
+"Rijd om": {
+"de": "Umfahren",
+"fr": "Changer",
+"en": "Change route"
+},
+"Blijf op deze route": {
+"de": "Auf dieser Route bleiben",
+"fr": "Garder cet itinéraire",
+"en": "Stay on this route"
+},
+"Er is een snellere route. Die scheelt %1 minuten.": {
+"de": "Es gibt eine schnellere Route. Sie spart %1 Minuten.",
+"fr": "Il y a un itinéraire plus rapide. Il fait gagner %1 minutes.",
+"en": "There is a faster route. It saves %1 minutes."
+},
+"Nieuwe route. Over %1, %2.": {
+"de": "Neue Route. In %1: %2.",
+"fr": "Nouvel itinéraire. Dans %1, %2.",
+"en": "New route. In %1, %2."
+},
+"Een nieuwe route lukt nu niet. We proberen het zo opnieuw.": {
+"de": "Eine neue Route klappt gerade nicht. Wir versuchen es gleich noch einmal.",
+"fr": "Impossible de recalculer pour l'instant. Nouvel essai dans un instant.",
+"en": "We cannot find a new route now. We will try again shortly."
+},
+"Je bent bij je tussenstop, %1.": {
+"de": "Du bist an deinem Zwischenstopp, %1.",
+"fr": "Vous êtes à votre étape, %1.",
+"en": "You have reached your stopover, %1."
+},
+"Je bent bij je auto.": {
+"de": "Du bist an deinem Auto.",
+"fr": "Vous êtes à votre voiture.",
+"en": "You are at your car."
+},
+"Je bent er.": {
+"de": "Du bist da.",
+"fr": "Vous êtes arrivé.",
+"en": "You have arrived."
+},
+"Over 300 meter, sla rechtsaf.": {
+"de": "In 300 Metern: Bieg rechts ab.",
+"fr": "Dans 300 mètres, tournez à droite.",
+"en": "In 300 metres, turn right."
+},
+"We weten niet waar je bent. Zet je locatie aan.": {
+"de": "Wir wissen nicht, wo du bist. Schalte deinen Standort ein.",
+"fr": "Nous ne savons pas où vous êtes. Activez votre position.",
+"en": "We do not know where you are. Turn on your location."
+},
+"Dank je, gemeld": {
+"de": "Danke, gemeldet",
+"fr": "Merci, c'est signalé",
+"en": "Thanks, reported"
+},
+"Melden lukt nu niet. Probeer het zo nog eens.": {
+"de": "Melden klappt gerade nicht. Versuche es gleich noch einmal.",
+"fr": "Impossible de signaler pour l'instant. Réessayez bientôt.",
+"en": "Reporting is not working now. Try again shortly."
+},
+"Melden lukt niet zonder internet.": {
+"de": "Ohne Internet kannst du nicht melden.",
+"fr": "Impossible de signaler sans internet.",
+"en": "You cannot report without internet."
+},
+"Dank je wel": {
+"de": "Vielen Dank",
+"fr": "Merci beaucoup",
+"en": "Thank you"
+},
+"We weten niet waar je staat. Probeer het buiten nog eens.": {
+"de": "Wir wissen nicht, wo du stehst. Versuche es draußen noch einmal.",
+"fr": "Nous ne savons pas où vous êtes. Réessayez à l'extérieur.",
+"en": "We do not know where you are. Try again outside."
+},
+"Je auto": {
+"de": "Dein Auto",
+"fr": "Votre voiture",
+"en": "Your car"
+},
+"Flitser": {
+"de": "Blitzer",
+"fr": "Radar",
+"en": "Speed trap"
+},
+"File": {
+"de": "Stau",
+"fr": "Bouchon",
+"en": "Traffic jam"
+},
+"Glad": {
+"de": "Glätte",
+"fr": "Glissant",
+"en": "Slippery"
+},
+"Koffie": {
+"de": "Kaffee",
+"fr": "Café",
+"en": "Coffee"
+},
+"Toilet": {
+"de": "Toilette",
+"fr": "Toilettes",
+"en": "Toilet"
+},
+"Supermarkt": {
+"de": "Supermarkt",
+"fr": "Supermarché",
+"en": "Supermarket"
+},
+"Eten": {
+"de": "Essen",
+"fr": "Repas",
+"en": "Food"
+},
+"%1, over %2": {
+"de": "%1, in %2",
+"fr": "%1, dans %2",
+"en": "%1, in %2"
+},
+"Routevrij navigeert": {
+"de": "Routevrij navigiert",
+"fr": "Routevrij vous guide",
+"en": "Routevrij is navigating"
+},
+"Je rit naar %1": {
+"de": "Deine Fahrt nach %1",
+"fr": "Votre trajet vers %1",
+"en": "Your trip to %1"
+},
+"Aankomst %1, nog %2": {
+"de": "Ankunft %1, noch %2",
+"fr": "Arrivée %1, encore %2",
+"en": "Arrival %1, %2 to go"
+},
+"Pauze": {
+"de": "Pause",
+"fr": "Pause",
+"en": "Pause"
+},
+"Vertrek over %1 minuten": {
+"de": "Abfahrt in %1 Minuten",
+"fr": "Départ dans %1 minutes",
+"en": "Leave in %1 minutes"
+},
+"Tijd om te vertrekken": {
+"de": "Zeit loszufahren",
+"fr": "C'est l'heure de partir",
+"en": "Time to leave"
+},
+"Vertrek om %1 om er om %2 te zijn: %3.": {
+"de": "Fahr um %1 los, um %2 bist du da: %3.",
+"fr": "Partez à %1 pour arriver à %2 : %3.",
+"en": "Leave at %1 to arrive at %2: %3."
+},
+"Nog niet ingesteld": {
+"de": "Noch nicht festgelegt",
+"fr": "Pas encore défini",
+"en": "Not set yet"
+},
+"Parkeergarages": {
+"de": "Parkhäuser",
+"fr": "Parkings",
+"en": "Car parks"
+},
+"Garages zoeken": {
+"de": "Parkhäuser werden gesucht",
+"fr": "Recherche de parkings",
+"en": "Finding car parks"
+},
+"Geen parkeergarage gevonden binnen 1500 meter van je bestemming.": {
+"de": "Kein Parkhaus im Umkreis von 1500 Metern um dein Ziel gefunden.",
+"fr": "Aucun parking trouvé à moins de 1500 mètres de votre destination.",
+"en": "No car park found within 1500 metres of your destination."
+},
+"We herinneren je om %1": {
+"de": "Wir erinnern dich um %1",
+"fr": "Rappel prévu à %1",
+"en": "We will remind you at %1"
+},
+"Route opslaan": {
+"de": "Route speichern",
+"fr": "Enregistrer l'itinéraire",
+"en": "Save route"
+},
+"Route opgeslagen": {
+"de": "Route gespeichert",
+"fr": "Itinéraire enregistré",
+"en": "Route saved"
+},
+"Nieuwe route zoeken": {
+"de": "Neue Route wird gesucht",
+"fr": "Recherche d'un nouvel itinéraire",
+"en": "Finding a new route"
+},
+"Blijf op deze weg": {
+"de": "Bleib auf dieser Straße",
+"fr": "Restez sur cette route",
+"en": "Stay on this road"
+},
+"Daarna": {
+"de": "Danach",
+"fr": "Ensuite",
+"en": "Then"
+},
+"Gemiddelde meten": {
+"de": "Schnitt wird gemessen",
+"fr": "Mesure de la moyenne",
+"en": "Measuring average"
+},
+"Naar %1": {
+"de": "Nach %1",
+"fr": "Vers %1",
+"en": "To %1"
+},
+"Jouw rit": {
+"de": "Deine Fahrt",
+"fr": "Votre trajet",
+"en": "Your trip"
+},
+"Stops wijzigen": {
+"de": "Stopps ändern",
+"fr": "Modifier les étapes",
+"en": "Change stops"
+},
+"Een adres onderweg": {
+"de": "Eine Adresse unterwegs",
+"fr": "Une adresse en chemin",
+"en": "An address on the way"
+},
+"%1 op je route": {
+"de": "%1 auf deiner Route",
+"fr": "%1 sur votre trajet",
+"en": "%1 on your route"
+},
+"Bij je bestemming, met vrije plekken": {
+"de": "An deinem Ziel, mit freien Plätzen",
+"fr": "Près de votre destination, avec les places libres",
+"en": "At your destination, with free spaces"
+},
+"%1 reistijd, %2, gemiddeld %3 km/u": {
+"de": "%1 Fahrzeit, %2, im Schnitt %3 km/h",
+"fr": "%1 de trajet, %2, moyenne %3 km/h",
+"en": "%1 travel time, %2, average %3 km/h"
+},
+"reistijd": {
+"de": "Fahrzeit",
+"fr": "durée",
+"en": "travel time"
+},
+"afstand": {
+"de": "Strecke",
+"fr": "distance",
+"en": "distance"
+},
+"gemiddeld": {
+"de": "Schnitt",
+"fr": "moyenne",
+"en": "average"
+},
+"km/u": {
+"de": "km/h",
+"fr": "km/h",
+"en": "km/h"
+},
+"%1 km/u": {
+"de": "%1 km/h",
+"fr": "%1 km/h",
+"en": "%1 km/h"
+},
+"Alle rijstroken goed": {
+"de": "Alle Fahrstreifen passen",
+"fr": "Toutes les voies conviennent",
+"en": "Any lane is fine"
+},
+"Je rijdt te hard": {
+"de": "Du fährst zu schnell",
+"fr": "Vous roulez trop vite",
+"en": "You are speeding"
+},
+"Terug naar waar je bent": {
+"de": "Zurück zu deinem Standort",
+"fr": "Retour à votre position",
+"en": "Back to where you are"
+},
+"Route zoeken": {
+"de": "Route wird gesucht",
+"fr": "Recherche de l'itinéraire",
+"en": "Finding route"
+},
+"Opnieuw": {
+"de": "Noch einmal",
+"fr": "Réessayer",
+"en": "Try again"
+},
+"Kies een bestemming": {
+"de": "Ziel wählen",
+"fr": "Choisir une destination",
+"en": "Choose a destination"
+},
+"Pauzeren": {
+"de": "Pausieren",
+"fr": "Mettre en pause",
+"en": "Pause"
+},
+"Eerst langs %1": {
+"de": "Zuerst über %1",
+"fr": "D'abord par %1",
+"en": "First via %1"
+},
+"We onthouden waar je auto staat": {
+"de": "Wir merken uns, wo dein Auto steht",
+"fr": "Nous retenons où est votre voiture",
+"en": "We remember where your car is"
+},
+"Loop naar je bestemming, %1": {
+"de": "Zum Ziel gehen, %1",
+"fr": "Marcher vers la destination, %1",
+"en": "Walk to your destination, %1"
+},
+"Parkeergarages in de buurt": {
+"de": "Parkhäuser in der Nähe",
+"fr": "Parkings à proximité",
+"en": "Car parks nearby"
+},
+"Zonder tol lukt niet helemaal.": {
+"de": "Ganz ohne Maut geht es nicht.",
+"fr": "Impossible d'éviter tous les péages.",
+"en": "Not possible entirely without tolls."
+},
+"Zonder veerpont lukt niet helemaal.": {
+"de": "Ganz ohne Fähre geht es nicht.",
+"fr": "Impossible d'éviter tous les ferrys.",
+"en": "Not possible entirely without a ferry."
+},
+"Zonder snelweg lukt niet helemaal.": {
+"de": "Ganz ohne Autobahn geht es nicht.",
+"fr": "Impossible d'éviter toutes les autoroutes.",
+"en": "Not possible entirely without motorways."
+},
+"1 stop": {
+"de": "1 Stopp",
+"fr": "1 étape",
+"en": "1 stop"
+},
+"%1 stops": {
+"de": "%1 Stopps",
+"fr": "%1 étapes",
+"en": "%1 stops"
+},
+"Aankomst om %1": {
+"de": "Ankunft um %1",
+"fr": "Arrivée à %1",
+"en": "Arrive at %1"
+},
+"Vertrek om %1": {
+"de": "Abfahrt um %1",
+"fr": "Départ à %1",
+"en": "Leave at %1"
+},
+"Nu vertrekken": {
+"de": "Jetzt losfahren",
+"fr": "Partir maintenant",
+"en": "Leave now"
+},
+"Voorkeuren": {
+"de": "Vorlieben",
+"fr": "Préférences",
+"en": "Preferences"
+},
+"zonder snelwegen": {
+"de": "ohne Autobahnen",
+"fr": "sans autoroute",
+"en": "without motorways"
+},
+"zonder tol": {
+"de": "ohne Maut",
+"fr": "sans péage",
+"en": "without tolls"
+},
+"zonder veerponten": {
+"de": "ohne Fähren",
+"fr": "sans ferry",
+"en": "without ferries"
+},
+"zonder snelweg": {
+"de": "ohne Autobahn",
+"fr": "sans autoroute",
+"en": "without motorway"
+},
+"kortste": {
+"de": "kürzeste",
+"fr": "le plus court",
+"en": "shortest"
+},
+"rustig": {
+"de": "ruhig",
+"fr": "tranquille",
+"en": "calm"
+},
+"snelste": {
+"de": "schnellste",
+"fr": "le plus rapide",
+"en": "fastest"
+},
+"Tol, snelwegen en veerponten": {
+"de": "Maut, Autobahnen und Fähren",
+"fr": "Péages, autoroutes et ferrys",
+"en": "Tolls, motorways and ferries"
+},
+" en ": {
+"de": " und ",
+"fr": " et ",
+"en": " and "
+},
+"Live files en ongevallen hebben we niet voor %1.": {
+"de": "Live-Staus und Unfälle haben wir nicht für: %1.",
+"fr": "Pas de trafic en direct ni d'accidents pour : %1.",
+"en": "We have no live traffic or accidents for %1."
+},
+"In België hebben we alleen verkeer voor Vlaanderen.": {
+"de": "In Belgien haben wir nur Verkehr für Flandern.",
+"fr": "En Belgique, le trafic n'est disponible que pour la Flandre.",
+"en": "In Belgium we only have traffic for Flanders."
+},
+"Start navigatie": {
+"de": "Navigation starten",
+"fr": "Démarrer la navigation",
+"en": "Start navigation"
+},
+"weg afgesloten": {
+"de": "Straße gesperrt",
+"fr": "route fermée",
+"en": "road closed"
+},
+"geen files": {
+"de": "kein Stau",
+"fr": "pas de bouchons",
+"en": "no traffic jams"
+},
+"ongeval": {
+"de": "Unfall",
+"fr": "accident",
+"en": "accident"
+},
+"Installeer versie %1": {
+"de": "Version %1 installieren",
+"fr": "Installer la version %1",
+"en": "Install version %1"
+},
+"Jouw icoon, routes, stem en waarschuwingen": {
+"de": "Dein Symbol, Routen, Stimme und Warnungen",
+"fr": "Votre icône, itinéraires, voix et alertes",
+"en": "Your icon, routes, voice and alerts"
+},
+"Jouw privacy": {
+"de": "Deine Privatsphäre",
+"fr": "Votre vie privée",
+"en": "Your privacy"
+},
+"Wat je telefoon verlaat, en wat niet": {
+"de": "Was dein Handy verlässt und was nicht",
+"fr": "Ce qui quitte votre téléphone, et ce qui reste",
+"en": "What leaves your phone, and what does not"
+},
+"Weergave": {
+"de": "Darstellung",
+"fr": "Apparence",
+"en": "Appearance"
+},
+"Automatisch": {
+"de": "Automatisch",
+"fr": "Automatique",
+"en": "Automatic"
+},
+"Licht": {
+"de": "Hell",
+"fr": "Clair",
+"en": "Light"
+},
+"Donker": {
+"de": "Dunkel",
+"fr": "Sombre",
+"en": "Dark"
+},
+"Taal": {
+"de": "Sprache",
+"fr": "Langue",
+"en": "Language"
+},
+"Over Routevrij": {
+"de": "Über Routevrij",
+"fr": "À propos de Routevrij",
+"en": "About Routevrij"
+},
+"Privacyverklaring": {
+"de": "Datenschutzerklärung",
+"fr": "Politique de confidentialité",
+"en": "Privacy policy"
+},
+"Support": {
+"de": "Hilfe",
+"fr": "Assistance",
+"en": "Support"
+},
+"Wat is nieuw": {
+"de": "Was ist neu",
+"fr": "Nouveautés",
+"en": "What's new"
+},
+"Toon het welkomstscherm": {
+"de": "Willkommensbildschirm zeigen",
+"fr": "Afficher l'écran d'accueil",
+"en": "Show the welcome screen"
+},
+"Kaart en routes: © OpenStreetMap-bijdragers, via OpenFreeMap en FOSSGIS. Verkeer: NDW, Autobahn GmbH en Vlaams Verkeerscentrum. Adressen in Nederland: PDOK, Kadaster.": {
+"de": "Karte und Routen: © OpenStreetMap-Mitwirkende, über OpenFreeMap und FOSSGIS. Verkehr: NDW, Autobahn GmbH und Vlaams Verkeerscentrum. Adressen in den Niederlanden: PDOK, Kadaster.",
+"fr": "Carte et itinéraires : © les contributeurs d'OpenStreetMap, via OpenFreeMap et FOSSGIS. Trafic : NDW, Autobahn GmbH et Vlaams Verkeerscentrum. Adresses aux Pays-Bas : PDOK, Kadaster.",
+"en": "Map and routes: © OpenStreetMap contributors, via OpenFreeMap and FOSSGIS. Traffic: NDW, Autobahn GmbH and Vlaams Verkeerscentrum. Addresses in the Netherlands: PDOK, Kadaster."
+},
+"Ontdekken": {
+"de": "Entdecken",
+"fr": "Découvrir",
+"en": "Discover"
+},
+"Versie: %1 (%2)": {
+"de": "Version: %1 (%2)",
+"fr": "Version : %1 (%2)",
+"en": "Version: %1 (%2)"
+},
+"Sluiten": {
+"de": "Schließen",
+"fr": "Fermer",
+"en": "Close"
+},
+"Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt.": {
+"de": "Das ist die erste Version von Routevrij. Navigieren mit Stimme, Fahrstreifen und Live-Verkehr, ohne Konto und ohne dass dir jemand folgt.",
+"fr": "Voici la première version de Routevrij. Navigation avec voix, voies et trafic en direct, sans compte et sans que personne ne vous suive.",
+"en": "This is the first version of Routevrij. Navigate with voice, lanes and live traffic, without an account and without anyone following you."
+},
+"Niemand volgt je rit": {
+"de": "Niemand verfolgt deine Fahrt",
+"fr": "Personne ne suit votre trajet",
+"en": "Nobody follows your trip"
+},
+"Geen account": {
+"de": "Kein Konto",
+"fr": "Pas de compte",
+"en": "No account"
+},
+"Geen reclame": {
+"de": "Keine Werbung",
+"fr": "Pas de publicité",
+"en": "No ads"
+},
+"Geen statistieken over jou": {
+"de": "Keine Statistiken über dich",
+"fr": "Pas de statistiques sur vous",
+"en": "No statistics about you"
+},
+"Geen toestelcode bij je route": {
+"de": "Keine Gerätekennung bei deiner Route",
+"fr": "Pas d'identifiant d'appareil avec votre itinéraire",
+"en": "No device code with your route"
+},
+"Blijft op dit toestel": {
+"de": "Bleibt auf diesem Gerät",
+"fr": "Reste sur cet appareil",
+"en": "Stays on this device"
+},
+"Thuis en werk, favorieten, recente bestemmingen, opgeslagen routes, je ritten en waar je auto staat.": {
+"de": "Zuhause und Arbeit, Favoriten, letzte Ziele, gespeicherte Routen, deine Fahrten und wo dein Auto steht.",
+"fr": "Maison et travail, favoris, destinations récentes, itinéraires enregistrés, vos trajets et l'endroit où se trouve votre voiture.",
+"en": "Home and work, favourites, recent destinations, saved routes, your trips and where your car is."
+},
+"Verlaat je telefoon": {
+"de": "Verlässt dein Handy",
+"fr": "Quitte votre téléphone",
+"en": "Leaves your phone"
+},
+"Een route": {
+"de": "Eine Route",
+"fr": "Un itinéraire",
+"en": "A route"
+},
+"Je beginpunt, stops en bestemming gaan naar onze server. Die vraagt de route op bij FOSSGIS in Duitsland, zonder te vertellen wie je bent. We bewaren niets.": {
+"de": "Startpunkt, Stopps und Ziel gehen an unseren Server. Er fragt die Route bei FOSSGIS in Deutschland ab, ohne zu sagen, wer du bist. Wir speichern nichts.",
+"fr": "Départ, étapes et destination vont à notre serveur. Il demande l'itinéraire à FOSSGIS en Allemagne, sans dire qui vous êtes. Nous ne conservons rien.",
+"en": "Your start, stops and destination go to our server. It asks FOSSGIS in Germany for the route, without saying who you are. We keep nothing."
+},
+"Verkeer onderweg": {
+"de": "Verkehr unterwegs",
+"fr": "Trafic en route",
+"en": "Traffic on the way"
+},
+"Elke paar minuten gaat het stuk route dat nog komt naar onze server. Bij Meerijden is dat je plek en rijrichting. We bewaren niets.": {
+"de": "Alle paar Minuten geht der Rest deiner Route an unseren Server. Beim Mitfahren sind es dein Standort und deine Fahrtrichtung. Wir speichern nichts.",
+"fr": "Toutes les quelques minutes, le reste de l'itinéraire va à notre serveur. En suivi libre, c'est votre position et votre direction. Nous ne conservons rien.",
+"en": "Every few minutes the rest of your route goes to our server. With Drive along, that is your position and heading. We keep nothing."
+},
+"Wat je typt gaat voor Nederland naar PDOK van het Kadaster en voor andere landen via onze server naar Photon.": {
+"de": "Was du eingibst, geht für die Niederlande an PDOK vom Kadaster und für andere Länder über unseren Server an Photon.",
+"fr": "Ce que vous saisissez va à PDOK du Kadaster pour les Pays-Bas et, pour les autres pays, à Photon via notre serveur.",
+"en": "What you type goes to PDOK of the Kadaster for the Netherlands, and to Photon through our server for other countries."
+},
+"De kaart": {
+"de": "Die Karte",
+"fr": "La carte",
+"en": "The map"
+},
+"OpenFreeMap levert de kaart en ziet je IP-adres en welk stuk kaart je bekijkt.": {
+"de": "OpenFreeMap liefert die Karte und sieht deine IP-Adresse und welchen Kartenausschnitt du ansiehst.",
+"fr": "OpenFreeMap fournit la carte et voit votre adresse IP et la zone affichée.",
+"en": "OpenFreeMap provides the map and sees your IP address and which part of the map you view."
+},
+"Een melding": {
+"de": "Eine Meldung",
+"fr": "Un signalement",
+"en": "A report"
+},
+"Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist.": {
+"de": "Nur wenn du selbst etwas meldest: Art, Ort, Richtung und Zeit, mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden gelöscht.",
+"fr": "Seulement si vous signalez quelque chose : type, lieu, direction et heure, avec un code qui ne permet pas de vous identifier. Effacé dans les 24 heures.",
+"en": "Only when you report something yourself: type, place, direction and time, with a code that cannot be traced to you. Deleted within 24 hours."
+},
+"Wis alles op dit toestel": {
+"de": "Alles auf diesem Gerät löschen",
+"fr": "Tout effacer sur cet appareil",
+"en": "Erase everything on this device"
+},
+"Alles is gewist": {
+"de": "Alles wurde gelöscht",
+"fr": "Tout a été effacé",
+"en": "Everything has been erased"
+},
+"Wis alles": {
+"de": "Alles löschen",
+"fr": "Tout effacer",
+"en": "Erase all"
+},
+"Alles wissen?": {
+"de": "Alles löschen?",
+"fr": "Tout effacer ?",
+"en": "Erase everything?"
+},
+"Thuis, werk, favorieten, routes en instellingen verdwijnen. Dit kun je niet terugdraaien.": {
+"de": "Zuhause, Arbeit, Favoriten, Routen und Einstellungen verschwinden. Das lässt sich nicht rückgängig machen.",
+"fr": "Maison, travail, favoris, itinéraires et réglages disparaissent. C'est irréversible.",
+"en": "Home, work, favourites, routes and settings will be gone. You cannot undo this."
+},
+"Meer apps van de ontwikkelaar": {
+"de": "Weitere Apps des Entwicklers",
+"fr": "Plus d'apps du développeur",
+"en": "More apps from the developer"
+},
+"Apps voor iPhone, iPad, Apple TV en Homey": {
+"de": "Apps für iPhone, iPad, Apple TV und Homey",
+"fr": "Apps pour iPhone, iPad, Apple TV et Homey",
+"en": "Apps for iPhone, iPad, Apple TV and Homey"
+},
+"Bekijk": {
+"de": "Ansehen",
+"fr": "Voir",
+"en": "View"
+},
+"Je hebt nog geen parkeerplek bewaard": {
+"de": "Du hast noch keinen Parkplatz gespeichert",
+"fr": "Vous n'avez pas encore enregistré de place",
+"en": "You have not saved a parking spot yet"
+},
+"We kunnen dit adres niet vinden": {
+"de": "Wir finden diese Adresse nicht",
+"fr": "Adresse introuvable",
+"en": "We cannot find this address"
+},
+"Je locatie staat uit. Zet hem aan in de instellingen van je telefoon.": {
+"de": "Dein Standort ist aus. Schalte ihn in den Einstellungen deines Handys ein.",
+"fr": "La localisation est désactivée. Activez-la dans les réglages du téléphone.",
+"en": "Your location is off. Turn it on in your phone settings."
+},
+"gekozen": {
+"de": "ausgewählt",
+"fr": "sélectionné",
+"en": "selected"
+}
+}

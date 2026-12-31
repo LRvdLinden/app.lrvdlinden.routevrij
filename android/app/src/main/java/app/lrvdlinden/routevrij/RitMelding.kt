@@ -44,11 +44,11 @@ class RitService : Service() {
     private val soort = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_LOCATION else 0
     /** Waar de tekst van afhangt; zonder verandering geen nieuwe melding. */
     private fun kern(r: Rit): Any = listOf(r.fase, r.gepauzeerd, kop(r), onder(r), r.v?.let { (it.op / 200).toInt() })
-    private fun kop(r: Rit): String { val g = r.v; return when { r.gepauzeerd -> "Gepauzeerd"; r.fase == Fase.MEERIJDEN -> r.mee?.let { m -> m.flits?.let { (x, d) -> "${NaviTekst.flits(x.soort)} over ${NaviTekst.afstand(d)}" } ?: m.straks?.let { (x, d) -> "${NaviTekst.melding(x)}, over ${NaviTekst.afstand(d)}" } } ?: "Meerijden"
-        g != null -> "${NaviTekst.afstand(g.totStap)}: ${g.huidig.kop}"; else -> "Routevrij navigeert" } }
-    private fun onder(r: Rit): String = when { r.gepauzeerd -> "Je rit naar ${r.doel?.naam.orEmpty()}"; r.fase == Fase.MEERIJDEN -> r.mee?.regel.orEmpty(); r.v != null -> "Aankomst ${klokTijd(r.aankomst)}, nog ${NaviTekst.afstand(r.v!!.restMeters)}"; else -> r.doel?.naam.orEmpty() }
+    private fun kop(r: Rit): String { val g = r.v; return when { r.gepauzeerd -> tr("Gepauzeerd"); r.fase == Fase.MEERIJDEN -> r.mee?.let { m -> m.flits?.let { (x, d) -> tr("%1 over %2", NaviTekst.flits(x.soort), NaviTekst.afstand(d)) } ?: m.straks?.let { (x, d) -> tr("%1, over %2", NaviTekst.melding(x), NaviTekst.afstand(d)) } } ?: tr("Meerijden")
+        g != null -> "${NaviTekst.afstand(g.totStap)}: ${g.huidig.kop}"; else -> tr("Routevrij navigeert") } }
+    private fun onder(r: Rit): String = when { r.gepauzeerd -> tr("Je rit naar %1", r.doel?.naam.orEmpty()); r.fase == Fase.MEERIJDEN -> r.mee?.regel.orEmpty(); r.v != null -> tr("Aankomst %1, nog %2", klokTijd(r.aankomst), NaviTekst.afstand(r.v!!.restMeters)); else -> r.doel?.naam.orEmpty() }
     private fun dienst(a: String, n: Int) = PendingIntent.getService(this, n, Intent(this, RitService::class.java).setAction(a), PendingIntent.FLAG_IMMUTABLE)
-    private fun knoppen(r: Rit) = listOfNotNull("Stop" to dienst("stop", 6), if (r.fase == Fase.RIJDEN) (if (r.gepauzeerd) "Hervatten" to dienst("hervat", 7) else "Pauze" to dienst("pauze", 8)) else null, if (!r.gepauzeerd) "Melden" to Meldingen.open(this, Uri.parse("routevrij://melden")) else null)
+    private fun knoppen(r: Rit) = listOfNotNull(tr("Stop") to dienst("stop", 6), if (r.fase == Fase.RIJDEN) (if (r.gepauzeerd) tr("Hervatten") to dienst("hervat", 7) else tr("Pauze") to dienst("pauze", 8)) else null, if (!r.gepauzeerd) tr("Melden") to Meldingen.open(this, Uri.parse("routevrij://melden")) else null)
     private val open get() = PendingIntent.getActivity(this, 5, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
     private fun pijlBeeld(r: Rit): Bitmap? { val s = r.v?.huidig ?: return null; if (r.gepauzeerd) return null; pijl?.takeIf { it.first === s }?.let { return it.second }
         return tekenBeeld(144, 144) { drawRoundRect(Color(0xFF44209A), cornerRadius = CornerRadius(34f)); inset(24f) { DrawScopeStap(s, this, Color.White, Limoen) } }.also { pijl = s to it } }
@@ -67,7 +67,7 @@ class RitService : Service() {
         val st = Notification.ProgressStyle().setStyledByProgress(true).setProgress(g.op.toInt().coerceIn(0, l)).setProgressSegments(stukken).setProgressPoints(punten)
             .setProgressTrackerIcon(Icon.createWithBitmap(RitBeeld.icoon(r.navi.keuzes.icoon, 96, 90f))).setProgressEndIcon(Icon.createWithBitmap(RitBeeld.vlag(96)))
         return Notification.Builder(this, "navi").setSmallIcon(R.drawable.ic_melding).setColor(0xFF5B2CC9.toInt()).setContentTitle(kop(r)).setContentText(onder(r)).setLargeIcon(pijlBeeld(r)).setStyle(st)
-            .setShortCriticalText(if (r.gepauzeerd) "Pauze" else NaviTekst.afstand(g.totStap)).setCategory(Notification.CATEGORY_NAVIGATION).setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
+            .setShortCriticalText(if (r.gepauzeerd) tr("Pauze") else NaviTekst.afstand(g.totStap)).setCategory(Notification.CATEGORY_NAVIGATION).setVisibility(Notification.VISIBILITY_PUBLIC).setOngoing(true).setOnlyAlertOnce(true).setShowWhen(false)
             .setForegroundServiceBehavior(Notification.FOREGROUND_SERVICE_IMMEDIATE).setContentIntent(open)
             .addExtras(android.os.Bundle().apply { putBoolean("android.requestPromotedOngoing", true) })
             .apply { knoppen(r).forEach { (t, p) -> addAction(Notification.Action.Builder(null as Icon?, t, p).build()) } }.build()
@@ -81,7 +81,7 @@ class Herinnering : BroadcastReceiver() {
         if (i.action == Intent.ACTION_BOOT_COMPLETED || i.action == Intent.ACTION_MY_PACKAGE_REPLACED) { if (g.vertrek > System.currentTimeMillis()) wekker(c, g) else s.plan(null); return }
         if (i.action != ACTIE || System.currentTimeMillis() > g.er) return
         val min = Math.round((g.vertrek - System.currentTimeMillis()) / 60_000.0).toInt()
-        Meldingen.toon(c, "vertrek", 4, if (min > 1) "Vertrek over $min minuten" else "Tijd om te vertrekken", "Vertrek om ${klokTijd(g.vertrek)} om er om ${klokTijd(g.er)} te zijn: ${g.doel.naam}.", Uri.parse("routevrij://gepland"))
+        Meldingen.toon(c, "vertrek", 4, if (min > 1) tr("Vertrek over %1 minuten", min) else tr("Tijd om te vertrekken"), tr("Vertrek om %1 om er om %2 te zijn: %3.", klokTijd(g.vertrek), klokTijd(g.er), g.doel.naam), Uri.parse("routevrij://gepland"))
     }
     companion object {
         private const val ACTIE = "app.lrvdlinden.routevrij.VERTREK"
@@ -101,7 +101,7 @@ abstract class Tegel(private val link: String) : TileService() {
         val f = { if (Build.VERSION.SDK_INT >= 34) startActivityAndCollapse(PendingIntent.getActivity(this, link.hashCode(), i, PendingIntent.FLAG_IMMUTABLE)) else startActivityAndCollapse(i) }
         if (isLocked) unlockAndRun { f() } else f() }
 }
-class TegelHuis : Tegel("routevrij://naar/huis") { override fun onder() = if (app(this).staat.navi.thuis == null) "Nog niet ingesteld" else null }
+class TegelHuis : Tegel("routevrij://naar/huis") { override fun onder() = if (app(this).staat.navi.thuis == null) tr("Nog niet ingesteld") else null }
 class TegelMeerijden : Tegel("routevrij://meerijden") { override fun onder(): String? = null }
 
 internal fun tekenBeeld(w: Int, h: Int, f: androidx.compose.ui.graphics.drawscope.DrawScope.() -> Unit): Bitmap { val b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)

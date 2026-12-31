@@ -95,26 +95,28 @@ object NaviTekst {
     /** Op het scherm: 12 km, 1,2 km, 800 m, 40 m. */
     fun afstand(m: Double): String = when { m >= 9950 -> "${Math.round(m / 1000)} km"; m >= 950 -> String.format(Taal.locale, "%.1f km", m / 1000); m >= 250 -> "${Math.round(m / 50) * 50} m"; else -> "${max(0, Math.round(m / 10) * 10)} m" }
     /** Voor de stem: "2 kilometer", "800 meter". */
-    fun gesproken(m: Double): String = when { m >= 1750 -> "${Math.round(m / 1000)} kilometer"; m >= 1250 -> "anderhalve kilometer"; m >= 950 -> "1 kilometer"; m >= 250 -> "${Math.round(m / 100) * 100} meter"; else -> "${max(10, Math.round(m / 10) * 10)} meter" }
+    fun gesproken(m: Double): String = when { m >= 1750 -> tr("%1 kilometer", Math.round(m / 1000)); m >= 1250 -> tr("anderhalve kilometer"); m >= 950 -> tr("1 kilometer"); m >= 250 -> tr("%1 meter", Math.round(m / 100) * 100); else -> tr("%1 meter", max(10, Math.round(m / 10) * 10)) }
     /** "Kies een van de twee rechter rijstroken", alleen als de goede stroken aaneengesloten aan een kant liggen. */
     fun stroken(l: List<NaviStrook>): String? {
         val g = l.map { it.g }; val n = g.count { it }; if (n == 0 || n == g.size) return null
-        for ((kant, reeks) in listOf("rechter" to g.reversed(), "linker" to g)) if (reeks.take(n).all { it }) return if (n == 1) "Houd de ${kant}rijstrook aan" else "Kies een van de ${listOf("", "", "twee ", "drie ", "vier ").getOrElse(n) { "" }}$kant rijstroken"
-        return if (n == 1) "Kies de ${listOf("eerste", "tweede", "derde", "vierde", "vijfde", "zesde")[min(5, g.indexOf(true))]} rijstrook van links" else null
+        for ((rechts, reeks) in listOf(true to g.reversed(), false to g)) if (reeks.take(n).all { it }) return when (n) { 1 -> if (rechts) tr("Houd de rechterrijstrook aan") else tr("Houd de linkerrijstrook aan"); 2 -> if (rechts) tr("Kies een van de twee rechter rijstroken") else tr("Kies een van de twee linker rijstroken")
+            3 -> if (rechts) tr("Kies een van de drie rechter rijstroken") else tr("Kies een van de drie linker rijstroken"); else -> if (rechts) tr("Kies een van de rechter rijstroken") else tr("Kies een van de linker rijstroken") }
+        return if (n == 1) when (g.indexOf(true)) { 1 -> tr("Kies de tweede rijstrook van links"); 2 -> tr("Kies de derde rijstrook van links"); 3 -> tr("Kies de vierde rijstrook van links"); else -> tr("Kies de vijfde rijstrook van links") } else null
     }
     fun kruis(l: List<String>): String { val x = l.indices.filter { l[it] == "x" }
-        return when { x.size == l.size -> "Alle rijstroken dicht"; x == listOf(l.size - 1) -> "Rechterrijstrook dicht"; x == listOf(0) -> "Linkerrijstrook dicht"; x.size == 1 -> "Rijstrook ${x[0] + 1} dicht"; else -> "${x.size} rijstroken dicht" } }
-    fun melding(m: NaviMelding): String = if (m.soort == "kruis" && m.stroken != null) kruis(m.stroken) else if (m.soort == "file" && m.lengte > 0) "${m.tekst} over ${afstand(m.lengte.toDouble())}" else m.tekst
+        return when { x.size == l.size -> tr("Alle rijstroken dicht"); x == listOf(l.size - 1) -> tr("Rechterrijstrook dicht"); x == listOf(0) -> tr("Linkerrijstrook dicht"); x.size == 1 -> tr("Rijstrook %1 dicht", x[0] + 1); else -> tr("%1 rijstroken dicht", x.size) } }
+    fun melding(m: NaviMelding): String = if (m.soort == "kruis" && m.stroken != null) kruis(m.stroken) else if (m.soort == "file" && m.lengte > 0) tr("%1 over %2", m.tekst, afstand(m.lengte.toDouble())) else m.tekst
     /** Achter "Over 800 meter," bij aankomst en stops. */
-    fun straks(s: NaviStap) = when (s.soort) { "aankomst" -> "ben je er"; "stop" -> "ben je bij je tussenstop"; else -> null }
-    fun flits(soort: String) = when (soort) { "roodlicht" -> "Roodlichtcamera"; "traject" -> "Trajectcontrole"; "flitser" -> "Snelheidscontrole"; else -> "Flitspaal" }
-    fun standaard(soort: String) = when (soort) { "file" -> "Langzaam verkeer"; "ongeval" -> "Ongeval"; "pech" -> "Stilstaande auto"; "obstakel" -> "Iets op de weg"; "werk" -> "Wegwerkzaamheden"; "dicht" -> "Weg afgesloten"; "brug" -> "Brug open"; "zicht" -> "Slecht zicht"; "glad" -> "Gladde weg"
-        "hulpdienst" -> "Er nadert een ambulance. Maak rustig ruimte"; "flitspaal", "roodlicht", "traject", "flitser" -> flits(soort); else -> "Melding" }
+    fun straks(s: NaviStap) = when (s.soort) { "aankomst" -> tr("ben je er"); "stop" -> tr("ben je bij je tussenstop"); else -> null }
+    fun flits(soort: String) = when (soort) { "roodlicht" -> tr("Roodlichtcamera"); "traject" -> tr("Trajectcontrole"); "flitser" -> tr("Snelheidscontrole"); else -> tr("Flitspaal") }
+    fun standaard(soort: String) = when (soort) { "file" -> tr("Langzaam verkeer"); "ongeval" -> tr("Ongeval"); "pech" -> tr("Stilstaande auto"); "obstakel" -> tr("Iets op de weg"); "werk" -> tr("Wegwerkzaamheden"); "dicht" -> tr("Weg afgesloten"); "brug" -> tr("Brug open"); "zicht" -> tr("Slecht zicht"); "glad" -> tr("Gladde weg")
+        "hulpdienst" -> tr("Er nadert een ambulance. Maak rustig ruimte"); "flitspaal", "roodlicht", "traject", "flitser" -> flits(soort); else -> tr("Melding") }
     /** Wanneer de stem iets zegt: hoe harder je rijdt, hoe eerder. */
     fun momenten(kmu: Double) = if (kmu >= 80) listOf(2000.0, 800.0, 250.0) else if (kmu >= 45) listOf(800.0, 300.0, 80.0) else listOf(250.0, 90.0, 25.0)
-    fun duur(s: Int): String { val m = max(1, Math.round(s / 60.0).toInt()); return if (m < 60) "$m min" else if (m % 60 == 0) "${m / 60} uur" else "${m / 60} u ${m % 60} min" }
+    fun duur(s: Int): String { val m = max(1, Math.round(s / 60.0).toInt()); return if (m < 60) tr("%1 min", m) else if (m % 60 == 0) tr("%1 uur", m / 60) else tr("%1 u %2 min", m / 60, m % 60) }
 }
-fun String.klein() = replaceFirstChar { it.lowercase() }
+/** Midden in een zin zonder hoofdletter. In het Duits kan het een zelfstandig naamwoord zijn: dan blijft hij staan. */
+fun String.klein() = if (Taal.code == "de") this else replaceFirstChar { it.lowercase() }
 
 /** Gemiddelde snelheid over een traject: afgelegde meters gedeeld door de tijd sinds je erin reed. Blijft staan als de route tussendoor opnieuw wordt berekend. */
 class TrajectMeting {
@@ -129,9 +131,10 @@ class TrajectMeting {
 data class Vraag(val mid: String, val soort: String, val tekst: String)
 
 /** Wat de stem zegt bij flitspalen en trajecten; op een route en bij Meerijden gelijk. */
-fun flitsZin(x: NaviFlits, d: Double): String { val hier = d < 60; val op = "Over ${NaviTekst.gesproken(d)}"; val max = if (x.limiet > 0) " De maximumsnelheid is ${x.limiet}." else ""
-    return "Let op. " + (if (hier) "Hier" else op) + (when (x.soort) { "traject" -> " begint een trajectcontrole."; "flitser" -> " is een snelheidscontrole gemeld."; "roodlicht" -> " een roodlichtcamera."; else -> " een flitspaal." }) + max }
-fun letOpZin(x: NaviMelding, d: Double) = if (x.soort == "hulpdienst") "Let op. Er nadert een ambulance. Maak rustig ruimte." else "Let op. Over ${NaviTekst.gesproken(d)}, ${NaviTekst.melding(x).klein()}."
+fun flitsZin(x: NaviFlits, d: Double): String { val hier = d < 60; val op = NaviTekst.gesproken(d); val max = if (x.limiet > 0) " " + tr("De maximumsnelheid is %1.", x.limiet) else ""
+    return (when (x.soort) { "traject" -> if (hier) tr("Let op. Hier begint een trajectcontrole.") else tr("Let op. Over %1 begint een trajectcontrole.", op); "flitser" -> if (hier) tr("Let op. Hier is een snelheidscontrole gemeld.") else tr("Let op. Over %1 is een snelheidscontrole gemeld.", op)
+        "roodlicht" -> if (hier) tr("Let op. Hier een roodlichtcamera.") else tr("Let op. Over %1 een roodlichtcamera.", op); else -> if (hier) tr("Let op. Hier een flitspaal.") else tr("Let op. Over %1 een flitspaal.", op) }) + max }
+fun letOpZin(x: NaviMelding, d: Double) = if (x.soort == "hulpdienst") tr("Let op. Er nadert een ambulance. Maak rustig ruimte.") else tr("Let op. Over %1, %2.", NaviTekst.gesproken(d), NaviTekst.melding(x).klein())
 
 /** Volgt één route: waar ben je, wat komt eraan, wat moet de stem zeggen. Zonder klok, scherm of netwerk, zodat een hele rit te testen is. */
 class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = HashSet(), private val meting: TrajectMeting = TrajectMeting(), private val modus: String = "auto", private val keuzes: () -> NaviKeuzes = { STANDAARD }) {
@@ -166,8 +169,8 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
     /** De eerstvolgende twee verkeerslichten, voor op de kaart. */
     val lichten: List<Int> get() = if (!keuzes().lichten) emptyList() else route.lichten.filter { it > op - 5 }.take(2)
     private fun zin(s: NaviStap): String { val o = spoor.stapOp[stap]
-        val w = s.zin.substringBefore(" ")
-        return if (keuzes().lichten && w in listOf("Sla", "Houd", "Keer") && route.lichten.any { abs(it - o) <= 40 }) "$w bij de verkeerslichten${s.zin.drop(w.length)}" else s.zin }
+        if (!keuzes().lichten || s.soort !in listOf("afslaan", "aanhouden", "keren") || route.lichten.none { abs(it - o) <= 40 }) return s.zin
+        val w = s.zin.substringBefore(" "); return if (Taal.code == "nl" && w in listOf("Sla", "Houd", "Keer")) "$w bij de verkeerslichten${s.zin.drop(w.length)}" else if (Taal.code == "nl") s.zin else tr("Bij de verkeerslichten: %1", s.zin.klein()) }
 
     /** Nieuwe plek van de gps. Snelheid in m/s, koers alleen als je rijdt. Geeft terug hoeveel meter je op de route bent opgeschoten. */
     fun gps(lat: Double, lon: Double, snelheid: Double, richting: Double?, nauwkeurig: Double, spreek: Boolean, tijd: Long = System.currentTimeMillis()): Double {
@@ -188,7 +191,7 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
     private fun langs(oud: Double) { val k = keuzes(); if (!k.bevestig) return
         fun net(eind: Int) = oud < eind + 60 && op >= eind + 60
         for (x in route.verkeer) if (x.mid != null && k.toont(x) && net(x.op + x.lengte) && gezegd.add("b${x.mid}")) voorbij += Vraag(x.mid, x.soort, NaviTekst.melding(x.copy(lengte = 0)))
-        for (x in flitsen()) if (x.soort == "flitser" && net(x.op) && gezegd.add("b${x.stem}")) voorbij += Vraag(x.stem!!, x.soort, "Snelheidscontrole") }
+        for (x in flitsen()) if (x.soort == "flitser" && net(x.op) && gezegd.add("b${x.stem}")) voorbij += Vraag(x.stem!!, x.soort, tr("Snelheidscontrole")) }
     private fun flitsen() = keuzes().let { k -> if (!k.flits || modus != "auto") emptyList() else if (k.anderen) route.flits else route.flits.filter { it.soort != "flitser" } }
 
     private fun reken() {
@@ -210,7 +213,7 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
         for ((n, m) in mom.withIndex()) if (vorigTot > m && totStap <= m) {
             if (!gezegd.add("s$stap.$n")) continue
             if (n == mom.size - 1) { if (s.soort !in PUNTEN) zeggen += zin(s) + "."; break }      // bij aankomst en stops spreekt de app pas als je er echt bent
-            if (totStap > mom[n + 1] * (if (vorigTot == Double.MAX_VALUE) 1.9 else 1.15)) zeggen += "Over ${NaviTekst.gesproken(totStap)}, ${NaviTekst.straks(s) ?: zin(s).klein()}." + (if (n == 1) s.stroken?.let(NaviTekst::stroken)?.let { " $it." }.orEmpty() else "")
+            if (totStap > mom[n + 1] * (if (vorigTot == Double.MAX_VALUE) 1.9 else 1.15)) zeggen += tr("Over %1, %2.", NaviTekst.gesproken(totStap), NaviTekst.straks(s) ?: zin(s).klein()) + (if (n == 1) s.stroken?.let(NaviTekst::stroken)?.let { " $it." }.orEmpty() else "")
             break
         }
         vorigTot = totStap

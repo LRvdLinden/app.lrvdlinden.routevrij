@@ -21,7 +21,7 @@ data class NaviKeuzes(
     fun json() = JSONObject().put("icoon", icoon).put("snelweg", snelweg).put("tol", tol).put("veer", veer).put("rustig", rustig).put("omrijden", omrijden).put("noord", noord).put("drieD", drieD).put("stil", stil).put("volume", volume).put("alleenLetOp", alleenLetOp)
         .put("files", files).put("ongevallen", ongevallen).put("werk", werk).put("bruggen", bruggen).put("lichten", lichten).put("teHard", teHard).put("flits", flits).put("anderen", anderen).put("bevestig", bevestig)
     companion object {
-        val ICONEN = listOf("pijl" to "Pijl", "auto" to "Auto", "stip" to "Stip")
+        val ICONEN get() = listOf("pijl" to tr("Pijl"), "auto" to tr("Auto"), "stip" to tr("Stip"))
         fun lees(o: JSONObject, s: NaviKeuzes = NaviKeuzes()) = NaviKeuzes(o.optString("icoon").takeIf { i -> ICONEN.any { it.first == i } } ?: s.icoon, o.optBoolean("snelweg", s.snelweg), o.optBoolean("tol", s.tol), o.optBoolean("veer", s.veer), o.optBoolean("rustig", s.rustig), o.optBoolean("omrijden", s.omrijden),
             o.optBoolean("noord", s.noord), o.optBoolean("drieD", s.drieD), o.optBoolean("stil", s.stil), o.optInt("volume", s.volume).coerceIn(0, 2), o.optBoolean("alleenLetOp", s.alleenLetOp), o.optBoolean("files", s.files), o.optBoolean("ongevallen", s.ongevallen), o.optBoolean("werk", s.werk), o.optBoolean("bruggen", s.bruggen),
             o.optBoolean("lichten", s.lichten), o.optBoolean("teHard", s.teHard), o.optBoolean("flits", s.flits), o.optBoolean("anderen", s.anderen), o.optBoolean("bevestig", s.bevestig))

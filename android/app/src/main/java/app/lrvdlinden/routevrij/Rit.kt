@@ -91,14 +91,14 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     private fun mislukt(t: String) { fout = t; fase = Fase.FOUT }
     /** Wacht op een verse plek; null (en een uitleg in beeld) als die niet komt. */
     private suspend fun plek(): Location? {
-        if (!staat.magLocatie()) { mislukt("Routevrij heeft je locatie nodig om te navigeren. Geef toestemming en probeer het opnieuw."); return null }
+        if (!staat.magLocatie()) { mislukt(tr("Routevrij heeft je locatie nodig om te navigeren. Geef toestemming en probeer het opnieuw.")); return null }
         volgGps(); for (i in 0 until 40) { if (fix?.let { System.currentTimeMillis() - it.time < 20_000 && it.accuracy < 150 } == true) break; delay(300) }
-        return fix ?: run { mislukt("We kunnen je locatie niet vinden. Probeer het buiten nog eens."); null }
+        return fix ?: run { mislukt(tr("We kunnen je locatie niet vinden. Probeer het buiten nog eens.")); null }
     }
     private suspend fun zoekRoutes() {
         val h = plek() ?: return
         runCatching { vraag(h, via) }.onSuccess { a -> routes = a.routes.take(3); verkeerIn = a.verkeerIn; fase = Fase.KIEZEN; kies(0) }
-            .onFailure { if (it is CancellationException) throw it; mislukt((it as? ServerFout)?.tekst ?: "Er is nu geen route te vinden. Controleer je internet en probeer het opnieuw.") }
+            .onFailure { if (it is CancellationException) throw it; mislukt((it as? ServerFout)?.tekst ?: tr("Er is nu geen route te vinden. Controleer je internet en probeer het opnieuw.")) }
     }
     /** Andere tussenstops, modus of voorkeuren: de routes opnieuw ophalen terwijl het keuzescherm blijft staan. */
     fun herkies() { if (fase != Fase.KIEZEN) return; haal?.cancel(); zoekt = true; haal = scope.launch { val ik = coroutineContext[Job]; try { zoekRoutes() } finally { if (haal === ik) zoekt = false } } }
@@ -112,7 +112,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     private fun vertrek() {
         verderMet = null
         fase = Fase.RIJDEN; overzicht = false; laatsteVerkeer = nuSec(); laatsteAnders = nuSec(); if (navi.gepland?.doel == doel) Herinnering.wis(c)
-        dienst(); v?.let { zeg("${if (modus == "auto") "Rijd" else if (modus == "fiets") "Fiets" else "Loop"} ${NaviTekst.gesproken(it.route.stappen.first().m.toDouble())} door. ${it.huidig.zin}.") }
+        dienst(); v?.let { zeg(NaviTekst.gesproken(it.route.stappen.first().m.toDouble()).let { m -> when (modus) { "auto" -> tr("Rijd %1 door. %2.", m, it.huidig.zin); "fiets" -> tr("Fiets %1 door. %2.", m, it.huidig.zin); else -> tr("Loop %1 door. %2.", m, it.huidig.zin) } }) }
         bewaar(); tikker()
     }
     private fun dienst() { runCatching { ContextCompat.startForegroundService(c, Intent(c, RitService::class.java)) } }
@@ -124,7 +124,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         haal = scope.launch {
             val h = plek() ?: return@launch
             runCatching { vraag(h, via) }.onSuccess { a -> routes = a.routes; verkeerIn = a.verkeerIn; begonnen = System.currentTimeMillis() - (b.at - b.begonnen); gereden = b.gereden; neem(a.routes.first()); vertrek() }
-                .onFailure { if (it is CancellationException) throw it; mislukt((it as? ServerFout)?.tekst ?: "Er is nu geen route te vinden. Controleer je internet en probeer het opnieuw.") }
+                .onFailure { if (it is CancellationException) throw it; mislukt((it as? ServerFout)?.tekst ?: tr("Er is nu geen route te vinden. Controleer je internet en probeer het opnieuw.")) }
         }
     }
     fun stop() {
@@ -140,7 +140,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     // ---- pauzeren
 
     fun pauzeer() { if (fase != Fase.RIJDEN || gepauzeerd) return; gepauzeerd = true; pauzeVan = System.currentTimeMillis(); stem.stop(); stopGps(); voorstel = null; bevestig = null; meting.weg(); bewaar(); tik++ }
-    fun hervat() { if (!gepauzeerd) return; gepauzeerd = false; begonnen += System.currentTimeMillis() - pauzeVan; laatsteVerkeer = 0; volgGps(); v?.let { zeg("We gaan verder. Over ${NaviTekst.gesproken(it.totStap)}, ${NaviTekst.straks(it.huidig) ?: it.huidig.zin.klein()}.") }; bewaar(); tik++ }
+    fun hervat() { if (!gepauzeerd) return; gepauzeerd = false; begonnen += System.currentTimeMillis() - pauzeVan; laatsteVerkeer = 0; volgGps(); v?.let { zeg(tr("We gaan verder. Over %1, %2.", NaviTekst.gesproken(it.totStap), NaviTekst.straks(it.huidig) ?: it.huidig.zin.klein())) }; bewaar(); tik++ }
 
     // ---- tussenstops
 
@@ -152,9 +152,9 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     /** Voegt een stop toe op de plek met de kleinste omweg. Zonder rit wordt het de bestemming. */
     fun voegToe(p: Plek) { val h = hier; val d = doel
         if (d == null || fase != Fase.KIEZEN && fase != Fase.RIJDEN) { begin(p); return }
-        if (via.size >= MAX_STOPS) { zegBericht("Je kunt hooguit $MAX_STOPS stops toevoegen."); return }
-        via = if (h == null) via + p.via() else Stops.plaats(via, p.via(), v?.spoor, v?.op ?: 0.0, h, Punt(d.lat, d.lon)); zegBericht("${p.naam} is toegevoegd."); if (fase == Fase.KIEZEN) herkies() else { bewaar(); herbereken(true) } }
-    fun slaOver() { if (fase != Fase.RIJDEN || via.isEmpty()) return; val s = via.first(); via = via.drop(1); bewaar(); zegBericht("${s.naam} overgeslagen."); herbereken(true) }
+        if (via.size >= MAX_STOPS) { zegBericht(tr("Je kunt hooguit %1 stops toevoegen.", MAX_STOPS)); return }
+        via = if (h == null) via + p.via() else Stops.plaats(via, p.via(), v?.spoor, v?.op ?: 0.0, h, Punt(d.lat, d.lon)); zegBericht(tr("%1 is toegevoegd.", p.naam)); if (fase == Fase.KIEZEN) herkies() else { bewaar(); herbereken(true) } }
+    fun slaOver() { if (fase != Fase.RIJDEN || via.isEmpty()) return; val s = via.first(); via = via.drop(1); bewaar(); zegBericht(tr("%1 overgeslagen.", s.naam)); herbereken(true) }
     private fun viaStappen(r: NaviRoute) = r.stappen.indices.filter { r.stappen[it].soort == "stop" }
     /** Meters op de route van de eerstvolgende stop; stops die je al had staan ook nog in de route. */
     private fun viaOp(g: Voortgang): Double? = viaStappen(g.route).let { l -> if (inRoute == 0) null else l.getOrNull(l.size - inRoute) }?.let { g.spoor.stapOp[it] }
@@ -187,12 +187,12 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         laatsteAnders = nuSec(); val met = via; val b = runCatching { vraag(h, via) }.getOrNull()?.routes?.firstOrNull() ?: return
         val winst = g.restSeconden - b.totaal; if (v !== g || via != met || fase != Fase.RIJDEN || gepauzeerd || winst < 180) return
         val min = Math.round(winst / 60.0)
-        voorstel = Voorstel("$min minuten sneller", (if (b.via.isEmpty()) "" else "Via ${b.via}. ") + if (omrijden) "We rijden zo om, tenzij je blijft." else "Wil je omrijden?", "Rijd om", "Blijf op deze route", b, tot = if (omrijden) System.currentTimeMillis() + 20_000 else 0)
-        zeg("Er is een snellere route. Die scheelt $min minuten.")
+        voorstel = Voorstel(tr("%1 minuten sneller", min), (if (b.via.isEmpty()) "" else tr("Via %1", b.via) + ". ") + if (omrijden) tr("We rijden zo om, tenzij je blijft.") else tr("Wil je omrijden?"), tr("Rijd om"), tr("Blijf op deze route"), b, tot = if (omrijden) System.currentTimeMillis() + 20_000 else 0)
+        zeg(tr("Er is een snellere route. Die scheelt %1 minuten.", min))
     }
     fun neemVoorstel() {
         val x = voorstel ?: return; voorstel = null; neem(x.route)
-        v?.let { g -> zeg("Nieuwe route. Over ${NaviTekst.gesproken(g.totStap)}, ${NaviTekst.straks(g.huidig) ?: g.huidig.zin.klein()}.") }
+        v?.let { g -> zeg(tr("Nieuwe route. Over %1, %2.", NaviTekst.gesproken(g.totStap), NaviTekst.straks(g.huidig) ?: g.huidig.zin.klein())) }
     }
     fun wijsAf() { if (voorstel != null) laatsteAnders = nuSec() + 600; voorstel = null }
     /** Zelf: de gebruiker veranderde iets. Dan telt de lopende vraag niet meer, en proberen we het opnieuw als er geen verbinding is. */
@@ -200,8 +200,8 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         if (zelf) voorstel = null      // dat voorstel kent de nieuwe stops of voorkeuren niet en zou ze terugdraaien
         val h = fix ?: return; if (zoekt && !zelf) return; if (zelf) { haal?.cancel(); moet = true }; if (gepauzeerd) return; zoekt = true; laatsteZoek = nuSec()
         haal = scope.launch { val ik = coroutineContext[Job]
-            try { val a = vraag(h, via); if (fase == Fase.RIJDEN) { moet = false; verkeerIn = a.verkeerIn; neem(a.routes.first()); laatsteVerkeer = nuSec(); v?.let { zeg("Over ${NaviTekst.gesproken(it.totStap)}, ${NaviTekst.straks(it.huidig) ?: it.huidig.zin.klein()}.") } } }
-            catch (e: CancellationException) { throw e } catch (e: Exception) { if (zelf) zegBericht((e as? ServerFout)?.tekst ?: "Een nieuwe route lukt nu niet. We proberen het zo opnieuw.") } finally { if (haal === ik) zoekt = false }
+            try { val a = vraag(h, via); if (fase == Fase.RIJDEN) { moet = false; verkeerIn = a.verkeerIn; neem(a.routes.first()); laatsteVerkeer = nuSec(); v?.let { zeg(tr("Over %1, %2.", NaviTekst.gesproken(it.totStap), NaviTekst.straks(it.huidig) ?: it.huidig.zin.klein())) } } }
+            catch (e: CancellationException) { throw e } catch (e: Exception) { if (zelf) zegBericht((e as? ServerFout)?.tekst ?: tr("Een nieuwe route lukt nu niet. We proberen het zo opnieuw.")) } finally { if (haal === ik) zoekt = false }
         }
     }
 
@@ -226,9 +226,9 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         val d = g.gps(p.latitude, p.longitude, snel, if (p.hasBearing()) p.bearing.toDouble() else null, if (p.hasAccuracy()) p.accuracy.toDouble() else 20.0, rijdt, nu); tik++
         if (!rijdt) return; gereden += d
         via.firstOrNull()?.let { s -> val o = viaOp(g)
-            if (meters(p.latitude, p.longitude, s.lat, s.lon) < (if (modus == "auto") 90 else 40) && snel < 4 || o != null && g.op > o + 100) { val er = o == null || g.op <= o + 100; gehad(s); if (er) zeg("Je bent bij je tussenstop, ${s.naam}.") } }
+            if (meters(p.latitude, p.longitude, s.lat, s.lon) < (if (modus == "auto") 90 else 40) && snel < 4 || o != null && g.op > o + 100) { val er = o == null || g.op <= o + 100; gehad(s); if (er) zeg(tr("Je bent bij je tussenstop, %1.", s.naam)) } }
         if (g.er) { fase = Fase.ER; klok?.cancel(); vraagTaak?.cancel(); bevestig = null; voorstel = null; navi.bewaarRit(null); aankomstVan = Aankomst(((System.currentTimeMillis() - begonnen) / 1000).toInt(), gereden); if (modus == "auto") haalGarages()
-            if (naarAuto()) { navi.parkeer(null); zeg("Je bent bij je auto.") } else zeg("Je bent er."); c.stopService(Intent(c, RitService::class.java)); return }
+            if (naarAuto()) { navi.parkeer(null); zeg(tr("Je bent bij je auto.")) } else zeg(tr("Je bent er.")); c.stopService(Intent(c, RitService::class.java)); return }
         spreek(g.zeggen, g.waarschuwen); g.zeggen.clear(); g.waarschuwen.clear(); vraagNog(g.voorbij)
         if (g.ernaast >= 4 && nuSec() - laatsteZoek > 10) herbereken()
     }
@@ -236,7 +236,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     private fun zeg(t: String, letOp: Boolean = false) { if (!stil && !gepauzeerd && (letOp || !k.alleenLetOp)) stem.zeg(t, k.volume) }
     /** Alles van dit moment in één keer: een tweede zin zou de eerste afkappen. */
     private fun spreek(zeggen: List<String>, letOp: List<String>) { val l = (if (k.alleenLetOp) emptyList() else zeggen) + letOp; if (l.isNotEmpty()) zeg(l.joinToString(" "), true) }
-    fun proefStem() = stem.zeg("Over 300 meter, sla rechtsaf.", k.volume)
+    fun proefStem() = stem.zeg(tr("Over 300 meter, sla rechtsaf."), k.volume)
 
     // ---- meerijden
 
@@ -255,27 +255,27 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         scope.launch {
             val los = !bezig; if (los) volgGps(); var n = 0; fun vers() = fix?.takeIf { System.currentTimeMillis() - it.time < 30_000 }
             while (vers() == null && n++ < 25) delay(200); val h = vers(); if (los && !bezig) stopGps()
-            if (h == null) { zegBericht("We weten niet waar je bent. Zet je locatie aan."); return@launch }
+            if (h == null) { zegBericht(tr("We weten niet waar je bent. Zet je locatie aan.")); return@launch }
             runCatching { Net.melding(soort, Punt(h.latitude, h.longitude), if (h.hasBearing() && h.speed > 3) h.bearing.toInt() else null, navi.nummer) }
-                .onSuccess { eigen += it; listOf("v", "f", "b").forEach { x -> gezegd += x + it }; zegBericht("Dank je, gemeld"); laatsteVerkeer = minOf(laatsteVerkeer, nuSec() - 110); laatsteRond = minOf(laatsteRond, nuSec() - 50) }
-                .onFailure { if (it is CancellationException) throw it; zegBericht((it as? ServerFout)?.tekst ?: if (it is ServerFout) "Melden lukt nu niet. Probeer het zo nog eens." else "Melden lukt niet zonder internet.") }
+                .onSuccess { eigen += it; listOf("v", "f", "b").forEach { x -> gezegd += x + it }; zegBericht(tr("Dank je, gemeld")); laatsteVerkeer = minOf(laatsteVerkeer, nuSec() - 110); laatsteRond = minOf(laatsteRond, nuSec() - 50) }
+                .onFailure { if (it is CancellationException) throw it; zegBericht((it as? ServerFout)?.tekst ?: if (it is ServerFout) tr("Melden lukt nu niet. Probeer het zo nog eens.") else tr("Melden lukt niet zonder internet.")) }
         }
     }
     fun zegBericht(t: String) { bericht = t; berichtTaak?.cancel(); berichtTaak = scope.launch { delay(4000); bericht = null } }
     private fun vraagNog(l: MutableList<Vraag>) { val x = l.firstOrNull { it.mid !in eigen }; l.clear(); if (x == null || bevestig != null || voorstel != null) return
         bevestig = Bevestig(x, System.currentTimeMillis() + 8000); vraagTaak?.cancel(); vraagTaak = scope.launch { delay(8000); bevestig = null } }
-    fun antwoord(ja: Boolean) { val x = bevestig?.vraag ?: return; vraagTaak?.cancel(); bevestig = null; zegBericht("Dank je wel"); scope.launch { runCatching { Net.stem(x.mid, ja, navi.nummer) } } }
+    fun antwoord(ja: Boolean) { val x = bevestig?.vraag ?: return; vraagTaak?.cancel(); bevestig = null; zegBericht(tr("Dank je wel")); scope.launch { runCatching { Net.stem(x.mid, ja, navi.nummer) } } }
 
     // ---- parkeren en lopen
 
     fun haalGarages() { val d = loopDoel ?: doel ?: return; garageTaak?.cancel(); garageTaak = scope.launch { garages = runCatching { Net.garages(Punt(d.lat, d.lon)) }.getOrElse { if (it is CancellationException) throw it; emptyList() } } }
     fun naarGarage(g: Garage) { val eind = loopDoel ?: doel; val p = Plek("garage", g.naam, g.lat, g.lon)
         if (fase == Fase.RIJDEN) { doel = p; loopDoel = eind; bewaar(); herbereken(true) } else { begin(p); loopDoel = eind } }
-    fun parkeer() { val h = hier ?: v?.plek ?: return zegBericht("We weten niet waar je staat. Probeer het buiten nog eens."); navi.parkeer(Parkeerplek(h.lat, h.lon, System.currentTimeMillis())) }
+    fun parkeer() { val h = hier ?: v?.plek ?: return zegBericht(tr("We weten niet waar je staat. Probeer het buiten nog eens.")); navi.parkeer(Parkeerplek(h.lat, h.lon, System.currentTimeMillis())) }
     /** Meters van waar je staat naar waar je eigenlijk heen wilde. */
     val nogLopen: Double? get() { val h = hier ?: v?.plek ?: return null; val d = loopDoel ?: doel ?: return null; return meters(h.lat, h.lon, d.lat, d.lon) }
     fun loopNaarDoel() { (loopDoel ?: doel)?.let { begin(it, modus = "lopen") } }
-    fun loopNaarAuto() { navi.auto?.let { begin(Plek("auto", "Je auto", it.lat, it.lon), modus = "lopen") } }
+    fun loopNaarAuto() { navi.auto?.let { begin(Plek("auto", tr("Je auto"), it.lat, it.lon), modus = "lopen") } }
 
     /** Voor tests en voorbeeldbeelden: een rit zonder gps en netwerk. */
     internal fun demo(a: NaviAntwoord, d: Plek, op: Double, rijden: Boolean, kmu: Double = 96.0, x: Voorstel? = null, l: List<Via> = emptyList(), modus: String = "auto") {
@@ -290,8 +290,8 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
 
     companion object {
         /** Wat je kunt melden: soort voor de server en de naam op de knop. */
-        val MELDINGEN = listOf("flitser" to "Flitser", "file" to "File", "ongeval" to "Ongeval", "pech" to "Stilstaande auto", "obstakel" to "Iets op de weg", "zicht" to "Slecht zicht", "glad" to "Glad")
-        val LANGS = listOf("koffie" to "Koffie", "toilet" to "Toilet", "supermarkt" to "Supermarkt", "eten" to "Eten")
+        val MELDINGEN get() = listOf("flitser" to tr("Flitser"), "file" to tr("File"), "ongeval" to tr("Ongeval"), "pech" to tr("Stilstaande auto"), "obstakel" to tr("Iets op de weg"), "zicht" to tr("Slecht zicht"), "glad" to tr("Glad"))
+        val LANGS get() = listOf("koffie" to tr("Koffie"), "toilet" to tr("Toilet"), "supermarkt" to tr("Supermarkt"), "eten" to tr("Eten"))
     }
 }
 

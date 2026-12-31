@@ -46,10 +46,10 @@ class Staat(private val c: Context, val opslag: Opslag) {
         when (o) {
             Opdracht.Huis, Opdracht.Werk -> { val p = if (o == Opdracht.Huis) navi.thuis else navi.werk; if (p != null) rit.begin(p) else eigen = if (o == Opdracht.Huis) THUIS else WERK }
             Opdracht.Meerijden -> rit.meerijden()
-            Opdracht.Auto -> if (navi.auto != null) rit.loopNaarAuto() else rit.zegBericht("Je hebt nog geen parkeerplek bewaard")
+            Opdracht.Auto -> if (navi.auto != null) rit.loopNaarAuto() else rit.zegBericht(tr("Je hebt nog geen parkeerplek bewaard"))
             Opdracht.Gepland -> navi.gepland?.let { rit.begin(it.doel, it.tussen, it.modus) }
             is Opdracht.Naar -> rit.begin(o.plek, modus = o.modus, vermijd = o.vermijd)
-            is Opdracht.Zoek -> scope.launch { val a = zoekOveral(o.tekst, hier?.let { Punt(it.first, it.second) }).firstOrNull(); if (a != null) rit.begin(Plek("adres", a.naam, a.lat, a.lon), modus = o.modus, vermijd = o.vermijd) else rit.zegBericht("We kunnen dit adres niet vinden") }
+            is Opdracht.Zoek -> scope.launch { val a = zoekOveral(o.tekst, hier?.let { Punt(it.first, it.second) }).firstOrNull(); if (a != null) rit.begin(Plek("adres", a.naam, a.lat, a.lon), modus = o.modus, vermijd = o.vermijd) else rit.zegBericht(tr("We kunnen dit adres niet vinden")) }
             Opdracht.Melden -> meldt = true
         }
     }
@@ -61,7 +61,7 @@ class Staat(private val c: Context, val opslag: Opslag) {
     @SuppressLint("MissingPermission") fun locatie(ga: Boolean) {
         if (!magLocatie()) return
         val m = c.getSystemService(LocationManager::class.java)
-        if (!LocationManagerCompat.isLocationEnabled(m)) { if (ga) rit.zegBericht("Je locatie staat uit. Zet hem aan in de instellingen van je telefoon."); return }
+        if (!LocationManagerCompat.isLocationEnabled(m)) { if (ga) rit.zegBericht(tr("Je locatie staat uit. Zet hem aan in de instellingen van je telefoon.")); return }
         val bronnen = m.getProviders(true); fun zet(l: android.location.Location) { hier = l.latitude to l.longitude }
         bronnen.mapNotNull { runCatching { m.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }?.let(::zet); if (ga && hier != null) naarMij++
         val bron = listOf("fused", LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER).firstOrNull { it in bronnen } ?: return

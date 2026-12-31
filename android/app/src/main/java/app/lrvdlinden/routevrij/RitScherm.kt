@@ -83,9 +83,9 @@ fun beeldVan(soort: String) = when (soort) { "file" -> R.drawable.verkeer_file; 
         "menu" -> Blad(weg) { MenuInhoud(rit) { blad = it; if (it == "instellingen") { weg(); staat.naviPagina = true } } }
         "stops" -> Blad(weg) { StopsInhoud(rit.via, rit.doel?.naam.orEmpty(), false, rit::zetTussen, { rit.voegToe(Plek("adres", it.naam, it.lat, it.lon)) }, weg) }
         "langs" -> Blad(weg) { LangsInhoud(rit) { weg(); rit.voegToe(it) } }
-        "garages" -> { LaunchedEffect(Unit) { rit.haalGarages() }; Blad(weg) { Groot("Parkeergarages", maat = 28); val g = rit.garages; if (g == null) Klein("Garages zoeken") else if (g.isEmpty()) Klein("Geen parkeergarage gevonden binnen 1500 meter van je bestemming.") else GarageLijst(g) { weg(); rit.naarGarage(it) } } }
-        "vertrek" -> { val c = LocalContext.current; val mag = metMeldingen(); val reis = reisDuur(rit); Blad(weg) { VertrekInhoud(rit.vertrek, reis, rit.doel?.naam.orEmpty(), rit::zetVertrek) { v -> mag { rit.doel?.let { d -> Herinnering.zet(c, Gepland(d, rit.via, rit.modus, v.vertrek(reis), v.er(reis))); rit.zegBericht("We herinneren je om ${klokTijd(v.vertrek(reis) - Vertrek.VOORAF)}"); weg() } } } } }
-        "opslaan" -> NaamVraag("Route opslaan", rit.doel?.naam.orEmpty(), weg) { n -> rit.doel?.let { rit.navi.bewaarRoute(n, it, rit.via, rit.modus) }; weg(); rit.zegBericht("Route opgeslagen") }
+        "garages" -> { LaunchedEffect(Unit) { rit.haalGarages() }; Blad(weg) { Groot(tr("Parkeergarages"), maat = 28); val g = rit.garages; if (g == null) Klein(tr("Garages zoeken")) else if (g.isEmpty()) Klein(tr("Geen parkeergarage gevonden binnen 1500 meter van je bestemming.")) else GarageLijst(g) { weg(); rit.naarGarage(it) } } }
+        "vertrek" -> { val c = LocalContext.current; val mag = metMeldingen(); val reis = reisDuur(rit); Blad(weg) { VertrekInhoud(rit.vertrek, reis, rit.doel?.naam.orEmpty(), rit::zetVertrek) { v -> mag { rit.doel?.let { d -> Herinnering.zet(c, Gepland(d, rit.via, rit.modus, v.vertrek(reis), v.er(reis))); rit.zegBericht(tr("We herinneren je om %1", klokTijd(v.vertrek(reis) - Vertrek.VOORAF))); weg() } } } } }
+        "opslaan" -> NaamVraag(tr("Route opslaan"), rit.doel?.naam.orEmpty(), weg) { n -> rit.doel?.let { rit.navi.bewaarRoute(n, it, rit.via, rit.modus) }; weg(); rit.zegBericht(tr("Route opgeslagen")) }
     }
 }
 /** Hoe lang de route duurt die je nu bekijkt. */
@@ -94,8 +94,8 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
 /** "Is dit er nog?" en korte berichten, boven het paneel. */
 @Composable private fun Mededeling(rit: Rit, breed: Boolean) { val x = rit.bevestig; val m = Modifier.padding(horizontal = if (breed) 0.dp else 12.dp)
     if (x != null) Row(m.fillMaxWidth().shadow(12.dp, RoundedCornerShape(24.dp)).background(K.vlak, RoundedCornerShape(24.dp)).semantics { liveRegion = LiveRegionMode.Polite }.padding(12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-        Image(painterResource(beeldVan(x.vraag.soort)), null, Modifier.size(42.dp)); Column(Modifier.weight(1f)) { Text("Is dit er nog?", fontWeight = FontWeight.Bold, fontSize = 18.sp); Klein(x.vraag.tekst) }
-        Knop("Nee", Modifier.widthIn(min = 64.dp), stil = true) { rit.antwoord(false) }; Knop("Ja", Modifier.widthIn(min = 64.dp)) { rit.antwoord(true) } }
+        Image(painterResource(beeldVan(x.vraag.soort)), null, Modifier.size(42.dp)); Column(Modifier.weight(1f)) { Text(tr("Is dit er nog?"), fontWeight = FontWeight.Bold, fontSize = 18.sp); Klein(x.vraag.tekst) }
+        Knop(tr("Nee"), Modifier.widthIn(min = 64.dp), stil = true) { rit.antwoord(false) }; Knop(tr("Ja"), Modifier.widthIn(min = 64.dp)) { rit.antwoord(true) } }
     else rit.bericht?.let { Bericht(it, m) } }
 @Composable fun Bericht(t: String, m: Modifier = Modifier) = Row(m.shadow(10.dp, RoundedCornerShape(20.dp)).background(if (K.donker) Color(0xFF352B52) else Inkt, RoundedCornerShape(20.dp)).semantics { liveRegion = LiveRegionMode.Polite }.padding(16.dp, 12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Text(t, color = Color.White, fontWeight = FontWeight.SemiBold) }
 
@@ -106,7 +106,7 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
     val g = rit.v ?: return; rit.tik       // opnieuw tekenen bij elke gps-plek
     val x = g.straks; val k = rit.navi.keuzes; val f = g.flits; val kruis = x?.takeIf { it.soort == "kruis" && it.stroken != null && it.op - g.op < minOf(1500.0, g.totStap) }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (rit.zoekt) Kaartje { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { CircularProgressIndicator(Modifier.size(26.dp), Color.White, 3.dp); Wit("Nieuwe route zoeken", 20) } }
+        if (rit.zoekt) Kaartje { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { CircularProgressIndicator(Modifier.size(26.dp), Color.White, 3.dp); Wit(tr("Nieuwe route zoeken"), 20) } }
         else if (kruis != null) Kaartje {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { Image(painterResource(R.drawable.verkeer_kruis), null, Modifier.size(60.dp)); Column { Groot(NaviTekst.afstand(kruis.op - g.op), maat = 36, kleur = Color.White); Wit(NaviTekst.kruis(kruis.stroken!!), 20) } }
             KruisBalk(kruis.stroken!!)
@@ -115,7 +115,7 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
                 Row(Modifier.semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
                     StapPijl(s, Modifier.size(60.dp))
                     Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                        Groot(NaviTekst.afstand(g.totStap), maat = 36, kleur = Color.White); Wit(if (g.totStap > 4000 && s.soort != "aankomst") "Blijf op deze weg" else s.kop, 20)
+                        Groot(NaviTekst.afstand(g.totStap), maat = 36, kleur = Color.White); Wit(if (g.totStap > 4000 && s.soort != "aankomst") tr("Blijf op deze weg") else s.kop, 20)
                         if (s.sub.isNotEmpty() || s.bord != null) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) { (s.bord ?: s.weg.takeIf { it.isNotEmpty() && it != s.sub })?.let { Schild(it) }; Wit(s.sub, 17) }
                     }
                 }
@@ -127,39 +127,39 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
         g.traject?.let { TrajectBalk(it, g.gemiddeld, (g.op - it.op) / maxOf(1, it.lengte)) }
         if (f != null) FlitsKaart(f, f.op - g.op)
         else if (vol || (g.traject != null || rit.bevestig != null) && hoog < 680) {}      // past er niet meer bij
-        else if (na != null && g.totStap < 600 && g.huidig.m < 400 && na.soort != "aankomst") Hap { Text("Daarna", color = K.grijs, fontWeight = FontWeight.SemiBold, fontSize = 15.sp); StapPijl(na, Modifier.size(24.dp), K.tekst, K.accent); Text(na.kop, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1) }
-        else if (x != null && kruis == null) Hap { Image(painterResource(beeldVan(x.soort)), null, Modifier.size(30.dp)); Text(NaviTekst.melding(x) + if (x.op > g.op && x.soort != "hulpdienst") ", over ${NaviTekst.afstand(x.op - g.op)}" else "", fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 2) }
+        else if (na != null && g.totStap < 600 && g.huidig.m < 400 && na.soort != "aankomst") Hap { Text(tr("Daarna"), color = K.grijs, fontWeight = FontWeight.SemiBold, fontSize = 15.sp); StapPijl(na, Modifier.size(24.dp), K.tekst, K.accent); Text(na.kop, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1) }
+        else if (x != null && kruis == null) Hap { Image(painterResource(beeldVan(x.soort)), null, Modifier.size(30.dp)); Text(if (x.op > g.op && x.soort != "hulpdienst") tr("%1, over %2", NaviTekst.melding(x), NaviTekst.afstand(x.op - g.op)) else NaviTekst.melding(x), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 2) }
     }
 }
 /** Flitspaal, roodlichtcamera of snelheidscontrole die eraan komt, met de maximumsnelheid. */
 @Composable private fun FlitsKaart(f: NaviFlits, d: Double) = Row(Modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(24.dp)).background(K.vlak, RoundedCornerShape(24.dp)).semantics(mergeDescendants = true) {}.padding(12.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
     Image(painterResource(beeldVan(f.soort)), null, Modifier.size(50.dp)); Column(Modifier.weight(1f)) { Groot(NaviTekst.afstand(d), maat = 26); Text(NaviTekst.flits(f.soort), fontWeight = FontWeight.SemiBold) }; if (f.limiet > 0) Limiet(f.limiet, 52) }
-@Composable private fun Limiet(l: Int, maat: Int) = Box(Modifier.size(maat.dp).background(Color.White, CircleShape).border((maat / 9).dp, Color(0xFFD3242C), CircleShape).semantics { contentDescription = "Maximumsnelheid $l" }, Alignment.Center) { Text("$l", Modifier.clearAndSetSemantics {}, Color.Black, fontSize = with(LocalDensity.current) { (maat * .35f).dp.toSp() }, fontWeight = FontWeight.Bold) }
+@Composable private fun Limiet(l: Int, maat: Int) = Box(Modifier.size(maat.dp).background(Color.White, CircleShape).border((maat / 9).dp, Color(0xFFD3242C), CircleShape).semantics { contentDescription = tr("Maximumsnelheid %1", l) }, Alignment.Center) { Text("$l", Modifier.clearAndSetSemantics {}, Color.Black, fontSize = with(LocalDensity.current) { (maat * .35f).dp.toSp() }, fontWeight = FontWeight.Bold) }
 /** Je gemiddelde over het hele traject; oranje als het boven de limiet ligt. */
 @Composable private fun TrajectBalk(t: NaviFlits, gem: Double?, deel: Double) { val fout = gem != null && t.limiet > 0 && Math.round(gem) > t.limiet; val vlak = if (fout) K.bezetVlak else K.vlak; val kleur = if (fout) K.bezetTekst else K.tekst
     Column(Modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(24.dp)).background(vlak, RoundedCornerShape(24.dp)).semantics(mergeDescendants = true) {}.padding(14.dp, 10.dp), Arrangement.spacedBy(8.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { Column(Modifier.weight(1f)) { Text("Trajectcontrole", color = if (fout) K.bezetKlein else K.grijs, fontWeight = FontWeight.SemiBold, fontSize = 15.sp); Groot(if (gem == null) "Gemiddelde meten" else "Gemiddeld ${Math.round(gem)}", maat = 25, kleur = kleur) }; if (t.limiet > 0) Limiet(t.limiet, 52) }
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { Column(Modifier.weight(1f)) { Text(tr("Trajectcontrole"), color = if (fout) K.bezetKlein else K.grijs, fontWeight = FontWeight.SemiBold, fontSize = 15.sp); Groot(if (gem == null) tr("Gemiddelde meten") else tr("Gemiddeld %1", Math.round(gem)), maat = 25, kleur = kleur) }; if (t.limiet > 0) Limiet(t.limiet, 52) }
         Box(Modifier.fillMaxWidth().height(7.dp).clip(CircleShape).background(K.lijn)) { Box(Modifier.fillMaxWidth(deel.coerceIn(0.0, 1.0).toFloat()).fillMaxHeight().background(if (fout) K.bezetTekst else K.accent, CircleShape)) } } }
-@Composable private fun Pauze(rit: Rit) = Kaartje { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { Box(Modifier.size(60.dp).background(Limoen, RoundedCornerShape(20.dp)), Alignment.Center) { Icon(Icons.Outlined.Pause, null, Modifier.size(36.dp), Inkt) }; Column { Groot("Gepauzeerd", maat = 32, kleur = Color.White); Wit("Naar ${rit.doel?.naam.orEmpty()}", 17) } } }
+@Composable private fun Pauze(rit: Rit) = Kaartje { Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { Box(Modifier.size(60.dp).background(Limoen, RoundedCornerShape(20.dp)), Alignment.Center) { Icon(Icons.Outlined.Pause, null, Modifier.size(36.dp), Inkt) }; Column { Groot(tr("Gepauzeerd"), maat = 32, kleur = Color.White); Wit(tr("Naar %1", rit.doel?.naam.orEmpty()), 17) } } }
 @Composable private fun MeeKop(rit: Rit) { val m = rit.mee ?: return; rit.tik; val f = m.flits; val x = m.straks; val t = m.traject
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (t != null) TrajectBalk(t, m.gemiddeld, 0.0)
         if (f != null) FlitsKaart(f.first, f.second)
         if (x != null) Row(Modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(24.dp)).background(K.vlak, RoundedCornerShape(24.dp)).semantics(mergeDescendants = true) {}.padding(12.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Image(painterResource(beeldVan(x.first.soort)), null, Modifier.size(50.dp)); Column { Groot(NaviTekst.afstand(x.second), maat = 26); Text(NaviTekst.melding(x.first), fontWeight = FontWeight.SemiBold) } } } }
-@Composable private fun MenuInhoud(rit: Rit, kies: (String) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Groot("Jouw rit", maat = 28)
+@Composable private fun MenuInhoud(rit: Rit, kies: (String) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Groot(tr("Jouw rit"), maat = 28)
     Vlak(ruimte = 6.dp) {
-        if (rit.fase == Fase.RIJDEN) { Regel(Icons.Outlined.AddLocationAlt, if (rit.via.isEmpty()) "Stop toevoegen" else "Stops wijzigen", if (rit.via.isEmpty()) "Een adres onderweg" else "${rit.via.size} op je route") { kies("stops") }
-            Regel(Icons.Outlined.LocalCafe, "Langs de route", "Koffie, toilet, supermarkt of eten") { kies("langs") }
-            rit.via.firstOrNull()?.let { n -> Regel(Icons.Outlined.SkipNext, "Sla volgende stop over", n.naam) { rit.slaOver(); kies("") } }
-            if (rit.modus == "auto") Regel(Icons.Outlined.LocalParking, "Parkeergarages", "Bij je bestemming, met vrije plekken") { kies("garages") } }
-        Regel(if (rit.stil) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff, if (rit.stil) "Stem aan" else "Stem uit") { rit.wisselStem(); kies("") }
-        if (rit.fase == Fase.RIJDEN) Regel(Icons.Outlined.Map, "Hele route") { rit.overzicht = true; kies("") }
-        Regel(Icons.Outlined.Settings, "Instellingen voor navigatie") { kies("instellingen") } } }
+        if (rit.fase == Fase.RIJDEN) { Regel(Icons.Outlined.AddLocationAlt, if (rit.via.isEmpty()) tr("Stop toevoegen") else tr("Stops wijzigen"), if (rit.via.isEmpty()) tr("Een adres onderweg") else tr("%1 op je route", rit.via.size)) { kies("stops") }
+            Regel(Icons.Outlined.LocalCafe, tr("Langs de route"), tr("Koffie, toilet, supermarkt of eten")) { kies("langs") }
+            rit.via.firstOrNull()?.let { n -> Regel(Icons.Outlined.SkipNext, tr("Sla volgende stop over"), n.naam) { rit.slaOver(); kies("") } }
+            if (rit.modus == "auto") Regel(Icons.Outlined.LocalParking, tr("Parkeergarages"), tr("Bij je bestemming, met vrije plekken")) { kies("garages") } }
+        Regel(if (rit.stil) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff, if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem(); kies("") }
+        if (rit.fase == Fase.RIJDEN) Regel(Icons.Outlined.Map, tr("Hele route")) { rit.overzicht = true; kies("") }
+        Regel(Icons.Outlined.Settings, tr("Instellingen voor navigatie")) { kies("instellingen") } } }
 
 @Composable private fun Hap(inhoud: @Composable RowScope.() -> Unit) = Row(Modifier.shadow(8.dp, RoundedCornerShape(22.dp)).background(K.vlak, RoundedCornerShape(22.dp)).padding(start = 8.dp, end = 14.dp, top = 6.dp, bottom = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically, content = inhoud)
 @Composable private fun Aangekomen(rit: Rit) = Kaartje { val laag = LocalConfiguration.current.screenHeightDp < 480
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { Box(Modifier.size(if (laag) 68.dp else 92.dp).background(Color.White, RoundedCornerShape(if (laag) 20.dp else 26.dp)), Alignment.Center) { FinishVlag(Modifier.size(if (laag) 54.dp else 76.dp)) }; Column(Modifier.weight(1f)) { Groot("Je bent er", maat = 34, kleur = Color.White); Wit(rit.doel?.naam.orEmpty(), 18) } }
-    rit.aankomstVan?.let { a -> if (laag || LocalDensity.current.fontScale > 1.25f) Wit("${NaviTekst.duur(a.seconden)} reistijd, ${NaviTekst.afstand(a.meters)}, gemiddeld ${a.gemiddeld} km/u", 15) else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { listOf(NaviTekst.duur(a.seconden) to "reistijd", NaviTekst.afstand(a.meters) to "afstand", "${a.gemiddeld} km/u" to "gemiddeld").forEach { (g, k) ->
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) { Box(Modifier.size(if (laag) 68.dp else 92.dp).background(Color.White, RoundedCornerShape(if (laag) 20.dp else 26.dp)), Alignment.Center) { FinishVlag(Modifier.size(if (laag) 54.dp else 76.dp)) }; Column(Modifier.weight(1f)) { Groot(tr("Je bent er"), maat = 34, kleur = Color.White); Wit(rit.doel?.naam.orEmpty(), 18) } }
+    rit.aankomstVan?.let { a -> if (laag || LocalDensity.current.fontScale > 1.25f) Wit(tr("%1 reistijd, %2, gemiddeld %3 km/u", NaviTekst.duur(a.seconden), NaviTekst.afstand(a.meters), a.gemiddeld), 15) else Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { listOf(NaviTekst.duur(a.seconden) to tr("reistijd"), NaviTekst.afstand(a.meters) to tr("afstand"), tr("%1 km/u", a.gemiddeld) to tr("gemiddeld")).forEach { (g, k) ->
         Column(Modifier.weight(1f).background(Color(0x24FFFFFF), RoundedCornerShape(16.dp)).semantics(mergeDescendants = true) {}.padding(10.dp, 9.dp)) { Groot(g, maat = 18, kleur = Color.White, regels = 1); Text(k, color = Color(0xFFD9CDF6), fontSize = 13.sp, lineHeight = 17.sp, fontWeight = FontWeight.SemiBold, maxLines = 1) } } } }
 }
 /** De finishvlag wappert zacht; staat stil als animaties op het toestel uit staan. */
@@ -193,7 +193,7 @@ fun DrawScopeStap(s: NaviStap, c: androidx.compose.ui.graphics.drawscope.DrawSco
         else -> drawPath(pijlPad(s.pijl, w), kleur, style = dik) } }
 @Composable fun StapPijl(s: NaviStap, m: Modifier, kleur: Color = Color.White, accent: Color = Limoen) = androidx.compose.foundation.Canvas(m) { DrawScopeStap(s, this, kleur, accent) }
 
-@Composable fun StrokenBalk(l: List<NaviStrook>) = Row(Modifier.clearAndSetSemantics { contentDescription = NaviTekst.stroken(l) ?: "Alle rijstroken goed" }, Arrangement.spacedBy(6.dp)) {
+@Composable fun StrokenBalk(l: List<NaviStrook>) = Row(Modifier.clearAndSetSemantics { contentDescription = NaviTekst.stroken(l) ?: tr("Alle rijstroken goed") }, Arrangement.spacedBy(6.dp)) {
     l.forEach { x -> Box(Modifier.weight(1f, false).widthIn(max = 96.dp).fillMaxWidth().height(50.dp).background(if (x.g) Limoen else Color(0x24FFFFFF), RoundedCornerShape(12.dp)), Alignment.Center) {
         androidx.compose.foundation.Canvas(Modifier.size(31.dp)) { x.p.forEach { p -> val deze = x.p.size == 1 || (x.k ?: x.p.first()) == p; drawPath(pijlPad(p, size.minDimension), if (x.g) Inkt.copy(alpha = if (deze) 1f else .28f) else Color(0xB3FFFFFF), style = Stroke(3.8.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)) } } } } }
 @Composable private fun KruisBalk(l: List<String>) = Row(Modifier.clearAndSetSemantics {}, Arrangement.spacedBy(6.dp)) {
@@ -203,16 +203,16 @@ fun DrawScopeStap(s: NaviStap, c: androidx.compose.ui.graphics.drawscope.DrawSco
 @Composable private fun RijKnoppen(rit: Rit, los: Boolean, laag: Boolean, melden: () -> Unit, terug: () -> Unit) {
     val g = rit.v; val m = rit.mee; if (g == null && m == null) return; rit.tik; val l = g?.limiet?.takeIf { it < 999 }; val kmu = g?.kmu ?: m!!.kmu; val hard = l != null && rit.navi.keuzes.teHard && kmu > l + 5
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.Bottom) {
-        if (rit.modus == "auto" && !rit.gepauzeerd) Row(Modifier.shadow(10.dp, CircleShape).background(if (hard) K.bezetVlak else K.vlak, CircleShape).padding(5.dp).semantics(mergeDescendants = true) { if (hard) stateDescription = "Je rijdt te hard" }, verticalAlignment = Alignment.CenterVertically) {
+        if (rit.modus == "auto" && !rit.gepauzeerd) Row(Modifier.shadow(10.dp, CircleShape).background(if (hard) K.bezetVlak else K.vlak, CircleShape).padding(5.dp).semantics(mergeDescendants = true) { if (hard) stateDescription = tr("Je rijdt te hard") }, verticalAlignment = Alignment.CenterVertically) {
             if (l != null) Limiet(l, 54)
-            Column(Modifier.padding(start = if (l != null) 10.dp else 16.dp, end = 14.dp, top = 4.dp, bottom = 4.dp)) { Groot("${Math.round(kmu)}", maat = 24, kleur = if (hard) K.bezetTekst else K.tekst); Text("km/u", color = if (hard) K.bezetKlein else K.grijs, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold) }
+            Column(Modifier.padding(start = if (l != null) 10.dp else 16.dp, end = 14.dp, top = 4.dp, bottom = 4.dp)) { Groot("${Math.round(kmu)}", maat = 24, kleur = if (hard) K.bezetTekst else K.tekst); Text(tr("km/u"), color = if (hard) K.bezetKlein else K.grijs, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold) }
         }
         Spacer(Modifier.weight(1f))
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // op een laag scherm staan stem en hele route in het menu
-            if (!rit.gepauzeerd && !laag) GlasKnop(if (rit.stil) Icons.AutoMirrored.Outlined.VolumeOff else Icons.AutoMirrored.Outlined.VolumeUp, if (rit.stil) "Stem aan" else "Stem uit") { rit.wisselStem() }
-            if (los || rit.overzicht) GlasKnop(Icons.Outlined.Navigation, if (g == null) "Terug naar waar je bent" else "Terug naar de rit", actief = true, klik = terug) else if (g != null && !rit.gepauzeerd && !laag) GlasKnop(Icons.Outlined.Map, "Hele route") { rit.overzicht = true }
-            if (!rit.gepauzeerd && rit.modus == "auto") Row(Modifier.shadow(12.dp, CircleShape).background(Oranje, CircleShape).clip(CircleShape).clickable(role = Role.Button, onClick = melden).heightIn(min = 58.dp).padding(horizontal = 20.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Campaign, null, Modifier.size(26.dp), Inkt); Text("Melden", color = Inkt, fontWeight = FontWeight.Bold, fontSize = 17.sp) }
+            if (!rit.gepauzeerd && !laag) GlasKnop(if (rit.stil) Icons.AutoMirrored.Outlined.VolumeOff else Icons.AutoMirrored.Outlined.VolumeUp, if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem() }
+            if (los || rit.overzicht) GlasKnop(Icons.Outlined.Navigation, if (g == null) tr("Terug naar waar je bent") else tr("Terug naar de rit"), actief = true, klik = terug) else if (g != null && !rit.gepauzeerd && !laag) GlasKnop(Icons.Outlined.Map, tr("Hele route")) { rit.overzicht = true }
+            if (!rit.gepauzeerd && rit.modus == "auto") Row(Modifier.shadow(12.dp, CircleShape).background(Oranje, CircleShape).clip(CircleShape).clickable(role = Role.Button, onClick = melden).heightIn(min = 58.dp).padding(horizontal = 20.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Campaign, null, Modifier.size(26.dp), Inkt); Text(tr("Melden"), color = Inkt, fontWeight = FontWeight.Bold, fontSize = 17.sp) }
         }
     }
 }
@@ -220,65 +220,65 @@ fun DrawScopeStap(s: NaviStap, c: androidx.compose.ui.graphics.drawscope.DrawSco
 @Composable private fun Onderkant(staat: Staat, s: Stand, rit: Rit, blad: (String) -> Unit) {
     val opnieuw = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { rit.opnieuw() }
     when (rit.fase) {
-        Fase.ZOEKEN -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { CircularProgressIndicator(Modifier.size(26.dp), K.accent, 3.dp); Text("Route zoeken", Modifier.weight(1f), fontWeight = FontWeight.Bold); Sluit(rit) }
-        Fase.FOUT -> { Text(rit.fout, fontWeight = FontWeight.SemiBold); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Knop("Opnieuw", Modifier.weight(1f)) { if (staat.magLocatie()) rit.opnieuw() else opnieuw.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }; Knop("Sluit", Modifier.weight(1f), stil = true) { rit.stop() } } }
+        Fase.ZOEKEN -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) { CircularProgressIndicator(Modifier.size(26.dp), K.accent, 3.dp); Text(tr("Route zoeken"), Modifier.weight(1f), fontWeight = FontWeight.Bold); Sluit(rit) }
+        Fase.FOUT -> { Text(rit.fout, fontWeight = FontWeight.SemiBold); Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Knop(tr("Opnieuw"), Modifier.weight(1f)) { if (staat.magLocatie()) rit.opnieuw() else opnieuw.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }; Knop(tr("Sluit"), Modifier.weight(1f), stil = true) { rit.stop() } } }
         Fase.KIEZEN -> Kiezen(staat, s, rit, blad)
-        Fase.MEERIJDEN -> { rit.tik; Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) { Column(Modifier.weight(1f)) { Groot("Meerijden", maat = 28); Klein(rit.mee?.regel.orEmpty()) }; RondeKnop(Icons.Outlined.Search, "Kies een bestemming") { staat.naviZoek = true }; StopKnop(rit) } }
+        Fase.MEERIJDEN -> { rit.tik; Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) { Column(Modifier.weight(1f)) { Groot(tr("Meerijden"), maat = 28); Klein(rit.mee?.regel.orEmpty()) }; RondeKnop(Icons.Outlined.Search, tr("Kies een bestemming")) { staat.naviZoek = true }; StopKnop(rit) } }
         Fase.RIJDEN -> { val x = rit.voorstel; if (x != null) {
                 Column(verticalArrangement = Arrangement.spacedBy(3.dp)) { Groot(x.kop, maat = 26); Text(x.tekst, color = K.grijs) }
                 var nog by remember(x) { mutableLongStateOf(x.tot - System.currentTimeMillis()) }; LaunchedEffect(x) { while (x.tot > 0) { nog = x.tot - System.currentTimeMillis(); delay(500) } }
                 Knop(x.ja + if (x.tot > 0) "  ${maxOf(0, Math.round(nog / 1000.0))}" else "", Modifier.fillMaxWidth()) { rit.neemVoorstel() }; Knop(x.nee, Modifier.fillMaxWidth(), stil = true) { rit.wijsAf() }
-            } else if (rit.gepauzeerd) { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Knop("Stop", Modifier.weight(1f), stil = true) { rit.stop() }; Knop("Hervatten", Modifier.weight(1.4f), Icons.Outlined.PlayArrow) { rit.hervat() } }
+            } else if (rit.gepauzeerd) { Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { Knop(tr("Stop"), Modifier.weight(1f), stil = true) { rit.stop() }; Knop(tr("Hervatten"), Modifier.weight(1.4f), Icons.Outlined.PlayArrow) { rit.hervat() } }
             } else { rit.tik; val g = rit.v
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) { Column(Modifier.weight(1f)) { Groot(klokTijd(rit.aankomst), maat = 30); Text("${NaviTekst.duur(rit.restSeconden)}, ${NaviTekst.afstand(g?.restMeters ?: 0.0)}", color = K.grijs, fontWeight = FontWeight.SemiBold) }
-                    RondeKnop(Icons.Outlined.MoreHoriz, "Meer") { blad("menu") }; RondeKnop(Icons.Outlined.Pause, "Pauzeren") { rit.pauzeer() }; StopKnop(rit) }
-                rit.via.firstOrNull()?.let { x -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) { Icon(Icons.Outlined.Place, null, Modifier.size(22.dp), K.accent); Text("Eerst langs ${x.naam}", fontWeight = FontWeight.SemiBold, maxLines = 1) } }
+                    RondeKnop(Icons.Outlined.MoreHoriz, tr("Meer")) { blad("menu") }; RondeKnop(Icons.Outlined.Pause, tr("Pauzeren")) { rit.pauzeer() }; StopKnop(rit) }
+                rit.via.firstOrNull()?.let { x -> Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) { Icon(Icons.Outlined.Place, null, Modifier.size(22.dp), K.accent); Text(tr("Eerst langs %1", x.naam), fontWeight = FontWeight.SemiBold, maxLines = 1) } }
             } }
         Fase.ER -> Aankomen(rit)
         Fase.UIT -> {}
     }
 }
 @Composable private fun RondeKnop(icoon: androidx.compose.ui.graphics.vector.ImageVector, uitleg: String, klik: () -> Unit) = Box(Modifier.size(50.dp).clip(CircleShape).background(K.grond).clickable(role = Role.Button, onClick = klik), Alignment.Center) { Icon(icoon, uitleg, tint = K.tekst) }
-@Composable private fun StopKnop(rit: Rit) = Text("Stop", Modifier.clip(RoundedCornerShape(18.dp)).background(K.bezetVlak).clickable(role = Role.Button) { rit.stop() }.padding(horizontal = 20.dp, vertical = 15.dp), K.bezetTekst, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, softWrap = false)
+@Composable private fun StopKnop(rit: Rit) = Text(tr("Stop"), Modifier.clip(RoundedCornerShape(18.dp)).background(K.bezetVlak).clickable(role = Role.Button) { rit.stop() }.padding(horizontal = 20.dp, vertical = 15.dp), K.bezetTekst, fontWeight = FontWeight.Bold, fontSize = 17.sp, maxLines = 1, softWrap = false)
 /** Na aankomst: parkeerplek onthouden, het laatste stuk lopen en garages in de buurt. */
 @Composable private fun Aankomen(rit: Rit) { val lopen = rit.nogLopen?.takeIf { it > 80 && rit.modus == "auto" }; val staat = rit.navi.auto?.let { System.currentTimeMillis() - it.at < 3600_000 && rit.hier?.let { h -> meters(h.lat, h.lon, it.lat, it.lon) < 150 } == true } == true
     Column(Modifier.heightIn(max = (LocalConfiguration.current.screenHeightDp * (if (LocalConfiguration.current.screenHeightDp < 680) .34f else .56f)).dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-        if (rit.modus == "auto") { if (staat) Row(Modifier.fillMaxWidth().background(K.vrijVlak, RoundedCornerShape(18.dp)).padding(14.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.LocalParking, null, tint = K.vrijTekst); Text("We onthouden waar je auto staat", color = K.vrijTekst, fontWeight = FontWeight.Bold) }
-            else Knop("Onthoud waar ik sta", Modifier.fillMaxWidth(), Icons.Outlined.LocalParking) { rit.parkeer() } }
-        if (lopen != null) Knop("Loop naar je bestemming, ${NaviTekst.afstand(lopen)}", Modifier.fillMaxWidth(), Icons.AutoMirrored.Outlined.DirectionsWalk, stil = !staat) { rit.loopNaarDoel() }
-        if (rit.modus == "lopen" && rit.navi.auto != null) Knop("Loop terug naar je auto", Modifier.fillMaxWidth(), Icons.AutoMirrored.Outlined.DirectionsWalk) { rit.loopNaarAuto() }
-        rit.garages?.takeIf { it.isNotEmpty() && rit.modus == "auto" }?.let { g -> Text("Parkeergarages in de buurt", fontWeight = FontWeight.Bold); Column { g.take(3).forEach { x -> Regel(Icons.Outlined.LocalParking, x.naam, garageOnder(x)) { rit.naarGarage(x) } } } }
+        if (rit.modus == "auto") { if (staat) Row(Modifier.fillMaxWidth().background(K.vrijVlak, RoundedCornerShape(18.dp)).padding(14.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.LocalParking, null, tint = K.vrijTekst); Text(tr("We onthouden waar je auto staat"), color = K.vrijTekst, fontWeight = FontWeight.Bold) }
+            else Knop(tr("Onthoud waar ik sta"), Modifier.fillMaxWidth(), Icons.Outlined.LocalParking) { rit.parkeer() } }
+        if (lopen != null) Knop(tr("Loop naar je bestemming, %1", NaviTekst.afstand(lopen)), Modifier.fillMaxWidth(), Icons.AutoMirrored.Outlined.DirectionsWalk, stil = !staat) { rit.loopNaarDoel() }
+        if (rit.modus == "lopen" && rit.navi.auto != null) Knop(tr("Loop terug naar je auto"), Modifier.fillMaxWidth(), Icons.AutoMirrored.Outlined.DirectionsWalk) { rit.loopNaarAuto() }
+        rit.garages?.takeIf { it.isNotEmpty() && rit.modus == "auto" }?.let { g -> Text(tr("Parkeergarages in de buurt"), fontWeight = FontWeight.Bold); Column { g.take(3).forEach { x -> Regel(Icons.Outlined.LocalParking, x.naam, garageOnder(x)) { rit.naarGarage(x) } } } }
     }
-    Knop("Klaar", Modifier.fillMaxWidth(), stil = true) { rit.stop() } }
-@Composable private fun Sluit(rit: Rit) = Box(Modifier.size(46.dp).clip(CircleShape).background(K.grond).clickable(role = Role.Button) { rit.stop() }, Alignment.Center) { Icon(Icons.Rounded.Close, "Sluit", tint = K.tekst) }
+    Knop(tr("Klaar"), Modifier.fillMaxWidth(), stil = true) { rit.stop() } }
+@Composable private fun Sluit(rit: Rit) = Box(Modifier.size(46.dp).clip(CircleShape).background(K.grond).clickable(role = Role.Button) { rit.stop() }, Alignment.Center) { Icon(Icons.Rounded.Close, tr("Sluit"), tint = K.tekst) }
 
 @Composable private fun Kiezen(staat: Staat, s: Stand, rit: Rit, blad: (String) -> Unit) {
     val hoog = LocalConfiguration.current.screenHeightDp * .62f
     Column(Modifier.heightIn(max = hoog.dp).verticalScroll(rememberScrollState()), Arrangement.spacedBy(12.dp)) {
-        Row { Column(Modifier.weight(1f)) { Groot("Naar ${rit.doel?.naam.orEmpty()}", maat = 26) }; Sluit(rit) }
+        Row { Column(Modifier.weight(1f)) { Groot(tr("Naar %1", rit.doel?.naam.orEmpty()), maat = 26) }; Sluit(rit) }
         ModusKeuze(rit.modus, K.grond) { rit.zetModus(it) }
-        if (rit.zoekt) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { CircularProgressIndicator(Modifier.size(22.dp), K.accent, 3.dp); Text("Route zoeken", fontWeight = FontWeight.SemiBold) }
+        if (rit.zoekt) Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) { CircularProgressIndicator(Modifier.size(22.dp), K.accent, 3.dp); Text(tr("Route zoeken"), fontWeight = FontWeight.SemiBold) }
         rit.routes.forEachIndexed { i, r -> val aan = i == rit.keuze
             Row(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(if (aan) K.vrijVlak else K.grond).clickable(role = Role.RadioButton) { rit.kies(i) }.semantics { selected = aan }.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
                 val zacht = if (aan && !K.donker) Color(0xFF3B2A6B) else K.grijs
-                Column(Modifier.weight(1f)) { Text(if (r.via.isEmpty()) "Route ${i + 1}" else "Via ${r.via}", fontWeight = FontWeight.Bold, fontSize = 17.sp); Klein(onderschrift(r, i == 0, rit.modus), kleur = zacht) }
+                Column(Modifier.weight(1f)) { Text(if (r.via.isEmpty()) tr("Route %1", i + 1) else tr("Via %1", r.via), fontWeight = FontWeight.Bold, fontSize = 17.sp); Klein(onderschrift(r, i == 0, rit.modus), kleur = zacht) }
                 Column(Modifier.padding(start = 10.dp), horizontalAlignment = Alignment.End) { Groot(NaviTekst.duur(r.totaal), maat = 22, kleur = if (aan) K.vrijTekst else K.tekst); Klein(NaviTekst.afstand(r.m.toDouble()), kleur = zacht) } } }
-        val k = rit.navi.keuzes; rit.routes.getOrNull(rit.keuze)?.let { r -> listOfNotNull(if (k.tol && r.tol) "tol" else null, if (k.veer && r.veer) "veerpont" else null, if (k.snelweg && r.snelweg) "snelweg" else null).forEach { Klein("Zonder $it lukt niet helemaal.", kleur = K.bezetTekst) } }
+        val k = rit.navi.keuzes; rit.routes.getOrNull(rit.keuze)?.let { r -> listOfNotNull(if (k.tol && r.tol) tr("Zonder tol lukt niet helemaal.") else null, if (k.veer && r.veer) tr("Zonder veerpont lukt niet helemaal.") else null, if (k.snelweg && r.snelweg) tr("Zonder snelweg lukt niet helemaal.") else null).forEach { Klein(it, kleur = K.bezetTekst) } }
         Column(Modifier.fillMaxWidth().background(K.grond, RoundedCornerShape(20.dp)).padding(4.dp)) {
-            Regel(Icons.Outlined.AddLocationAlt, if (rit.via.isEmpty()) "Stop toevoegen" else if (rit.via.size == 1) "1 stop" else "${rit.via.size} stops", rit.via.takeIf { it.isNotEmpty() }?.joinToString(", ") { it.naam }) { blad("stops") }
-            Regel(Icons.Outlined.Schedule, rit.vertrek?.let { if (it.aankomst) "Aankomst om ${klokTijd(it.om)}" else "Vertrek om ${klokTijd(it.om)}" } ?: "Nu vertrekken", rit.vertrek?.let { vertrekTekst(it, reisDuur(rit)) }) { blad("vertrek") }
-            Regel(Icons.Outlined.BookmarkBorder, "Route opslaan") { blad("opslaan") }
-            Regel(Icons.Outlined.Tune, "Voorkeuren", (listOfNotNull("zonder snelwegen".takeIf { k.snelweg }, "zonder tol".takeIf { k.tol }, "zonder veerponten".takeIf { k.veer }, "rustig".takeIf { k.rustig }).joinToString(", ").ifEmpty { "Tol, snelwegen en veerponten" }).replaceFirstChar { it.uppercase() }) { staat.naviPagina = true }
+            Regel(Icons.Outlined.AddLocationAlt, if (rit.via.isEmpty()) tr("Stop toevoegen") else if (rit.via.size == 1) tr("1 stop") else tr("%1 stops", rit.via.size), rit.via.takeIf { it.isNotEmpty() }?.joinToString(", ") { it.naam }) { blad("stops") }
+            Regel(Icons.Outlined.Schedule, rit.vertrek?.let { if (it.aankomst) tr("Aankomst om %1", klokTijd(it.om)) else tr("Vertrek om %1", klokTijd(it.om)) } ?: tr("Nu vertrekken"), rit.vertrek?.let { vertrekTekst(it, reisDuur(rit)) }) { blad("vertrek") }
+            Regel(Icons.Outlined.BookmarkBorder, tr("Route opslaan")) { blad("opslaan") }
+            Regel(Icons.Outlined.Tune, tr("Voorkeuren"), (listOfNotNull(tr("zonder snelwegen").takeIf { k.snelweg }, tr("zonder tol").takeIf { k.tol }, tr("zonder veerponten").takeIf { k.veer }, tr("rustig").takeIf { k.rustig }).joinToString(", ").ifEmpty { tr("Tol, snelwegen en veerponten") }).replaceFirstChar { it.uppercase() }) { staat.naviPagina = true }
         }
         val zonder = rit.routes.getOrNull(rit.keuze)?.landen.orEmpty().filter { it !in rit.verkeerIn }.map(::landNaam)
-        if (zonder.isNotEmpty()) Klein("Live files en ongevallen hebben we niet voor ${zonder.joinToString(" en ")}.")
-        if ("BE" in rit.verkeerIn) Klein("In België hebben we alleen verkeer voor Vlaanderen.")
+        if (zonder.isNotEmpty()) Klein(tr("Live files en ongevallen hebben we niet voor %1.", zonder.joinToString(tr(" en "))))
+        if ("BE" in rit.verkeerIn) Klein(tr("In België hebben we alleen verkeer voor Vlaanderen."))
     }
     val vraag = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { rit.start() }; val c = LocalContext.current
-    Knop("Start navigatie", Modifier.fillMaxWidth(), Icons.Outlined.Navigation, aan = !rit.zoekt) { if (android.os.Build.VERSION.SDK_INT >= 33 && !Meldingen.mag(c)) vraag.launch(Manifest.permission.POST_NOTIFICATIONS) else rit.start() }
+    Knop(tr("Start navigatie"), Modifier.fillMaxWidth(), Icons.Outlined.Navigation, aan = !rit.zoekt) { if (android.os.Build.VERSION.SDK_INT >= 33 && !Meldingen.mag(c)) vraag.launch(Manifest.permission.POST_NOTIFICATIONS) else rit.start() }
 }
-private fun onderschrift(r: NaviRoute, eerste: Boolean, modus: String): String = listOfNotNull(if (eerste) "snelste" else null, r.kenmerk.takeIf { it.isNotEmpty() && !(eerste && it == "snelste") }, if (r.tol) "bevat tol" else null, if (r.veer) "met veerpont" else null, if (r.verkeer.any { it.soort == "dicht" }) "weg afgesloten" else null,
-    if (modus != "auto") null else if (r.vertraging >= 60) "${r.vertraging / 60} min file" else if (r.verkeer.none { it.soort == "file" }) "geen files" else null, if (r.verkeer.any { it.soort == "ongeval" }) "ongeval" else null).joinToString(", ").replaceFirstChar { it.uppercase() }
+private fun onderschrift(r: NaviRoute, eerste: Boolean, modus: String): String = listOfNotNull(if (eerste) tr("snelste") else null, r.kenmerk.takeIf { it.isNotEmpty() }?.let { tr(it) }, if (r.tol) tr("bevat tol") else null, if (r.veer) tr("met veerpont") else null, if (r.verkeer.any { it.soort == "dicht" }) tr("weg afgesloten") else null,
+    if (modus != "auto") null else if (r.vertraging >= 60) tr("%1 min file", r.vertraging / 60) else if (r.verkeer.none { it.soort == "file" }) tr("geen files") else null, if (r.verkeer.any { it.soort == "ongeval" }) tr("ongeval") else null).joinToString(", ").replaceFirstChar { it.uppercase() }
 
 @Composable fun RitKaartBeeld(rit: Rit, m: Modifier, rand: IntArray, terug: Int, los: (Boolean) -> Unit) {
     val c = LocalContext.current; val donker = K.donker; val dpi = LocalDensity.current.density

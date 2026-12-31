@@ -12,7 +12,7 @@ class Mee(private val meting: TrajectMeting = TrajectMeting(), private val keuze
     var bekend = false; private set
     private var gehaald = 0L
     fun mislukt(nu: Long = System.currentTimeMillis()) { if (nu - gehaald > 300_000) bekend = false }
-    val regel get() = if (!rond.inNl && !rond.vers) "Hier hebben we geen verkeer en geen meldingen" else if (straks != null || flits != null) "Let op je weg" else if (!bekend) "Verkeer ophalen" else "Niets bijzonders op je weg"
+    val regel get() = if (!rond.inNl && !rond.vers) tr("Hier hebben we geen verkeer en geen meldingen") else if (straks != null || flits != null) tr("Let op je weg") else if (!bekend) tr("Verkeer ophalen") else tr("Niets bijzonders op je weg")
     /** Het eerste dat eraan komt, met de afstand in meters (hemelsbreed). */
     var straks: Pair<NaviMelding, Double>? = null; private set
     var flits: Pair<NaviFlits, Double>? = null; private set
@@ -41,7 +41,7 @@ class Mee(private val meting: TrajectMeting = TrajectMeting(), private val keuze
         fun bij(id: String, v: Vraag, la: Double, lo: Double, k: Int?) { val d = meters(p.lat, p.lon, la, lo)
             if (d < 80 && rijdt && (k == null || hoek(k.toDouble(), koers) < 60)) dichtbij[id] = v else if (d > 100) dichtbij.remove(id)?.let { if (gezegd.add("b" + it.mid)) voorbij += it } }
         for (x in verkeer) if (x.mid != null) bij(x.id, Vraag(x.mid, x.soort, NaviTekst.melding(x.copy(lengte = 0))), x.lat, x.lon, x.koers)
-        for (x in flitsen) if (x.soort == "flitser" && x.lat != null && x.lon != null) bij(x.id, Vraag(x.stem!!, x.soort, "Snelheidscontrole"), x.lat, x.lon, x.koers)
+        for (x in flitsen) if (x.soort == "flitser" && x.lat != null && x.lon != null) bij(x.id, Vraag(x.stem!!, x.soort, tr("Snelheidscontrole")), x.lat, x.lon, x.koers)
     }
     private fun volgTraject(p: Punt, rijdt: Boolean, tijd: Long, d: Double) {
         val nu = traject; val r = koers.takeIf { rijdt }
