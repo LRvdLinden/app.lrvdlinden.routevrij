@@ -48,7 +48,7 @@ Onderbouwing:
 - Thuis, Werk, favorieten, routes, ritten en parkeerplek blijven op het toestel.
 - Er zitten geen SDK's van derden in de app.
 
-Let op: `ios/App/PrivacyInfo.xcprivacy` noemt nu alleen de eerste twee. Voeg daar Other Data Types toe, zodat het gelijk is aan deze tabel, net als bij Laadvrij.
+`ios/App/PrivacyInfo.xcprivacy` noemt sinds build 2 dezelfde drie gegevens.
 
 ## Toegankelijkheid
 Op basis van de code, niet getest op een toestel. Geef in App Store Connect pas iets op nadat je het zelf hebt geprobeerd.
