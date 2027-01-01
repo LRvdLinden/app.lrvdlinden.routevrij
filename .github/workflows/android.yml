@@ -12,7 +12,7 @@ on:
       notes_nl:
         description: Wat is nieuw
         required: false
-        default: "De eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder volgers."
+        default: "Nieuw op de kaart: satellietbeeld, kaart in 3D en een knop om te navigeren. Verder alles van de eerste versie: navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."
   push:
     branches: [main]
     paths: ["android/**", "talen/**", ".github/workflows/android.yml"]
@@ -105,14 +105,14 @@ jobs:
         env:
           NAAM: ${{ steps.v.outputs.name }}
           CODE: ${{ steps.v.outputs.code }}
-          NIEUW: ${{ inputs.notes_nl || 'De eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder volgers.' }}
+          NIEUW: ${{ inputs.notes_nl || 'Nieuw op de kaart: satellietbeeld, kaart in 3D en een knop om te navigeren. Verder alles van de eerste versie: navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt.' }}
         run: |
           mkdir -p uit; python3 tools/bouw_site.py; cp -r website uit/web
           cp android/app/build/outputs/apk/release/app-release.apk uit/web/download/routevrij.apk
           python3 - <<'P'
           import datetime, hashlib, json, os
           p = "uit/web/download/routevrij.apk"; b = open(p, "rb").read()
-          boek = json.load(open("talen/talen.json")); eerste = "Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."
+          boek = json.load(open("talen/talen.json")); eerste = "Nieuw op de kaart: satellietbeeld, kaart in 3D en een knop om te navigeren. Verder alles van de eerste versie: navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."
           NIEUW = boek[eerste]      # bij een volgende uitgave: zet de nieuwe zin in talen/talen.txt en hier
           json.dump({"versionName": os.environ["NAAM"], "versionCode": int(os.environ["CODE"]), "url": "https://routevrij.lrvdlinden.app/download/routevrij.apk",
                      "size": len(b), "sha256": hashlib.sha256(b).hexdigest(), "published": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

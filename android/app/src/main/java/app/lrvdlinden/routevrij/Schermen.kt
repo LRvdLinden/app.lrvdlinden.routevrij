@@ -84,12 +84,13 @@ import java.time.Year
         Regel(Icons.Outlined.WavingHand, tr("Toon het welkomstscherm")) { weg(); staat.opslag.wijzig { it.copy(welkomKlaar = false) } }
     }
     Klein(tr("Kaart en routes: © OpenStreetMap-bijdragers, via OpenFreeMap en FOSSGIS. Verkeer: NDW, Autobahn GmbH en Vlaams Verkeerscentrum. Adressen in Nederland: PDOK, Kadaster."))
+    Klein(tr("Satellietbeeld: Beeldmateriaal.nl via PDOK (CC BY 4.0) en Luchtopnamen Digitaal Vlaanderen."))
     Groot(tr("Ontdekken"), maat = 22); MeerApps { web("https://lrvdlinden.app") }
     Column(Modifier.fillMaxWidth().padding(vertical = 14.dp), Arrangement.spacedBy(5.dp), Alignment.CenterHorizontally) {
         Box(Modifier.size(64.dp).clip(RoundedCornerShape(15.dp)).background(Paars)) { Image(androidx.compose.ui.res.painterResource(R.drawable.ic_voor), null, Modifier.fillMaxSize().scale96()) }
         Spacer(Modifier.height(5.dp)); Klein(tr("Versie: %1 (%2)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)); Klein("© ${Year.now().value} Routevrij")
     }
-    if (nieuw) AlertDialog({ nieuw = false }, { TextButton({ nieuw = false }) { Text(tr("Sluiten")) } }, title = { Groot(tr("Wat is nieuw"), maat = 26) }, containerColor = K.vlak, text = { Text(tr("Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."), Modifier.verticalScroll(rememberScrollState())) })
+    if (nieuw) AlertDialog({ nieuw = false }, { TextButton({ nieuw = false }) { Text(tr("Sluiten")) } }, title = { Groot(tr("Wat is nieuw"), maat = 26) }, containerColor = K.vlak, text = { Text(tr("Nieuw op de kaart: satellietbeeld, kaart in 3D en een knop om te navigeren. Verder alles van de eerste versie: navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."), Modifier.verticalScroll(rememberScrollState())) })
 } }
 /** De site is Nederlands op de hoofdmap en heeft een map per andere taal. */
 fun webTaal() = if (Taal.code == "nl") "" else Taal.code + "/"
@@ -107,6 +108,7 @@ fun webTaal() = if (Taal.code == "nl") "" else Taal.code + "/"
         tr("Verkeer onderweg") to tr("Elke paar minuten gaat het stuk route dat nog komt naar onze server. Bij Meerijden is dat je plek en rijrichting. We bewaren niets."),
         tr("Zoeken") to tr("Wat je typt gaat voor Nederland naar PDOK van het Kadaster en voor andere landen via onze server naar Photon."),
         tr("De kaart") to tr("OpenFreeMap levert de kaart en ziet je IP-adres en welk stuk kaart je bekijkt."),
+        tr("Satellietbeeld") to tr("Alleen als je het aanzet. PDOK en Digitaal Vlaanderen zien dan je IP-adres en welk stuk kaart je bekijkt. Digitaal Vlaanderen bewaart dat hooguit 90 dagen."),
         tr("Een melding") to tr("Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist.")).forEach { (k, t) -> Column(verticalArrangement = Arrangement.spacedBy(3.dp)) { Text(k, fontWeight = FontWeight.Bold); Klein(t) } } } }
     Knop(tr("Wis alles op dit toestel"), Modifier.fillMaxWidth(), Icons.Outlined.Delete, stil = true) { wis = true } }
     if (wis) AlertDialog({ wis = false }, { TextButton({ wis = false; staat.wisAlles(); staat.rit.zegBericht(tr("Alles is gewist")) }) { Text(tr("Wis alles"), color = K.bezetTekst, fontWeight = FontWeight.Bold) } }, dismissButton = { TextButton({ wis = false }) { Text(tr("Annuleren")) } }, title = { Groot(tr("Alles wissen?"), maat = 24) }, text = { Text(tr("Thuis, werk, favorieten, routes en instellingen verdwijnen. Dit kun je niet terugdraaien.")) }, containerColor = K.vlak)

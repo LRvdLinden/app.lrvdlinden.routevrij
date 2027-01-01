@@ -22,11 +22,15 @@ on:
         type: boolean
         default: false
 
+      tak:
+        description: Achtervoegsel voor de branch met beelden, zodat de standaardbeelden blijven staan (bijvoorbeeld proef)
+        default: ""
+
 permissions:
   contents: write
 
 concurrency:
-  group: schermen-${{ inputs.taal }}-${{ inputs.toestel || inputs.mac || 'macos-latest' }}
+  group: schermen-${{ inputs.tak }}-${{ inputs.taal }}-${{ inputs.toestel || inputs.mac || 'macos-latest' }}
   cancel-in-progress: true
 
 jobs:
@@ -96,4 +100,4 @@ jobs:
         run: |
           cd uit; git init -q -b schermen; git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A; git commit -qm "Schermafbeeldingen uit de simulator"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "schermen:refs/heads/schermen-${{ inputs.taal }}${{ inputs.toestel && format('-{0}', inputs.toestel) }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "schermen:refs/heads/schermen-${{ inputs.taal }}${{ inputs.toestel && format('-{0}', inputs.toestel) }}${{ inputs.tak && format('-{0}', inputs.tak) }}"

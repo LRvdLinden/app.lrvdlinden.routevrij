@@ -2,7 +2,7 @@
 
 - Privacy is de belofte van deze app. Bij een route, verkeer of zoeken gaat nooit een toestelcode mee; alleen bij een melding of stem die de gebruiker zelf doet.
   Geen statistieken, geen reclame, geen Google-diensten. Verandert er iets aan wat het toestel verlaat, pas dan ook het scherm "Jouw privacy", de privacyverklaring en de App Privacy-labels aan.
-- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Eerste uitgave: 1.0.0 build 1 op alle platforms.
+- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Nu: 1.0.0 build 2 op alle platforms (kaartknoppen, satellietbeeld en 3D op het beginscherm).
 - Talen: Nederlands, Duits, Frans en Engels, overal. De sleutel is de Nederlandse zin.
 - Flitspalen alleen in Nederland en standaard uit. In Duitsland zijn flitswaarschuwingen verboden.
 - België: alleen verkeer in Vlaanderen. De app zegt dat eerlijk.
@@ -14,3 +14,4 @@
 - Melden kan in NL, BE en DE; flitsers alleen in NL. De meldcode wisselt elke dag.
 - De site heeft geen cookies, statistieken of bestanden van anderen. Zo houden.
 - Navigatie-animatie van de site: `website/assets/navi.js` (teksten uit `rit` in `teksten_home.py`). Schermen in `website/assets/app/`. Verander je css, js of beelden, verhoog dan `V` in `bouw_site.py`.
+- Satellietbeeld: iPhone Apple, Android `Luchtfoto.kt` (PDOK voor Nederland, Digitaal Vlaanderen voor Vlaanderen en Brussel; geen open landelijke luchtfoto voor Duitsland). Staat uit; op Android eerst de uitleg, want Digitaal Vlaanderen vraagt dat vooraf te melden. Bronvermelding moet in beeld blijven.

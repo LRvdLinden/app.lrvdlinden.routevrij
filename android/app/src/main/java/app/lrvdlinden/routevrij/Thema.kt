@@ -26,6 +26,8 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
@@ -78,6 +80,10 @@ fun Modifier.glasRand(k: Kleuren, vorm: Shape) = shadow(16.dp, vorm, ambientColo
     Box(m.size(48.dp).glas(K, CircleShape).then(if (actief) Modifier.background(if (K.donker) Limoen else Paars) else Modifier).clickable(role = Role.Button, onClick = klik), Alignment.Center) {
         Icon(icoon, uitleg, Modifier.size(22.dp), if (actief) (if (K.donker) Inkt else Color.White) else K.tekst)
     }
+/** Ronde knop op de kaart die aan of uit staat, met een icoon of een kort woord zoals 3D. */
+@Composable fun KaartKnop(icoon: ImageVector?, uitleg: String, actief: Boolean, woord: String = "", klik: () -> Unit) { val voor = if (actief) (if (K.donker) Inkt else Color.White) else K.tekst
+    Box(Modifier.size(48.dp).glas(K, CircleShape).then(if (actief) Modifier.background(if (K.donker) Limoen else Paars) else Modifier).clickable(role = Role.Button, onClick = klik).semantics { contentDescription = uitleg; selected = actief }, Alignment.Center) {
+        if (icoon != null) Icon(icoon, null, Modifier.size(22.dp), voor) else Text(woord, Modifier.clearAndSetSemantics {}, voor, fontWeight = FontWeight.Bold, fontSize = with(androidx.compose.ui.platform.LocalDensity.current) { 17.dp.toSp() }, maxLines = 1) } }
 @Composable fun Pil(t: String, gekozen: Boolean, m: Modifier = Modifier, klik: () -> Unit) = Box(m.heightIn(min = 44.dp).clip(RoundedCornerShape(14.dp)).background(if (gekozen) (if (K.donker) Limoen else Paars) else K.vlak)
     .border(1.dp, if (gekozen) Color.Transparent else K.lijn, RoundedCornerShape(14.dp)).clickable(role = Role.Checkbox, onClick = klik).semantics { this.contentDescription = t + if (gekozen) ", " + tr("gekozen") else "" }.padding(horizontal = 6.dp, vertical = 10.dp), Alignment.Center) {
     Text(t, maxLines = 1, softWrap = false, color = if (gekozen) (if (K.donker) Inkt else Color.White) else K.tekst, fontWeight = FontWeight.SemiBold, fontSize = 15.sp)
