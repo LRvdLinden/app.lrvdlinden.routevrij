@@ -13,8 +13,8 @@
 import html, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from teksten import T
-from teksten_home import H
-W = pathlib.Path(__file__).resolve().parent.parent / "website"; URL = "https://routevrij.lrvdlinden.app"; V = "2"
+from teksten_home import H, L
+W = pathlib.Path(__file__).resolve().parent.parent / "website"; URL = "https://routevrij.lrvdlinden.app"; V = "3"
 EIG = "\n".join(l[2:] if l.startswith("# ") else "" for l in pathlib.Path(__file__).read_text().split("\n")[1:11])
 LOC = {"nl": "nl_NL", "de": "de_DE", "fr": "fr_BE", "en": "en_GB"}
 LR = '<svg width="52" height="52" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#121726"/><path d="M132 146V370H232M292 370V146H340A62 62 0 0 1 340 270H292M338 270L390 370" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="404" cy="126" r="34" fill="#4C6BFF"/></svg>'
@@ -51,6 +51,12 @@ def android(t, naar, extra=""):
     x = H[t]
     return f'<a class="winkel" href="{naar}" aria-label="{a(x["voor"])} Android (APK)"{extra}><svg width="164" height="55" viewBox="0 0 246 82" aria-hidden="true"><rect x="1" y="1" width="244" height="80" rx="11" fill="#080808" stroke="#b8b8b8" stroke-width="1.5"/>{ROBOT}<text x="85" y="31" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="14.5">{e(x["voor"])}</text><text x="85" y="62" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.6">Android</text></svg></a>'
 def a(t): return html.escape(t.replace("'", "’"))
+LAADLOGO = '<svg x="15" y="14" width="54" height="54" viewBox="0 0 512 512"><clipPath id="lv"><rect width="512" height="512" rx="115"/></clipPath><g clip-path="url(#lv)"><rect width="512" height="512" fill="#5B2CC9"/><path d="M156 512V152a48 48 0 0 1 48-48h104a48 48 0 0 1 48 48v360z" fill="#fff"/><rect x="196" y="150" width="120" height="26" rx="13" fill="#5B2CC9"/><circle cx="256" cy="278" r="62" fill="#5B2CC9"/><circle cx="256" cy="278" r="30" fill="#CDF24E"/></g></svg>'
+def laadvrij(t):
+    kop, tekst, punten, knop, bezet, vrij = L[t]
+    return f"""<div class="laad r"><div><h2>{e(kop)}</h2><p>{e(tekst)}</p><ul class="lijst">{"".join(f'<li class="vink">{e(b)}</li>' for b in punten)}</ul>
+<div class="winkels"><a class="winkel" href="https://laadvrij.lrvdlinden.app/" aria-label="{a(knop)} Laadvrij"><svg width="164" height="55" viewBox="0 0 246 82" aria-hidden="true"><rect x="1" y="1" width="244" height="80" rx="11" fill="#080808" stroke="#b8b8b8" stroke-width="1.5"/>{LAADLOGO}<text x="85" y="31" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="14.5">{e(knop)}</text><text x="85" y="62" fill="#fff" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="600" letter-spacing="-0.6">Laadvrij</text></svg></a></div></div>
+<div class="laadpaal" aria-hidden="true"><div class="lw"><span>{e(bezet)}</span><span>{e(vrij)}</span></div><svg viewBox="0 0 220 300"><rect x="30" y="10" width="160" height="360" rx="36" fill="#1C1533"/><rect class="lk" x="56" y="40" width="108" height="16" rx="8" fill="#CDF24E"/><circle class="lk" cx="110" cy="128" r="38" fill="#CDF24E"/><circle cx="110" cy="128" r="25" fill="#1C1533"/><path class="lk" d="M115 108 98 132h11l-4 16 17-24h-11z" fill="#CDF24E"/></svg></div></div>"""
 def rit(t, mini=False):
     x = H[t]; r = x["rit"]; data = a(json.dumps(r, ensure_ascii=False))
     strook = "".join(f"<i>{DOOR}</i>" for _ in range(3)) + f'<i class="goed">{AFRIT}</i>'
@@ -163,6 +169,7 @@ for t, x in T.items():
 <section style="padding-top:0"><div class="w duo"><div class="r"><h2>{e(h["dk"])}</h2><p>{e(h["dt"])}</p><ul class="lijst">{"".join(f'<li class="vink">{e(b)}</li>' for b in h["dl"])}</ul></div><div class="tellen r">{foto(t, fotos[0], h["alt"][0], "a")}{foto(t, fotos[1], h["alt"][1], "b")}</div></div></section>
 <section id="functies" style="padding-top:0"><div class="w"><div class="kop r"><h2>{e(x["fk"])}</h2><p>{e(h["fi"])}</p></div>{tegels(t)}</div></section>
 <section id="landen"><div class="w"><div class="kop r"><h2>{e(x["lk"])}</h2><p>{e(x["li"])}</p></div><table class="landt r"><thead><tr><td></td>{"".join(f'<th scope="col">{e(k)}</th>' for k in x["lh"][1:])}</tr></thead><tbody>{landen}</tbody></table></div></section>
+<section id="laadvrij" style="padding-top:0"><div class="w">{laadvrij(t)}</div></section>
 <section id="vragen"><div class="w smal"><h2>{e(x["vk"])}</h2>{"".join(f"<details><summary>{e(q)}</summary><p>{e(b)}</p></details>" for q, b in x["v"])}</div></section>
 <section id="download" style="padding-top:0"><div class="w"><div class="slot"><h2>{e(x["slot"])}</h2>{winkels(t)}<svg class="sk" viewBox="90 50 332 640" aria-hidden="true"><path d="{PIJL}" fill="#fff" stroke="#fff" stroke-width="22" stroke-linejoin="round"/><g fill="#CDF24E">{sk}</g></svg></div></div></section>''', NAVI + ld(app) + ld(vragen))
     fe, le = h["feit"], h["leeg"]
@@ -176,6 +183,7 @@ for t, x in T.items():
 <h2>{e(h["sk"])}</h2><div class="rij4">{"".join(f'<figure class="r" style="--i:{i}">{foto(t, f"{t}-android-{n}", b)}<figcaption>{e(b)}</figcaption></figure>' for i, (n, b) in enumerate(zip(("bestemming", "navigatie", "melden", "privacy"), h["salt"])))}</div>
 <div class="snel2">{vak(droid(t), (h["sn"], h["snt"]), "", "inkt")}{vak(autoscherm(t), h["t_auto"], "", "perzik", 1)}</div>
 <h2 id="installeren">{e(h["ik"])}</h2><p class="noot">{e(h["ii"])}</p><ol class="vier">{"".join(f'<li class="r" style="--i:{i % 2}"><h3>{e(b)}</h3><p>{e(c)}{" " + e(h["protect"]) if i == 2 else ""}</p></li>' for i, (b, c) in enumerate(x["astap"]))}</ol><p class="noot">{e(x["aup"])}</p>
+{laadvrij(t)}
 <h2>{e(h["gk"])}</h2><p>{e(h["gt"])} <a href="{pad(t, "privacy")}">{e(x["ph"])}</a></p><p class="noot">{e(h["hulpvraag"])} <a href="{pad(t, "support")}">{e(x["sh"])}</a></p></div>''', NAVI + kruimel(t, x["ah"], "android"))
     pagina(t, "support", x["st"], x["so"], f'''<div class="w tekst"><h1>{e(x["sh"])}</h1>{"".join(f"<h2>{e(a)}</h2><p>{e(b)}</p>" for a, b in x["s"])}<p class="los">{e(x["scontact"])} <a href="https://lrvdlinden.app/contact">lrvdlinden.app/contact</a>.</p><h2 id="bronnen">{e(x["bronnen"])}</h2><p>{e(x["bron"])}</p></div>''', kruimel(t, x["sh"], "support"))
     pagina(t, "privacy", x["pt"], x["po"], f'''<div class="w tekst"><h1>{e(x["ph"])}</h1><p class="klein">{e(x["pd"])}</p>{"".join(f"<h2>{e(a)}</h2><p>{e(b)}{' <a href=\"https://lrvdlinden.app/contact\">lrvdlinden.app/contact</a>.' if i == len(x['p']) - 1 else ''}</p>" for i, (a, b) in enumerate(x["p"]))}</div>''', kruimel(t, x["ph"], "privacy"))

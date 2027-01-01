@@ -198,6 +198,13 @@ footer h2{font:700 18px Bricolage,sans-serif;margin-bottom:12px}footer [aria-cur
 [data-fase=er] .rs-aankomst{height:auto!important}
 @media(min-width:700px) and (max-width:940px){.bento>.vak:not(.vol){grid-column:span 3}}
 
+/* verwijzing naar Laadvrij */
+.laad{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:#fff;border-radius:44px;overflow:hidden}.laad>div:first-child{padding:56px}.laad h2,.apagina .laad h2{font-size:clamp(32px,4vw,50px);line-height:1.04;margin:0}.laad p{font-size:19px;color:var(--grijs);margin:16px 0 22px;max-width:46ch}.laad .lijst{margin:0 0 18px}
+.laadpaal{position:relative;overflow:hidden;min-height:340px;background:var(--lila);animation:lb 9s infinite}.laadpaal svg{position:absolute;right:9%;bottom:0;height:78%;width:auto}.lw{position:absolute;left:30px;top:24px;font:700 clamp(38px,4.2vw,56px)/1 Bricolage,sans-serif;letter-spacing:-.04em;color:var(--p)}.lw span{display:block;animation:lv 9s infinite}.lw span:first-child{position:absolute;color:var(--bruin);opacity:0;animation-name:lz}.lk{animation:lk 9s infinite}
+@keyframes lb{0%,32%{background:var(--perzik)}37%,95%{background:var(--lila)}100%{background:var(--perzik)}}@keyframes lk{0%,32%{fill:#FF9A4D}36%,96%{fill:#CDF24E}100%{fill:#FF9A4D}}@keyframes lz{0%,32%{opacity:1;transform:none}37%,95%{opacity:0;transform:translateY(-24px)}100%{opacity:1;transform:none}}@keyframes lv{0%,32%{opacity:0;transform:translateY(24px)}37%,95%{opacity:1;transform:none}100%{opacity:0;transform:translateY(24px)}}
+.apagina .laad{margin-top:78px}.apagina .laad>div:first-child{padding:44px}
+@media(max-width:700px){.laad{grid-template-columns:minmax(0,1fr);border-radius:34px}.laad>div:first-child,.apagina .laad>div:first-child{padding:34px 24px 30px}.laadpaal{min-height:250px;order:-1}}
+
 /* Android-pagina */
 .ahero .winkels{margin-bottom:0}.ahero>.toest{justify-self:center}.toest{position:relative;width:330px}.toest .tel{width:330px;border-radius:52px;padding:10px;transform:rotate(3deg)}
 .rit.mini{height:650px;border-radius:42px;margin:0}.mini .rs{inset:12px}.mini .rs-boven{width:100%}.mini .rs-kaart{padding:14px 15px;border-radius:24px;padding-right:50px}.mini .rs-pijl{width:46px;height:46px}.mini .rs-rij{gap:12px}.mini .rs-rij strong{font-size:29px}.mini .rs-kop{font-size:17px}.mini .rs-regel{font-size:15px}.mini[data-fase=afrit] .rs-stroken{height:40px;margin-top:12px;margin-right:-35px}.mini .rs-stroken svg{width:24px;height:24px}.mini .rs-pil{font-size:14px;padding:7px 14px 7px 9px;border-radius:20px}
