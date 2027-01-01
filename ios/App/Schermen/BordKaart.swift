@@ -93,7 +93,6 @@ struct WaarBenIk: View {
                 }.foregroundStyle(Theme.tekst).padding(16)
             }
             .tint(Theme.accent).background(Theme.grond.ignoresSafeArea()).navigationTitle(tr("Waar ben ik?")).navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Sluit")) { dicht() } } }
         }
         .task {
             Staat.shared.locatie.vraag(); await Palen.shared.wacht()
