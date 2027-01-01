@@ -31,7 +31,7 @@ struct Instellingen: View {
             .sheet(isPresented: $nieuw) {
                 VStack(alignment: .leading, spacing: 14) {
                     Text(tr("Wat is nieuw")).font(.groot(30, .largeTitle)); Text(verbatim: "1.0.0").font(.headline)
-                    Text(tr("Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt.")); Spacer()
+                    Text(tr("Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, op een kaart in 3D of met satellietbeeld. Zonder account en zonder dat iemand je volgt.")); Spacer()
                     Button(tr("Sluiten")) { nieuw = false }.buttonStyle(Knop())
                 }.padding(24).frame(maxWidth: .infinity, alignment: .leading).presentationDetents([.medium]).background(Theme.grond.ignoresSafeArea())
             }

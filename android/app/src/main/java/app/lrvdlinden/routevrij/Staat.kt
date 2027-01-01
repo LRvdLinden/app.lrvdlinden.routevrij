@@ -33,6 +33,14 @@ class Staat(private val c: Context, val opslag: Opslag) {
     var hier by mutableStateOf<Pair<Double, Double>?>(null)
     /** Telt op als de kaart op het beginscherm naar jou toe moet. */
     var naarMij by mutableStateOf(0)
+    /** Zo staat de kaart op het beginscherm, zolang de app open is. */
+    var satelliet by mutableStateOf(false); var schuin by mutableStateOf(false)
+    /** Midden van de kaart, om te weten of we daar een luchtfoto hebben, en de hoogte van het paneel in beeldpunten. */
+    var midden by mutableStateOf<Pair<Double, Double>?>(null); var paneelHoog by mutableStateOf(0)
+    /** De vraag vooraf bij de eerste luchtfoto: daarna weet je wie je IP-adres ziet. */
+    var vraagtFoto by mutableStateOf(false)
+    fun wisselSatelliet() { if (!satelliet && !opslag.stand.value.fotoGezien) vraagtFoto = true else satelliet = !satelliet }
+    fun fotoAkkoord() { vraagtFoto = false; opslag.wijzig { it.copy(fotoGezien = true) }; satelliet = true }
     val navi = NaviOpslag(c)
     val rit by lazy { Rit(c, this, scope) }
     var instellingen by mutableStateOf(false); var privacy by mutableStateOf(false)
@@ -55,7 +63,7 @@ class Staat(private val c: Context, val opslag: Opslag) {
     }
     fun openUri(u: Uri?) { if (u?.scheme == "routevrij" && !u.isOpaque && u.host == "update") naar(c, Uri.parse("${Net.SITE}/android/")) else Links.lees(u?.toString())?.let(::doe) }
     /** Alles wat Routevrij op dit toestel bewaart. */
-    fun wisAlles() { rit.stop(); Herinnering.wis(c); navi.wisAlles(); c.cacheDir.listFiles()?.forEach { it.deleteRecursively() } }
+    fun wisAlles() { rit.stop(); satelliet = false; schuin = false; opslag.wijzig { it.copy(fotoGezien = false) }; Herinnering.wis(c); navi.wisAlles(); c.cacheDir.listFiles()?.forEach { it.deleteRecursively() } }
 
     fun magLocatie() = listOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION).any { ContextCompat.checkSelfPermission(c, it) == PackageManager.PERMISSION_GRANTED }
     @SuppressLint("MissingPermission") fun locatie(ga: Boolean) {

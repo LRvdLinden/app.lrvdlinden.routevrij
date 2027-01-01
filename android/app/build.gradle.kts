@@ -56,6 +56,7 @@ dependencies {
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("org.maplibre.gl:android-sdk:11.8.5")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")      // zit al in MapLibre; hier voor Luchtfoto.kt
     implementation("androidx.car.app:app:1.4.0")
     implementation("androidx.car.app:app-projected:1.4.0")
     testImplementation("junit:junit:4.13.2")

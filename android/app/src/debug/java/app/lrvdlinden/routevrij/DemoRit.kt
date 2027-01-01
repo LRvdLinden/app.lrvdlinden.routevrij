@@ -35,7 +35,11 @@ object DemoRit {
 
 /** adb shell am start -n app.lrvdlinden.routevrij/.DemoRitActivity --es scherm navi --ez donker true */
 class DemoRitActivity : ComponentActivity() {
-    override fun onCreate(b: Bundle?) { super.onCreate(b); intent.getStringExtra("taal")?.let { Taal.vast = it }; enableEdgeToEdge(); val app = application as RoutevrijApp; DemoRit.zet(app, intent.getStringExtra("scherm") ?: "navi")
+    override fun onCreate(b: Bundle?) { super.onCreate(b); intent.getStringExtra("taal")?.let { Taal.vast = it }; enableEdgeToEdge(); val app = application as RoutevrijApp; 
+        // --es begin "52.2136,5.9636" toont het beginscherm daar, met --ez satelliet true en --ez schuin true
+        intent.getStringExtra("begin")?.let { w -> val (la, lo) = w.split(",").map(String::toDouble); app.opslag.wijzig { it.copy(welkomKlaar = true) }; app.staat.hier = la to lo; app.staat.satelliet = intent.getBooleanExtra("satelliet", false); app.staat.schuin = intent.getBooleanExtra("schuin", false)
+            val d = intent.getBooleanExtra("donker", false); setContent { RoutevrijThema(if (d) "dark" else "light") { Hoofd(app.staat, app.opslag.stand.value) } }; return }
+        DemoRit.zet(app, intent.getStringExtra("scherm") ?: "navi")
         if (intent.getBooleanExtra("auto", false)) { val v = android.view.SurfaceView(this); val k = KaartOpVlak(this, app.staat.rit, lifecycleScope); v.holder.addCallback(object : android.view.SurfaceHolder.Callback { override fun surfaceCreated(h: android.view.SurfaceHolder) {}; override fun surfaceDestroyed(h: android.view.SurfaceHolder) = k.dicht(); override fun surfaceChanged(h: android.view.SurfaceHolder, f: Int, w: Int, ho: Int) = k.open(h.surface, w, ho, 240, false) }); setContentView(v); return }
         if (intent.getBooleanExtra("dienst", false)) androidx.core.content.ContextCompat.startForegroundService(this, android.content.Intent(this, RitService::class.java))
         if (intent.getBooleanExtra("thuis", false)) { val t = Treffer("Marktplein", "1", "Apeldoorn", "Marktplein 1, 7311LG Apeldoorn", 52.21575578, 5.96394117)
