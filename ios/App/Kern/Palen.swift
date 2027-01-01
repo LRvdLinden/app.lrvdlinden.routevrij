@@ -94,8 +94,10 @@ final class Palen: @unchecked Sendable {
         guard klaar, let v = Self.vraag(t) else { return [] }
         for afwijking in [0, 1, 2] {
             for h in v.hm {
-                let u = wegen.enumerated().filter { $0.element.naam == v.weg && (v.zijde == nil || $0.element.zijde == v.zijde) && (v.letter.map { x in $0.element.letter == x } ?? $0.element.letter.isEmpty) }
-                    .compactMap { _, w in (w.van..<w.tot).filter { abs(Int(l[$0].hm) - h) <= afwijking }.min { abs(Int(l[$0].hm) - h) < abs(Int(l[$1].hm) - h) } }.map(paal)
+                let goed = wegen.filter { w in w.naam == v.weg && (v.zijde == nil || w.zijde == v.zijde) && w.letter == (v.letter ?? "") }
+                let u: [HectoPaal] = goed.compactMap { w -> Int? in
+                    (w.van..<w.tot).filter { i in abs(Int(l[i].hm) - h) <= afwijking }.min { a, b in abs(Int(l[a].hm) - h) < abs(Int(l[b].hm) - h) }
+                }.map { i in paal(i) }
                 if !u.isEmpty { return u.sorted { $0.zijde < $1.zijde } }
             }
         }
