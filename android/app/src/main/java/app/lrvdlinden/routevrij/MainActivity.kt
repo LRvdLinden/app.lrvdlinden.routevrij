@@ -59,7 +59,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val s by staat.opslag.stand.collectAsStateWithLifecycle()
             RoutevrijThema(s.weergave) {
-                val donker = K.donker; val opFoto = staat.satelliet && !staat.rit.bezig && !staat.instellingen && !staat.privacy && !staat.naviPagina      // witte tekens boven een donkere foto
+                val donker = K.donker; val opFoto = staat.satelliet && staat.midden?.let { Luchtfoto.gebied(it.first, it.second) } != null && !staat.rit.bezig && !staat.instellingen && !staat.privacy && !staat.naviPagina      // witte tekens boven een donkere foto
                 SideEffect { WindowCompat.getInsetsController(window, window.decorView).apply { isAppearanceLightStatusBars = !donker && !opFoto; isAppearanceLightNavigationBars = !donker } }
                 Hoofd(staat, s)
             }
