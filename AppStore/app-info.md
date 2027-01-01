@@ -8,7 +8,7 @@
 | Apple ID | TODO: staat in App Store Connect zodra de app is aangemaakt |
 | Primaire taal | Nederlands |
 | Talen in de app | Nederlands, Duits, Frans, Engels |
-| Versie | 1.0.0 (1) |
+| Versie | 1.0.0 (2) |
 | Platforms | iPhone en iPad (iOS 17), Apple Watch (watchOS 10) |
 | Categorie | Navigation, want de app wijst de weg. Tweede: Travel |
 | Prijs | gratis, geen aankopen of reclame |
