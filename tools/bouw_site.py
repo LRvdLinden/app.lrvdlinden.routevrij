@@ -14,8 +14,13 @@ import html, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from teksten import T
 from teksten_home import H, L
-W = pathlib.Path(__file__).resolve().parent.parent / "website"; URL = "https://routevrij.lrvdlinden.app"; V = "3"
+W = pathlib.Path(__file__).resolve().parent.parent / "website"; URL = "https://routevrij.lrvdlinden.app"; V = "4"
 EIG = "\n".join(l[2:] if l.startswith("# ") else "" for l in pathlib.Path(__file__).read_text().split("\n")[1:11])
+# beschrijving van de deelafbeeldingen uit tools/og.py; Duits en Frans krijgen de Engelse
+OGALT = {"home": {"nl": "Navigeren zonder volger. Een pijl rijdt over de snelweg, met de rijstroken voor afslag 8 in beeld.", "en": "Navigate without a follower. An arrow drives along the motorway, with the lanes for exit 8 in view."},
+ "android": {"nl": "Routevrij voor Android. Een telefoon met de navigatie in beeld.", "en": "Routevrij for Android. A phone showing the navigation."},
+ "privacy": {"nl": "Wat achter je ligt, verdwijnt. Een pijl met een spoor dat oplost.", "en": "What is behind you disappears. An arrow with a trail that dissolves."},
+ "support": {"nl": "Hulp nodig onderweg? Twee telefoons met Routevrij.", "en": "Need help on the road? Two phones showing Routevrij."}}
 LOC = {"nl": "nl_NL", "de": "de_DE", "fr": "fr_BE", "en": "en_GB"}
 LR = '<svg width="52" height="52" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="116" fill="#121726"/><path d="M132 146V370H232M292 370V146H340A62 62 0 0 1 340 270H292M338 270L390 370" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="404" cy="126" r="34" fill="#4C6BFF"/></svg>'
 PIJL = "M256 78L386 316Q394 336 372 330L256 291L140 330Q118 336 126 316Z"
@@ -108,7 +113,7 @@ def e(t): return html.escape(t, quote=False).replace("'", "’")
 def pad(t, p=""): return ("/" if t == "nl" else f"/{t}/") + (p + "/" if p else "")
 
 def pagina(t, p, titel, oms, inhoud, extra="", index=True):
-    x = T[t]; canon = URL + pad(t, p); og = f"{URL}/og/{t}.jpg?v={V}"; m = x["menu"]; thuis = pad(t)
+    x = T[t]; canon = URL + pad(t, p); ot = "nl" if t == "nl" else "en"; on = p if index and p else "home"; og = f"{URL}/og/{on}-{ot}.jpg?v={V}"; oa = a(OGALT[on][ot]); m = x["menu"]; thuis = pad(t)
     alt = "".join(f'<link rel="alternate" hreflang="{k}" href="{URL}{pad(k, p)}">' for k in T) + f'<link rel="alternate" hreflang="x-default" href="{URL}{pad("en", p)}">' if index else ""
     talen = "".join(f'<li><a href="{pad(k, p if index else "")}" hreflang="{k}" lang="{k}"{" aria-current=\"true\"" if k == t else ""}>{T[k]["naam"]}</a></li>' for k in T)
     ttl, o = html.escape(titel), html.escape(oms)
@@ -124,8 +129,8 @@ def pagina(t, p, titel, oms, inhoud, extra="", index=True):
 {f'<link rel="canonical" href="{canon}">' if index else ''}{alt}
 <meta name="application-name" content="Routevrij"><meta name="apple-mobile-web-app-title" content="Routevrij"><meta name="format-detection" content="telephone=no"><meta name="theme-color" content="#F6F4FB">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Routevrij"><meta property="og:locale" content="{LOC[t]}"><meta property="og:title" content="{ttl}"><meta property="og:description" content="{o}"><meta property="og:url" content="{canon}">
-<meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{ttl}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{ttl}"><meta name="twitter:description" content="{o}"><meta name="twitter:image" content="{og}">
+<meta property="og:image" content="{og}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:alt" content="{oa}">{"".join(f'<meta property="og:locale:alternate" content="{LOC[k]}">' for k in T if k != t)}
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{ttl}"><meta name="twitter:description" content="{o}"><meta name="twitter:image" content="{og}"><meta name="twitter:image:alt" content="{oa}">
 <link rel="icon" href="/favicon.ico" sizes="32x32"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v={V}"><script src="/assets/site.js?v={V}" defer></script>
 {extra}</head>
