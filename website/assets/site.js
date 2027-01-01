@@ -10,7 +10,7 @@ This code (in whole or in part) is the property of PixelForges and may not be
 copied, reused, modified or distributed without prior written permission.
 Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
 */
-// Verschijnen bij scrollen, de keuze bij "Wat je telefoon verlaat" en de versie van de Android-app. Geen cookies, geen metingen, niets naar anderen.
+// Verschijnen bij scrollen, de keuze bij "Wat je telefoon verlaat" en de versie van de Android-app. Geen cookies en niets naar anderen.
 (function () {
   "use strict";
   var $$ = function (s, e) { return [].slice.call((e || document).querySelectorAll(s)); };
@@ -36,4 +36,15 @@ Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.n
     var f = { versie: a.versionName + " (" + a.versionCode + ")", grootte: a.size ? (a.size / 1e6).toLocaleString(t, { maximumFractionDigits: 1 }) + " MB" : "", datum: a.published ? new Date(a.published).toLocaleDateString(t, { day: "numeric", month: "long", year: "numeric" }) : "", nieuw: n[t], sha: a.sha256 };
     $$("[data-f]").forEach(function (e) { if (f[e.dataset.f]) e.textContent = f[e.dataset.f]; });
   }).catch(function () {});
+
+  // tellen hoe vaak een pagina wordt bekeken: alleen dagtotalen op onze eigen server, zonder cookies, internetadres of toestelcode (zie de
+  // privacyverklaring). Niet als je browser vraagt om je niet te volgen.
+  if (location.hostname === "routevrij.lrvdlinden.app" && navigator.doNotTrack !== "1" && navigator.globalPrivacyControl !== true && !document.querySelector('meta[name="robots"][content="noindex"]')) {
+    var van = ""; try { van = document.referrer && new URL(document.referrer).hostname !== location.hostname ? new URL(document.referrer).origin : ""; } catch (e) {}
+    var tel = function (event, platform, ref) {
+      try { fetch("https://stats.lrvdlinden.app/api/track", { method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer", keepalive: true, body: JSON.stringify({ app: "routevrij", event: event, platform: platform, page: location.pathname, lang: document.documentElement.lang, ref: ref }) }).catch(function () {}); } catch (e) {}
+    };
+    tel("pageview", "web", van);
+    document.addEventListener("click", function (e) { var a = e.target.closest && e.target.closest('a[href$="/download/routevrij.apk"]'); if (a) tel("download_click", "android", ""); });
+  }
 })();

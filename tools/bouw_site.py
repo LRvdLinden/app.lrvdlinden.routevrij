@@ -14,7 +14,7 @@ import html, json, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from teksten import T
 from teksten_home import H, L
-W = pathlib.Path(__file__).resolve().parent.parent / "website"; URL = "https://routevrij.lrvdlinden.app"; V = "4"
+W = pathlib.Path(__file__).resolve().parent.parent / "website"; URL = "https://routevrij.lrvdlinden.app"; V = "5"
 EIG = "\n".join(l[2:] if l.startswith("# ") else "" for l in pathlib.Path(__file__).read_text().split("\n")[1:11])
 # beschrijving van de deelafbeeldingen uit tools/og.py; Duits en Frans krijgen de Engelse
 OGALT = {"home": {"nl": "Navigeren zonder volger. Een pijl rijdt over de snelweg, met de rijstroken voor afslag 8 in beeld.", "en": "Navigate without a follower. An arrow drives along the motorway, with the lanes for exit 8 in view."},

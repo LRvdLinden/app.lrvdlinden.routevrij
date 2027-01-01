@@ -1,7 +1,7 @@
 # Routevrij: werkafspraken
 
 - Privacy is de belofte van deze app. Bij een route, verkeer of zoeken gaat nooit een toestelcode mee; alleen bij een melding of stem die de gebruiker zelf doet.
-  Geen statistieken, geen reclame, geen Google-diensten. Verandert er iets aan wat het toestel verlaat, pas dan ook het scherm "Jouw privacy", de privacyverklaring en de App Privacy-labels aan.
+  Geen statistieken over gebruikers, geen reclame, geen Google-diensten. Verandert er iets aan wat het toestel verlaat, pas dan ook het scherm "Jouw privacy", de privacyverklaring en de App Privacy-labels aan.
 - Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Eerste uitgave: 1.0.0 build 1 op alle platforms.
 - Talen: Nederlands, Duits, Frans en Engels, overal. De sleutel is de Nederlandse zin.
 - Flitspalen alleen in Nederland en standaard uit. In Duitsland zijn flitswaarschuwingen verboden.
@@ -12,5 +12,6 @@
 - Teksten: nooit rechtstreeks in een vertaald bestand. Zin toevoegen in `talen/talen.txt` (nl|de|fr|en), `python3 talen/verdeel.py`, en in de code `tr("…")`. App Intents: `talen/siri.txt`.
 - Project voor Xcode: `python3 ios/maak_project.py` (versie, build en CarPlay-recht staan bovenin). Site: `python3 tools/bouw_site.py`, teksten in `tools/teksten.py` en `tools/teksten_home.py` (tegels, animaties, Android-pagina). HTML niet met de hand wijzigen.
 - Melden kan in NL, BE en DE; flitsers alleen in NL. De meldcode wisselt elke dag.
-- De site heeft geen cookies, statistieken of bestanden van anderen. Zo houden.
+- De site heeft geen cookies en geen bestanden van anderen, dus ook geen cookiebanner. Ze telt alleen anonieme dagtotalen via `stats.lrvdlinden.app` (app `routevrij`): pagina, taal, verwijzende site, klikken op de APK en los daarvan de grove soort toestel (door de server uit de User-Agent, die niet wordt bewaard). Nooit internetadressen, unieke bezoekers of iets in de browser, en niets bij Do Not Track of Global Privacy Control. Komt er een telling bij, zet hem dan eerst in de privacyverklaring.
 - Navigatie-animatie van de site: `website/assets/navi.js` (teksten uit `rit` in `teksten_home.py`). Schermen in `website/assets/app/`. Verander je css, js of beelden, verhoog dan `V` in `bouw_site.py`.
+- Beheer: `website/beheer/` is alleen een pagina. Navigatie, meldingen en bronnen komen van de Laadvrij-server, App Store en websitecijfers van `stats.lrvdlinden.app`; zelfde inlog. Geen geheimen of database hier. Toon er geen toestellen, codes, routes of internetadressen. Uitleg: `docs/beheer.md`.

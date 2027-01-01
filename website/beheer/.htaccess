@@ -1,0 +1,8 @@
+# © 2026 PixelForges. Alle rechten voorbehouden / All rights reserved. https://pixelforges.nl · hallo@pixelforges.nl
+# routevrij.lrvdlinden.app/beheer: alleen een pagina. Praat met de twee eigen servers hieronder en met niets anders.
+DirectoryIndex index.html
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-cache"
+  Header set Content-Security-Policy "default-src 'self'; connect-src 'self' https://laadvrij.lrvdlinden.app https://stats.lrvdlinden.app; img-src 'self' data: https://*.apple.com https://*.mzstatic.com; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+</IfModule>
