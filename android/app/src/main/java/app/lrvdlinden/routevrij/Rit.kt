@@ -162,7 +162,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     private fun gehad(s: Via) { via = via - s; if (inRoute > 0) inRoute--; lijn++; bewaar(); if (inRoute == 0 && via.isNotEmpty()) herbereken(true) }
     /** Nieuwe instellingen: de route opnieuw als de voorkeuren ervoor anders zijn. */
     fun zet(n: NaviKeuzes) { val o = k; navi.zet(n); if (n.stil) stem.stop(); lijn++; tik++
-        if (o.vermijd != n.vermijd || o.rustig != n.rustig || o.flits != n.flits) { if (fase == Fase.KIEZEN) herkies() else if (fase == Fase.RIJDEN) herbereken(true) else laatsteRond = 0 } }
+        if (o.vermijd != n.vermijd || o.rustig != n.rustig || o.flits != n.flits || (o.borden == "uit") != (n.borden == "uit")) { if (fase == Fase.KIEZEN) herkies() else if (fase == Fase.RIJDEN) herbereken(true) else laatsteRond = 0 } }
     /** Koffie, toilet of eten langs wat er nog van de route over is. */
     suspend fun zoekLangs(soort: String): List<LangsPlek> { val g = v ?: return emptyList(); return Net.langs(uitgedund(g.spoor.stuk(g.op, g.spoor.lengte)), soort).sortedBy { it.op } }
 
@@ -177,7 +177,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         if (modus != "auto") return
         if (nuSec() - laatsteVerkeer > 120) {
             laatsteVerkeer = nuSec(); val van = g.op
-            val n = runCatching { Net.naviVerkeer(g.spoor.stuk(van, minOf(g.spoor.lengte, van + 150_000)), g.route.wegen, g.route.landen, van.toInt(), k.flits) }.getOrElse { if (it is CancellationException) throw it; null }
+            val n = runCatching { Net.naviVerkeer(g.spoor.stuk(van, minOf(g.spoor.lengte, van + 150_000)), g.route.wegen, g.route.landen, van.toInt(), k.flits, k.borden != "uit") }.getOrElse { if (it is CancellationException) throw it; null }
             if (n != null && v === g && fase == Fase.RIJDEN) { verkeerIn = n.verkeerIn; g.verkeer(n); lijn++; tik++
                 if (g.route.vertraging >= 240 || n.verkeer.any { it.soort == "dicht" }) zoekSneller(g) }
         }
@@ -220,10 +220,11 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         if (p.hasAccuracy() && p.accuracy > 200) return
         fix = p; val snel = if (p.hasSpeed()) p.speed.toDouble() else 0.0; val nu = if (p.time > 0) p.time else System.currentTimeMillis()
         if (gepauzeerd) return
-        mee?.let { it.gps(p.latitude, p.longitude, snel, if (p.hasBearing()) p.bearing.toDouble() else null, nu); tik++; spreek(emptyList(), it.waarschuwen); it.waarschuwen.clear(); vraagNog(it.voorbij); if (rondBij?.let { b -> meters(b.lat, b.lon, p.latitude, p.longitude) > 4000 } == true) haalRond(); return }
+        mee?.let { paaltje(Punt(p.latitude, p.longitude), if (snel > 3) it.koers else null, null); it.gps(p.latitude, p.longitude, snel, if (p.hasBearing()) p.bearing.toDouble() else null, nu); tik++; spreek(emptyList(), it.waarschuwen); it.waarschuwen.clear(); vraagNog(it.voorbij); if (rondBij?.let { b -> meters(b.lat, b.lon, p.latitude, p.longitude) > 4000 } == true) haalRond(); return }
         val g = v ?: return; if (fase != Fase.RIJDEN && fase != Fase.KIEZEN) return
         val rijdt = fase == Fase.RIJDEN
         val d = g.gps(p.latitude, p.longitude, snel, if (p.hasBearing()) p.bearing.toDouble() else null, if (p.hasAccuracy()) p.accuracy.toDouble() else 20.0, rijdt, nu); tik++
+        g.plek?.let { paaltje(it, g.koers, g.route.stappen.getOrNull(g.stap - 1)?.weg?.ifEmpty { null }) }
         if (!rijdt) return; gereden += d
         via.firstOrNull()?.let { s -> val o = viaOp(g)
             if (meters(p.latitude, p.longitude, s.lat, s.lon) < (if (modus == "auto") 90 else 40) && snel < 4 || o != null && g.op > o + 100) { val er = o == null || g.op <= o + 100; gehad(s); if (er) zeg(tr("Je bent bij je tussenstop, %1.", s.naam)) } }
@@ -232,6 +233,15 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         spreek(g.zeggen, g.waarschuwen); g.zeggen.clear(); g.waarschuwen.clear(); vraagNog(g.voorbij)
         if (g.ernaast >= 4 && nuSec() - laatsteZoek > 10) herbereken()
     }
+    /** De hectometerpaal waar je nu langs rijdt. */
+    var hecto by mutableStateOf<HectoPaal?>(null); private set
+    /** "Waar ben ik?" staat open. */
+    var waar by mutableStateOf(false)
+    private var hectoBij: Punt? = null
+    private fun paaltje(p: Punt, koers: Double?, weg: String?) { if (modus != "auto" && mee == null) { hecto = null; return }
+        if (!Palen.klaar) { Palen.laad(c); return }; if (hectoBij?.let { meters(it.lat, it.lon, p.lat, p.lon) < 20 } == true) return; hectoBij = p; hecto = Palen.bij(p, koers, weg = weg) }
+    /** Alleen na een tik van de gebruiker, dus ook als de aanwijzingen uit staan. */
+    fun zegNu(t: String) = stem.zeg(t, k.volume)
     fun wisselStem() { navi.zet(k.copy(stil = !k.stil)); if (stil) stem.stop() }
     private fun zeg(t: String, letOp: Boolean = false) { if (!stil && !gepauzeerd && (letOp || !k.alleenLetOp)) stem.zeg(t, k.volume) }
     /** Alles van dit moment in één keer: een tweede zin zou de eerste afkappen. */
@@ -246,7 +256,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
     }
     private fun haalRond() { val h = fix ?: return; val m = mee ?: return; val ver = rondBij?.let { meters(it.lat, it.lon, h.latitude, h.longitude) > 4000 } ?: true
         if (!ver && nuSec() - laatsteRond < 60 || nuSec() - laatsteRond < 5) return; laatsteRond = nuSec(); rondBij = Punt(h.latitude, h.longitude)
-        scope.launch { runCatching { Net.rond(Punt(h.latitude, h.longitude), if (h.hasBearing()) h.bearing.toInt() else null, k.flits) }.onSuccess { if (mee === m) { m.nieuw(it); lijn++; tik++ } }.onFailure { if (mee === m) { m.mislukt(); tik++ } } } }
+        scope.launch { runCatching { Net.rond(Punt(h.latitude, h.longitude), if (h.hasBearing()) h.bearing.toInt() else null, k.flits, k.borden != "uit") }.onSuccess { if (mee === m) { m.nieuw(it); lijn++; tik++ } }.onFailure { if (mee === m) { m.mislukt(); tik++ } } } }
 
     // ---- melden en bevestigen
 

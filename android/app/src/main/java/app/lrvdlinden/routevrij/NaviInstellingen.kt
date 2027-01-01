@@ -71,6 +71,14 @@ val FLITS_UITLEG get() = tr("Werkt alleen in Nederland. In Duitsland, Frankrijk 
             Schakel(tr("Snelheid te hoog"), tr("Kleurt rood als je meer dan 5 km/u te hard rijdt"), k.teHard) { zet(k.copy(teHard = it)) }
             Schakel(tr("Flitspalen en trajectcontroles"), tr("Alleen in Nederland"), k.flits) { if (it) uitleg = true else zet(k.copy(flits = false)) }
         }
+        Groot(tr("Borden en palen"), maat = 22)
+        Klein(tr("Tekstborden boven de weg"))
+        Column(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { BORDKEUZES.forEach { b -> Pil(bordKeuze(b), k.borden == b, Modifier.fillMaxWidth()) { zet(k.copy(borden = b)) } } }
+        Vlak {
+            Schakel(tr("Borden voorlezen"), tr("Alleen waarschuwingen"), k.bordStem, k.borden != "uit") { zet(k.copy(bordStem = it)) }
+            Schakel(tr("Hectometerpaal tonen"), tr("Alleen in Nederland"), k.palen) { zet(k.copy(palen = it)) }
+        }
+        Klein(tr("Belangrijk is een afgesloten weg, een omleiding of werk. Reistijden zie je bij Alle borden. Werkt alleen in Nederland."))
         Groot(tr("Meldingen van anderen"), maat = 22)
         Vlak {
             Schakel(tr("Meldingen van anderen tonen"), tr("Wat andere gebruikers van Routevrij onderweg melden"), k.anderen) { zet(k.copy(anderen = it)) }

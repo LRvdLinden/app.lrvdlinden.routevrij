@@ -18,14 +18,14 @@ data class NaviFlits(val id: String, val soort: String, val op: Int = 0, val len
     val stem: String? get() = mid ?: id.takeIf { soort == "flitser" }
 }
 data class NaviRoute(val m: Int, val s: Int, val lijn: String, val stappen: List<NaviStap>, val limiet: List<Pair<Int, Int>>, val wegen: List<String>, val landen: List<String>, val via: String, val verkeer: List<NaviMelding>, val vertraging: Int,
-    val kenmerk: String = "", val tol: Boolean = false, val veer: Boolean = false, val snelweg: Boolean = false, val lichten: List<Int> = emptyList(), val flits: List<NaviFlits> = emptyList()) {
+    val kenmerk: String = "", val tol: Boolean = false, val veer: Boolean = false, val snelweg: Boolean = false, val lichten: List<Int> = emptyList(), val flits: List<NaviFlits> = emptyList(), val borden: List<NaviBord> = emptyList()) {
     val totaal get() = s + vertraging
 }
 data class NaviAntwoord(val routes: List<NaviRoute>, val verkeerIn: List<String>)
 /** Verse stand langs de rest van de route. Flits en lichten zijn null als de server ze niet meestuurt. */
-data class NaviStand(val verkeer: List<NaviMelding>, val verkeerIn: List<String>, val flits: List<NaviFlits>?, val lichten: List<Int>?)
+data class NaviStand(val verkeer: List<NaviMelding>, val verkeerIn: List<String>, val flits: List<NaviFlits>?, val lichten: List<Int>?, val borden: List<NaviBord>? = null)
 /** Vers is onwaar als de server zelf even geen verkeer van NDW heeft. */
-data class Rondom(val inNl: Boolean, val verkeer: List<NaviMelding>, val flits: List<NaviFlits>, val vers: Boolean = true)
+data class Rondom(val inNl: Boolean, val verkeer: List<NaviMelding>, val flits: List<NaviFlits>, val vers: Boolean = true, val borden: List<NaviBord> = emptyList())
 data class Garage(val id: String, val naam: String, val lat: Double, val lon: Double, val m: Int, val plekken: Int?, val vrij: Int?, val open: Boolean?)
 data class LangsPlek(val naam: String, val lat: Double, val lon: Double, val op: Int, val m: Int)
 
@@ -38,8 +38,8 @@ fun leesMeldingen(a: JSONArray?, bij: Int = 0) = a.lijst { NaviMelding(it.getStr
 private fun JSONArray?.getallen(bij: Int = 0): List<Int> = if (this == null) emptyList() else (0 until length()).map { optInt(it) + bij }
 fun leesFlits(a: JSONArray?, bij: Int = 0) = a.lijst { NaviFlits(it.getString("id"), it.getString("soort"), it.optInt("op") + bij, it.optInt("lengte"), it.optInt("limiet"), it.optInt("n"), it.optDouble("lat").takeIf { x -> !x.isNaN() }, it.optDouble("lon").takeIf { x -> !x.isNaN() },
     if (it.isNull("koers")) null else it.optInt("koers"), it.tekst("lijn"), it.tekst("mid")) }
-fun leesStand(j: String, bij: Int): NaviStand { val o = JSONObject(j); return NaviStand(leesMeldingen(o.optJSONArray("verkeer"), bij), o.optJSONArray("verkeerIn").teksten(), o.optJSONArray("flits")?.let { leesFlits(it, bij) }, o.optJSONArray("lichten")?.getallen(bij)) }
-fun leesRond(j: String): Rondom { val o = JSONObject(j); return Rondom(o.optBoolean("inNl"), leesMeldingen(o.optJSONArray("verkeer")), leesFlits(o.optJSONArray("flits")), (o.optJSONArray("verkeerIn")?.length() ?: 0) != 0) }
+fun leesStand(j: String, bij: Int): NaviStand { val o = JSONObject(j); return NaviStand(leesMeldingen(o.optJSONArray("verkeer"), bij), o.optJSONArray("verkeerIn").teksten(), o.optJSONArray("flits")?.let { leesFlits(it, bij) }, o.optJSONArray("lichten")?.getallen(bij), o.optJSONArray("borden")?.let { leesBorden(it, bij) }) }
+fun leesRond(j: String): Rondom { val o = JSONObject(j); return Rondom(o.optBoolean("inNl"), leesMeldingen(o.optJSONArray("verkeer")), leesFlits(o.optJSONArray("flits")), (o.optJSONArray("verkeerIn")?.length() ?: 0) != 0, leesBorden(o.optJSONArray("borden"))) }
 fun leesGarages(j: String): List<Garage> = JSONObject(j).optJSONArray("garages").lijst { Garage(it.getString("id"), it.getString("naam"), it.getDouble("lat"), it.getDouble("lon"), it.optInt("m"), it.optInt("plekken").takeIf { x -> x > 0 }, if (it.isNull("vrij")) null else it.optInt("vrij"), if (it.isNull("open")) null else it.optBoolean("open")) }
 fun leesLangs(j: String): List<LangsPlek> = JSONObject(j).optJSONArray("plekken").lijst { LangsPlek(it.getString("naam"), it.getDouble("lat"), it.getDouble("lon"), it.optInt("op"), it.optInt("m")) }
 fun leesNavi(j: String): NaviAntwoord { val o = JSONObject(j)
@@ -47,7 +47,7 @@ fun leesNavi(j: String): NaviAntwoord { val o = JSONObject(j)
         r.getJSONArray("stappen").lijst { s -> NaviStap(s.getString("soort"), s.getString("pijl"), s.getString("kop"), s.getString("sub"), s.getString("zin"), s.getString("weg"), s.tekst("bord"), s.optInt("rotonde"),
             s.optJSONArray("stroken")?.lijst { l -> NaviStrook(l.getJSONArray("p").teksten(), l.getBoolean("g"), l.tekst("k")) }, s.getInt("i"), s.getInt("m"), s.getInt("s")) },
         r.getJSONArray("limiet").let { a -> (0 until a.length()).map { a.getJSONArray(it).getInt(0) to a.getJSONArray(it).getInt(1) } }, r.getJSONArray("wegen").teksten(), r.getJSONArray("landen").teksten(), r.getString("via"), leesMeldingen(r.optJSONArray("verkeer")), r.optInt("vertraging"),
-        r.optString("kenmerk"), r.optBoolean("tol"), r.optBoolean("veer"), r.optBoolean("snelweg"), r.optJSONArray("lichten").getallen(), leesFlits(r.optJSONArray("flits"))) },
+        r.optString("kenmerk"), r.optBoolean("tol"), r.optBoolean("veer"), r.optBoolean("snelweg"), r.optJSONArray("lichten").getallen(), leesFlits(r.optJSONArray("flits")), leesBorden(r.optJSONArray("borden"))) },
         o.optJSONArray("verkeerIn").teksten()) }
 
 /** Polyline met vijf cijfers achter de komma. */
@@ -160,6 +160,8 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
     /** Het traject waar je nu in rijdt. */
     var traject: NaviFlits? = null; private set
     val gemiddeld: Double? get() = if (traject == null) null else meting.gemiddeld
+    /** Het tekstbord dat eraan komt. */
+    var bord: NaviBord? = null; private set
     private var vorigTot = Double.MAX_VALUE
     init { gezegd.removeAll { it.startsWith("s") }; reken() }
 
@@ -185,7 +187,7 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
     fun verkeer(n: NaviStand) { val t = traject
         // de server kijkt vanaf waar je bent: een traject waar je al in rijdt mag daardoor niet verdwijnen
         val f = n.flits?.let { l -> if (t != null && l.none { it.id == t.id }) listOf(t) + l else l }
-        route = route.copy(verkeer = n.verkeer, vertraging = n.verkeer.sumOf { it.vertraging }, flits = f ?: route.flits, lichten = n.lichten ?: route.lichten); reken() }
+        route = route.copy(verkeer = n.verkeer, vertraging = n.verkeer.sumOf { it.vertraging }, flits = f ?: route.flits, lichten = n.lichten ?: route.lichten, borden = n.borden ?: route.borden); reken() }
     private fun meet(d: Double, tijd: Long) { val t = traject; if (t != null) meting.bij(t.id, d, tijd) else if (op > 0) meting.weg() }
     /** Wat van gebruikers komt en nu achter je ligt. */
     private fun langs(oud: Double) { val k = keuzes(); if (!k.bevestig) return
@@ -204,6 +206,7 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
         val i = max(0, spoor.index(op) - 1); val l = route.limiet.lastOrNull { it.first <= i }?.second ?: 0
         // een matrixbord van de laatste 1500 meter gaat voor het vaste bord
         limiet = if (modus != "auto") null else route.verkeer.lastOrNull { it.limiet != null && it.op <= op && op - it.op < 1500 }?.limiet ?: l.takeIf { it > 0 }
+        bord = if (modus == "auto") route.bord(op, keuzes()) else null
         straks = komend.firstOrNull { it.soort != "snelheid" && it.op - op < 5000 }
         val f = flitsen(); traject = f.firstOrNull { it.soort == "traject" && op >= it.op && op < it.op + it.lengte }; flits = f.filter { x -> x.op > op && x.op - op <= 600 && !(x.soort == "traject" && f.any { it.soort == "traject" && it.id != x.id && it.op < x.op && x.op - it.op - it.lengte < 100 }) }.minByOrNull { it.op }       // trajecten die op elkaar aansluiten melden we één keer
         er = if (modus == "lopen") restMeters < 20 else if (modus == "fiets") restMeters < 25 else restMeters < 35 || stap == route.stappen.size - 1 && restMeters < 60 && kmu < 12
@@ -223,6 +226,8 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
             waarschuwen += letOpZin(x, d); break
         }
         flits?.let { if (gezegd.add("f" + it.id)) waarschuwen += flitsZin(it, it.op - op) }
+        // een waarschuwing op een bord zeggen we één keer, op tijd om nog te kunnen kiezen
+        bord?.let { b -> val d = b.op - op; if (keuzes().bordStem && d > 150 && d < max(900.0, kmu * 15)) bordZin(b, d)?.let { if (gezegd.add("b" + b.id + b.zin)) waarschuwen += it } }
     }
     companion object { val LET_OP = setOf("file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "hulpdienst"); private val STANDAARD = NaviKeuzes(); private val PUNTEN = setOf("aankomst", "stop") }
 }

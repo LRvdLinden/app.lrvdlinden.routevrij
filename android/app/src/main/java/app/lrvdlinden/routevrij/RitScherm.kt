@@ -125,7 +125,9 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
         // op een liggende telefoon past er onder de rijstroken niets meer
         val na = g.daarna; val hoog = LocalConfiguration.current.screenHeightDp; val vol = hoog < 480 && !rit.zoekt && (kruis != null || g.huidig.stroken != null && g.totStap < 2500)
         g.traject?.let { TrajectBalk(it, g.gemiddeld, (g.op - it.op) / maxOf(1, it.lengte)) }
+        val b = g.bord?.takeIf { f == null && kruis == null && !vol && !rit.zoekt && hoog >= 480 }; if (b != null) BordKaart(b, b.op - g.op, g.route.rij(b, g.spoor))
         if (f != null) FlitsKaart(f, f.op - g.op)
+        else if (b != null && hoog < 760) {}
         else if (vol || (g.traject != null || rit.bevestig != null) && hoog < 680) {}      // past er niet meer bij
         else if (na != null && g.totStap < 600 && g.huidig.m < 400 && na.soort != "aankomst") Hap { Text(tr("Daarna"), color = K.grijs, fontWeight = FontWeight.SemiBold, fontSize = 15.sp); StapPijl(na, Modifier.size(24.dp), K.tekst, K.accent); Text(na.kop, fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 1) }
         else if (x != null && kruis == null) Hap { Image(painterResource(beeldVan(x.soort)), null, Modifier.size(30.dp)); Text(if (x.op > g.op && x.soort != "hulpdienst") tr("%1, over %2", NaviTekst.melding(x), NaviTekst.afstand(x.op - g.op)) else NaviTekst.melding(x), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, maxLines = 2) }
@@ -145,6 +147,7 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (t != null) TrajectBalk(t, m.gemiddeld, 0.0)
         if (f != null) FlitsKaart(f.first, f.second)
+        m.bord?.let { (b, d) -> if (f == null) BordKaart(b, d) }
         if (x != null) Row(Modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(24.dp)).background(K.vlak, RoundedCornerShape(24.dp)).semantics(mergeDescendants = true) {}.padding(12.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Image(painterResource(beeldVan(x.first.soort)), null, Modifier.size(50.dp)); Column { Groot(NaviTekst.afstand(x.second), maat = 26); Text(NaviTekst.melding(x.first), fontWeight = FontWeight.SemiBold) } } } }
 @Composable private fun MenuInhoud(rit: Rit, kies: (String) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Groot(tr("Jouw rit"), maat = 28)
     Vlak(ruimte = 6.dp) {
@@ -154,6 +157,7 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
             if (rit.modus == "auto") Regel(Icons.Outlined.LocalParking, tr("Parkeergarages"), tr("Bij je bestemming, met vrije plekken")) { kies("garages") } }
         Regel(if (rit.stil) Icons.AutoMirrored.Outlined.VolumeUp else Icons.AutoMirrored.Outlined.VolumeOff, if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem(); kies("") }
         if (rit.fase == Fase.RIJDEN) Regel(Icons.Outlined.Map, tr("Hele route")) { rit.overzicht = true; kies("") }
+        Regel(Icons.Outlined.Signpost, tr("Waar ben ik?"), tr("Het hectometerpaaltje bij je, voor pech of nood")) { kies(""); rit.waar = true }
         Regel(Icons.Outlined.Settings, tr("Instellingen voor navigatie")) { kies("instellingen") } } }
 
 @Composable private fun Hap(inhoud: @Composable RowScope.() -> Unit) = Row(Modifier.shadow(8.dp, RoundedCornerShape(22.dp)).background(K.vlak, RoundedCornerShape(22.dp)).padding(start = 8.dp, end = 14.dp, top = 6.dp, bottom = 6.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically, content = inhoud)
@@ -203,9 +207,12 @@ fun DrawScopeStap(s: NaviStap, c: androidx.compose.ui.graphics.drawscope.DrawSco
 @Composable private fun RijKnoppen(rit: Rit, los: Boolean, laag: Boolean, melden: () -> Unit, terug: () -> Unit) {
     val g = rit.v; val m = rit.mee; if (g == null && m == null) return; rit.tik; val l = g?.limiet?.takeIf { it < 999 }; val kmu = g?.kmu ?: m!!.kmu; val hard = l != null && rit.navi.keuzes.teHard && kmu > l + 5
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.Bottom) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (rit.navi.keuzes.palen && !rit.gepauzeerd && LocalConfiguration.current.screenHeightDp >= 480) rit.hecto?.let { PaalKnop(it) { rit.waar = true } }
         if (rit.modus == "auto" && !rit.gepauzeerd) Row(Modifier.shadow(10.dp, CircleShape).background(if (hard) K.bezetVlak else K.vlak, CircleShape).padding(5.dp).semantics(mergeDescendants = true) { if (hard) stateDescription = tr("Je rijdt te hard") }, verticalAlignment = Alignment.CenterVertically) {
             if (l != null) Limiet(l, 54)
             Column(Modifier.padding(start = if (l != null) 10.dp else 16.dp, end = 14.dp, top = 4.dp, bottom = 4.dp)) { Groot("${Math.round(kmu)}", maat = 24, kleur = if (hard) K.bezetTekst else K.tekst); Text(tr("km/u"), color = if (hard) K.bezetKlein else K.grijs, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold) }
+        }
         }
         Spacer(Modifier.weight(1f))
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -292,6 +299,7 @@ private fun onderschrift(r: NaviRoute, eerste: Boolean, modus: String): String =
 
 /** Nederlandse adressen uit PDOK, de rest van de wereld uit OpenStreetMap via onze server. */
 suspend fun zoekOveral(q: String, bij: Punt? = null): List<Adres> = kotlinx.coroutines.coroutineScope {
+    if (Palen.vraag(q) != null) Palen.zoek(q).let { if (it.isNotEmpty()) return@coroutineScope it.map { p -> p.adres() } }
     val nl = async { runCatching { Net.zoek(q) }.getOrDefault(emptyList()) }
     val wereld = async { runCatching { Net.wereld(q, bij) }.getOrDefault(emptyList()) }
     val a = nl.await(); val b = wereld.await().filter { it.land != "NL" || a.isEmpty() }.map { Adres(it.naam, it.lat, it.lon) }

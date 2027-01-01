@@ -135,6 +135,7 @@ class MainActivity : ComponentActivity() {
 @Composable fun BoxScope.NaviLagen(staat: Staat) { val rit = staat.rit; val navi = staat.navi
     if (staat.naviPagina) NaviPagina(staat) { staat.naviPagina = false }
     if (staat.naviZoek) NaviZoek(staat) { staat.naviZoek = false }
+    if (rit.waar) Blad({ rit.waar = false }) { WaarBenIk(staat) }
     staat.eigen?.let { w -> EigenPlekBlad(staat, w) { staat.eigen = null } }
     if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud(rit.meldKeuzes) { staat.meldt = false; rit.meld(it) } }
     if (!rit.bezig || staat.naviPagina) rit.bericht?.let { Bericht(it, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp, 0.dp, 20.dp, 24.dp)) }

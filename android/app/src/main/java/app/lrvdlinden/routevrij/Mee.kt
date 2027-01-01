@@ -12,11 +12,13 @@ class Mee(private val meting: TrajectMeting = TrajectMeting(), private val keuze
     var bekend = false; private set
     private var gehaald = 0L
     fun mislukt(nu: Long = System.currentTimeMillis()) { if (nu - gehaald > 300_000) bekend = false }
-    val regel get() = if (!rond.inNl && !rond.vers) tr("Hier hebben we geen live verkeer") else if (straks != null || flits != null) tr("Let op je weg") else if (!bekend) tr("Verkeer ophalen") else tr("Niets bijzonders op je weg")
+    val regel get() = if (!rond.inNl && !rond.vers) tr("Hier hebben we geen live verkeer") else if (straks != null || flits != null || bord?.first?.letOp == true) tr("Let op je weg") else if (!bekend) tr("Verkeer ophalen") else tr("Niets bijzonders op je weg")
     /** Het eerste dat eraan komt, met de afstand in meters (hemelsbreed). */
     var straks: Pair<NaviMelding, Double>? = null; private set
     var flits: Pair<NaviFlits, Double>? = null; private set
     var traject: NaviFlits? = null; private set
+    /** Het tekstbord voor je, met de afstand (hemelsbreed). */
+    var bord: Pair<NaviBord, Double>? = null; private set
     val gemiddeld: Double? get() = if (traject == null) null else meting.gemiddeld
     val waarschuwen = ArrayList<String>(); val voorbij = ArrayList<Vraag>()
     private val gezegd = HashSet<String>(); private val dichtbij = HashMap<String, Vraag>(); private var sporen: Map<String, Spoor> = emptyMap(); private var op = 0.0; private var vervolg: Set<String> = emptySet()
@@ -35,6 +37,9 @@ class Mee(private val meting: TrajectMeting = TrajectMeting(), private val keuze
         flits = if (!rijdt) null else flitsen.filter { it.id != traject?.id && it.id !in vervolg }.mapNotNull { x -> val b = sporen[x.id]?.punten?.first(); voor(p, b?.lat ?: x.lat ?: return@mapNotNull null, b?.lon ?: x.lon ?: return@mapNotNull null, x.koers, 600.0)?.let { x to it } }.minByOrNull { it.second }
         straks?.let { (x, d) -> if (x.soort in Voortgang.LET_OP && gezegd.add("v" + x.id)) waarschuwen += letOpZin(x, d) }
         flits?.let { (x, d) -> if (gezegd.add("f" + x.id)) waarschuwen += flitsZin(x, d) }
+        // tekstborden staan langs de weg: vooruit in een kegel en voor jouw rijrichting
+        bord = if (!rijdt) null else rond.borden.filter { keuzes().toont(it) }.map { it to meters(lat, lon, it.lat, it.lon) }.filter { (b, d) -> d < (if (b.letOp) 1500 else 900) && hoek(koersVan(p, Punt(b.lat, b.lon)), koers) < (if (d < 300) 45 else 15) && (b.koers == null || hoek(b.koers.toDouble(), koers) < 50) }.minByOrNull { it.second }
+        bord?.let { (b, d) -> if (keuzes().bordStem && d > 150 && d < max(900.0, kmu * 15)) bordZin(b, d)?.let { if (gezegd.add("b" + b.id + b.zin)) waarschuwen += it } }
         if (keuzes().bevestig) langs(p, rijdt)
     }
     private fun langs(p: Punt, rijdt: Boolean) {

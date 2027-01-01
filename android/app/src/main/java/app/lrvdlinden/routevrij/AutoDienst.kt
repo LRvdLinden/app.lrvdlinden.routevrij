@@ -121,9 +121,9 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
     private fun toast(t: String) { runCatching { CarToast.makeText(carContext, t, CarToast.LENGTH_LONG).show() } }
     private fun weg(id: String) { if (niveau >= 5) runCatching { carContext.getCarService(AppManager::class.java).dismissAlert(id.hashCode()) } }
     /** Een waarschuwing over de kaart; op oudere autoschermen (voor niveau 5) een kort bericht. */
-    private fun alarm(id: String, kop: String, tekst: String?, beeld: Int, ms: Long, vararg knoppen: Pair<String, () -> Unit>) {
+    private fun alarm(id: String, kop: String, tekst: String?, beeld: Int, ms: Long, vararg knoppen: Pair<String, () -> Unit>, icoon: CarIcon? = null) {
         if (niveau < 5) { toast(kop); return }
-        val a = Alert.Builder(id.hashCode(), CarText.create(kop), ms).setIcon(plaatje(carContext, beeld)).apply { tekst?.let { setSubtitle(CarText.create(it)) }; knoppen.take(2).forEachIndexed { i, (t, f) -> addAction(Action.Builder().setTitle(t).apply { if (i == 0) setFlags(Action.FLAG_PRIMARY) }.setOnClickListener { f() }.build()) } }.build()
+        val a = Alert.Builder(id.hashCode(), CarText.create(kop), ms).setIcon(icoon ?: plaatje(carContext, beeld)).apply { tekst?.let { setSubtitle(CarText.create(it)) }; knoppen.take(2).forEachIndexed { i, (t, f) -> addAction(Action.Builder().setTitle(t).apply { if (i == 0) setFlags(Action.FLAG_PRIMARY) }.setOnClickListener { f() }.build()) } }.build()
         runCatching { carContext.getCarService(AppManager::class.java).showAlert(a) } }
     /** Alles wat de stem ook zegt, één keer als waarschuwing in beeld; een traject nog eens als je gemiddelde te hoog wordt. */
     private fun waarschuw() {
@@ -131,6 +131,8 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
         val f = g?.flits?.let { it to it.op - g.op } ?: m?.flits; val x = g?.straks?.let { it to it.op - g.op } ?: m?.straks; val t = g?.traject ?: m?.traject; val gem = (g?.gemiddeld ?: m?.gemiddeld)?.let { Math.round(it) }
         if (f != null && getoond.add("f" + f.first.id)) alarm("flits", tr("%1 over %2", NaviTekst.flits(f.first.soort), NaviTekst.afstand(f.second)), f.first.limiet.takeIf { it > 0 }?.let { tr("Maximumsnelheid %1", it) }, beeldVan(f.first.soort), 10_000)
         else if (x != null && x.first.soort in Voortgang.LET_OP && x.second < maxOf(600.0, kmu * 15) && getoond.add("v" + x.first.id)) alarm("verkeer", NaviTekst.melding(x.first), tr("Over %1", NaviTekst.afstand(maxOf(0.0, x.second))), beeldVan(x.first.soort), 10_000)
+        else { val b = g?.bord?.let { it to it.op - g.op } ?: m?.bord      // een tekstbord: alleen als het belangrijk is
+            if (b != null && b.first.letOp && b.second > 0 && b.second < 1200 && getoond.add("b" + b.first.id + b.first.zin)) alarm("bord", b.first.kort, tr("Bord over %1", NaviTekst.afstand(b.second)), R.drawable.verkeer_werk, 10_000) }
         if (t == null) teHard = null else if (gem != null && getoond.add("t" + t.id)) alarm("traject", tr("Trajectcontrole, gemiddeld %1", gem), if (t.limiet > 0) tr("Maximumsnelheid %1", t.limiet) else null, R.drawable.verkeer_traject, 10_000)
         else if (gem != null && t.limiet > 0 && gem > t.limiet) { if (teHard != t.id) { teHard = t.id; alarm("traject", tr("Je gemiddelde is %1", gem), tr("De maximumsnelheid is %1", t.limiet), R.drawable.verkeer_traject, 10_000) } } else teHard = null
     }

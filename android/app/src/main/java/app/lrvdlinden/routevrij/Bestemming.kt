@@ -45,14 +45,14 @@ val MODI: List<Triple<String, String, ImageVector>> get() = listOf(Triple("auto"
 
 /** Zoekveld met resultaten; zolang je niets typt staat `leeg` eronder. */
 @Composable fun AdresVeld(hint: String, focus: Boolean, leeg: @Composable ColumnScope.() -> Unit, kies: (Adres) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-    var q by remember { mutableStateOf("") }; var l by remember { mutableStateOf<List<Adres>?>(null) }; val c = LocalContext.current; val f = remember { androidx.compose.ui.focus.FocusRequester() }
-    LaunchedEffect(q) { if (q.length < 3) l = null else { delay(400); l = zoekOveral(q, app(c).staat.hier?.let { Punt(it.first, it.second) }) } }
+    var q by remember { mutableStateOf("") }; var l by remember { mutableStateOf<List<Adres>?>(null) }; var palen by remember { mutableStateOf<List<HectoPaal>>(emptyList()) }; val c = LocalContext.current; val f = remember { androidx.compose.ui.focus.FocusRequester() }
+    LaunchedEffect(q) { palen = if (Palen.vraag(q) == null) emptyList() else { Palen.wacht(c); Palen.zoek(q) }; if (q.length < 3 || palen.isNotEmpty()) l = null else { delay(400); l = zoekOveral(q, app(c).staat.hier?.let { Punt(it.first, it.second) }) } }
     // onderweg geen tekst laten typen
     val rit = app(c).staat.rit; rit.tik; if (rijdtNu(rit)) { Klein(tr("Zoeken kan als je stilstaat.")); leeg(); return@Column }
     LaunchedEffect(Unit) { if (focus) runCatching { f.requestFocus() } }
     OutlinedTextField(q, { q = it }, Modifier.fillMaxWidth().focusRequester(f), placeholder = { Text(hint) }, singleLine = true, shape = RoundedCornerShape(16.dp), colors = velden(), leadingIcon = { Icon(Icons.Outlined.Search, null) },
         trailingIcon = if (q.isEmpty()) null else ({ IconButton({ q = "" }) { Icon(Icons.Outlined.Close, tr("Wis de zoekopdracht"), tint = K.grijs) } }))
-    val x = l; if (x == null) leeg() else if (x.isEmpty()) Klein(tr("Niets gevonden. Probeer straat, plaats en land.")) else Vlak(ruimte = 6.dp) { x.forEach { a -> Regel(Icons.Outlined.Place, a.naam) { kies(a) } } }
+    val x = l; if (palen.isNotEmpty()) Vlak(ruimte = 6.dp) { palen.forEach { p -> PaalRegel(p) { kies(p.adres()) } } } else if (x == null) leeg() else if (x.isEmpty()) Klein(tr("Niets gevonden. Probeer straat, plaats en land.")) else Vlak(ruimte = 6.dp) { x.forEach { a -> Regel(Icons.Outlined.Place, a.naam) { kies(a) } } }
 }
 /** Navigeren naar een willekeurig adres, ook buiten Nederland. */
 @Composable fun NaviZoek(staat: Staat, weg: () -> Unit) = Blad(weg) { BestemmingInhoud(staat, true, { weg(); staat.naviPagina = true }) { f -> weg(); f() } }
@@ -66,10 +66,11 @@ val MODI: List<Triple<String, String, ImageVector>> get() = listOf(Triple("auto"
         Column(Modifier.weight(1f).fillMaxHeight().heightIn(min = 92.dp).clip(RoundedCornerShape(24.dp)).background(if (p != null) (if (K.donker) Limoen else Paars) else K.vlak).clickable(role = Role.Button) { if (p != null) naar(p) else staat.eigen = t }.padding(16.dp, 14.dp), Arrangement.spacedBy(8.dp)) {
             Icon(i, null, Modifier.size(28.dp), if (p != null) k else K.accent); Text(if (p != null) tr(t) else if (t == Staat.THUIS) tr("Thuis instellen") else tr("Werk instellen"), color = k, fontWeight = FontWeight.Bold, fontSize = 18.sp) } } }
     ModusKeuze(modus) { modus = it }
-    AdresVeld(tr("Adres, plaats of locatie"), focus && !vol, {
+    AdresVeld(tr("Adres, plaats of hectometerpaal"), focus && !vol, {
         navi.auto?.let { a -> Vlak(ruimte = 6.dp) { Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.weight(1f)) { Regel(Icons.AutoMirrored.Outlined.DirectionsWalk, tr("Loop terug naar je auto"), staat.hier?.let { h -> tr("%1, geparkeerd om %2", NaviTekst.afstand(meters(h.first, h.second, a.lat, a.lon)), klokTijd(a.at)) } ?: tr("Geparkeerd om %1", klokTijd(a.at))) { ga { rit.loopNaarAuto() } } }
             IconButton({ navi.parkeer(null) }) { Icon(Icons.Outlined.Close, tr("Vergeet de parkeerplek"), tint = K.grijs) } } } }
-        Vlak(ruimte = 6.dp) { Regel(Icons.Outlined.Explore, tr("Meerijden"), tr("Zonder route, wel met waarschuwingen op je weg")) { ga { rit.meerijden() } } }
+        Vlak(ruimte = 6.dp) { Regel(Icons.Outlined.Explore, tr("Meerijden"), tr("Zonder route, wel met waarschuwingen op je weg")) { ga { rit.meerijden() } }
+            Regel(Icons.Outlined.Signpost, tr("Waar ben ik?"), tr("Het hectometerpaaltje bij je, voor pech of nood")) { rit.waar = true } }
         if (navi.routes.isNotEmpty()) { Groot(tr("Opgeslagen routes"), maat = 20); Vlak(ruimte = 6.dp) { navi.routes.forEach { r -> Regel(Icons.Outlined.Route, r.naam, routeOnder(r)) { ga { rit.begin(r.doel, r.tussen, r.modus) } } } } }
         if (navi.favorieten.isNotEmpty()) { Groot(tr("Favorieten"), maat = 20); Vlak(ruimte = 6.dp) { navi.favorieten.forEach { Bestemd(navi, it) { naar(it) } } } }
         val r = navi.recent.filterNot(navi::isFavoriet); if (r.isNotEmpty()) { Groot(tr("Recent"), maat = 20); Vlak(ruimte = 6.dp) { r.take(6).forEach { Bestemd(navi, it) { naar(it) } } } }

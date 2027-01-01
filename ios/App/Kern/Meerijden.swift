@@ -113,9 +113,14 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
             }
         }
         // tekstborden staan langs de weg: vooruit in een kegel en voor jouw rijrichting
-        tekstbord = borden.map { ($0, Spoor.meters(plek, .init(latitude: $0.lat, longitude: $0.lon))) }.filter { b, d in
-            i.borden.toont(b) && d < (b.letOp ? 1500 : 900) && Spoor.hoek(Spoor.koers(plek, .init(latitude: b.lat, longitude: b.lon)), koers) < (d < 300 ? 45 : 15) && (b.koers.map { Spoor.hoek(Double($0), koers) < 50 } ?? true)
-        }.min { $0.1 < $1.1 }.map { var b = $0.0; b.op = Int($0.1); return b }
+        var dichtst = Double.infinity, bord: NaviBord?
+        for b in borden where i.borden.toont(b) {
+            let p = CLLocationCoordinate2D(latitude: b.lat, longitude: b.lon), d = Spoor.meters(plek, p); if d >= (b.letOp ? 1500 : 900) || d >= dichtst { continue }
+            if Spoor.hoek(Spoor.koers(plek, p), koers) >= (d < 300 ? 45 : 15) { continue }
+            if let k = b.koers, Spoor.hoek(Double(k), koers) >= 50 { continue }
+            dichtst = d; var x = b; x.op = Int(d); bord = x
+        }
+        tekstbord = bord
         if i.bordStem, snelheid > 10, let b = tekstbord, b.op > 150, Double(b.op) < max(900, snelheid * 15), let z = NaviTekst.bord(b, over: Double(b.op)), gezegd.insert("b" + b.id + (b.zin ?? "")).inserted { Stem.shared.zeg(z, waarschuwing: true) }
         hecto = Palen.shared.bij(plek, koers: snelheid > 10 ? koers : nil)
         // net voorbij: is het er nog?
