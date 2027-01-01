@@ -18,9 +18,13 @@ en schrijft dat je het daarna bij elke app mag aanzetten die er echt bij past. R
 3. Lees de voorwaarden (CarPlay Entitlement Addendum), ga akkoord en verstuur.
 4. Bewaar de bevestigingsmail met het zaaknummer. Staan je teksten daar leeg in? Een andere ontwikkelaar meldde dat in oktober 2026. Stuur ze dan als antwoord op die mail.
 
-Het formulier zelf is zonder inloggen niet te bekijken. De namen van de velden kunnen dus iets anders zijn. Een vaste wachttijd noemt Apple niet.
+Het formulier heeft vijf velden, gelijk aan dat van de goedgekeurde aanvraag voor Laadvrij (30 op 31 december 2026): **App type**, **Tell us about your app**, **What specific CarPlay features do you plan to implement?**, **App Store URL (optional)** en **Screenshots**. Een vaste wachttijd noemt Apple niet.
 
-### Losse gegevens
+- App type: **Navigation (turn-by-turn directions)**
+- App Store URL: leeg laten zolang de app niet live is
+- Screenshots: de drie beelden uit `Routevrij/CarPlay/` in LRvdLinden/app.lrvdlinden.app-content
+
+### Losse gegevens, alleen als Apple erom vraagt
 
 | Veld | Invullen | Uitleg |
 |---|---|---|
@@ -39,7 +43,7 @@ Het formulier zelf is zonder inloggen niet te bekijken. De namen van de velden k
 Wat de app is, in gewone woorden.
 
 ```
-Routevrij is a free turn-by-turn navigation app for iPhone, iPad and Apple Watch. It guides drivers in the Netherlands, Belgium and Germany with spoken directions, lane guidance and live traffic, in Dutch, German, French and English.
+Routevrij (app.lrvdlinden.routevrij, team EU3UY476T6) is a free turn-by-turn navigation app for iPhone, iPad and Apple Watch. It guides drivers in the Netherlands, Belgium and Germany with spoken directions, lane guidance and live traffic, in Dutch, German, French and English.
 
 Navigation is the app's only purpose. The driver picks a destination, compares up to three routes and is guided there. Routevrij warns about traffic jams, accidents and hazards on the road and suggests another route when that saves time. Live traffic covers the Netherlands, Flanders and motorways in Germany.
 
@@ -48,7 +52,7 @@ Privacy is what sets the app apart. There are no accounts, no ads, no analytics 
 Our team (EU3UY476T6) received the CarPlay navigation entitlement on December 31, 2026 for our app Laadvrij (app.lrvdlinden.laadvrij). Routevrij is a separate app for all drivers, with the same navigation engine and CarPlay interface.
 ```
 
-### CarPlay features
+### What specific CarPlay features do you plan to implement?
 
 Wat de bestuurder op het autoscherm kan doen. Dit komt rechtstreeks uit de code.
 
