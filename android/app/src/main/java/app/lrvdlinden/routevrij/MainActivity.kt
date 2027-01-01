@@ -185,7 +185,8 @@ private fun gebouwen(s: org.maplibre.android.maps.Style) { val id = s.sources.fi
     val v = remember(donker) { val h = staat.hier; org.maplibre.android.MapLibre.getInstance(c.applicationContext); Luchtfoto.voorbereid()
         org.maplibre.android.maps.MapView(c, org.maplibre.android.maps.MapLibreMapOptions.createFromAttributes(c).textureMode(true).logoEnabled(false).compassEnabled(false).camera(org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(h?.first ?: 51.6, h?.second ?: 5.6)).zoom(if (h == null) 6.3 else 14.5).build())).apply { onCreate(null); onStart(); onResume()
             getMapAsync { k -> k.uiSettings.attributionGravity = android.view.Gravity.BOTTOM or android.view.Gravity.START; kaart = k
-                k.addOnCameraIdleListener { val p = k.cameraPosition; p.target?.let { staat.midden = it.latitude to it.longitude }; staat.schuin = p.tilt > 20 } } } }
+                var gebaar = false; k.addOnCameraMoveStartedListener { gebaar = it == org.maplibre.android.maps.MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE }
+                k.addOnCameraIdleListener { val p = k.cameraPosition; p.target?.let { staat.midden = it.latitude to it.longitude }; if (gebaar) staat.schuin = p.tilt > 20 } } } }
     LaunchedEffect(kaart, staat.satelliet) { val k = kaart ?: return@LaunchedEffect; stijl = null
         k.setStyle(if (donker && !staat.satelliet) "https://tiles.openfreemap.org/styles/dark" else "https://tiles.openfreemap.org/styles/liberty") { s -> s.addSource(org.maplibre.android.style.sources.GeoJsonSource("ik")); s.addImage("ik", RitBeeld.icoon("stip", (44 * dpi).toInt()))
             if (staat.satelliet) Luchtfoto.leg(s) else if (donker) gebouwen(s)
@@ -195,5 +196,5 @@ private fun gebouwen(s: org.maplibre.android.maps.Style) { val id = s.sources.fi
         if (staat.schuin != p.tilt > 20) k.animateCamera(org.maplibre.android.camera.CameraUpdateFactory.newCameraPosition(org.maplibre.android.camera.CameraPosition.Builder(p).tilt(if (staat.schuin) 60.0 else 0.0).bearing(0.0).build()), 800) }
     DisposableEffect(v) { onDispose { v.onPause(); v.onStop(); v.onDestroy() } }
     LaunchedEffect(stijl, staat.hier) { val h = staat.hier; if (h != null) stijl?.getSourceAs<org.maplibre.android.style.sources.GeoJsonSource>("ik")?.setGeoJson(org.maplibre.geojson.Point.fromLngLat(h.second, h.first)) }
-    LaunchedEffect(kaart, staat.naarMij) { val h = staat.hier; if (h != null && staat.naarMij > 0) kaart?.animateCamera(org.maplibre.android.camera.CameraUpdateFactory.newCameraPosition(org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(h.first, h.second)).zoom(15.0).padding(0.0, 0.0, 0.0, staat.paneelHoog.toDouble()).build()), 700) }
+    LaunchedEffect(kaart, staat.naarMij) { val h = staat.hier; if (h != null && staat.naarMij > 0) kaart?.animateCamera(org.maplibre.android.camera.CameraUpdateFactory.newCameraPosition(org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(h.first, h.second)).zoom(15.0).tilt(if (staat.schuin) 60.0 else 0.0).padding(0.0, 0.0, 0.0, staat.paneelHoog.toDouble()).build()), 700) }
     androidx.compose.ui.viewinterop.AndroidView({ v }, m) }

@@ -90,7 +90,7 @@ import java.time.Year
         Box(Modifier.size(64.dp).clip(RoundedCornerShape(15.dp)).background(Paars)) { Image(androidx.compose.ui.res.painterResource(R.drawable.ic_voor), null, Modifier.fillMaxSize().scale96()) }
         Spacer(Modifier.height(5.dp)); Klein(tr("Versie: %1 (%2)", BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)); Klein("© ${Year.now().value} Routevrij")
     }
-    if (nieuw) AlertDialog({ nieuw = false }, { TextButton({ nieuw = false }) { Text(tr("Sluiten")) } }, title = { Groot(tr("Wat is nieuw"), maat = 26) }, containerColor = K.vlak, text = { Text(tr("Nieuw op de kaart: satellietbeeld, kaart in 3D en een knop om te navigeren. Verder alles van de eerste versie: navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt."), Modifier.verticalScroll(rememberScrollState())) })
+    if (nieuw) AlertDialog({ nieuw = false }, { TextButton({ nieuw = false }) { Text(tr("Sluiten")) } }, title = { Groot(tr("Wat is nieuw"), maat = 26) }, containerColor = K.vlak, text = { Text(tr("Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, op een kaart in 3D of met satellietbeeld. Zonder account en zonder dat iemand je volgt."), Modifier.verticalScroll(rememberScrollState())) })
 } }
 /** De site is Nederlands op de hoofdmap en heeft een map per andere taal. */
 fun webTaal() = if (Taal.code == "nl") "" else Taal.code + "/"

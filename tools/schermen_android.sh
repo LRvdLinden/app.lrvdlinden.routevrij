@@ -2,13 +2,13 @@
 # Hoort bij .github/workflows/schermen-android.yml
 P=app.lrvdlinden.routevrij; mkdir -p uit; adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
 adb logcat -c
-neem() { adb shell am force-stop $P; adb shell am start -n $P/.DemoRitActivity --es scherm navi "${@:2}" > /dev/null; sleep "${WACHT:-22}"; adb exec-out screencap -p > "uit/$1.png"; adb shell pidof $P > /dev/null || echo "$1: app gestopt" | tee -a uit/verslag.txt; }
+neem() { adb shell am force-stop $P; adb shell am start -n $P/.DemoRitActivity --es scherm navi --es taal nl "${@:2}" > /dev/null; sleep "${WACHT:-22}"; adb exec-out screencap -p > "uit/$1.png"; adb shell pidof $P > /dev/null || echo "$1: app gestopt" | tee -a uit/verslag.txt; }
 WACHT=40 neem navi
 neem begin --es begin 52.2136,5.9636; neem begin-3d --es begin 52.2136,5.9636 --ez schuin true; neem begin-3d-donker --es begin 52.2136,5.9636 --ez schuin true --ez donker true
 neem begin-foto --es begin 52.2136,5.9636 --ez satelliet true; neem begin-foto-3d --es begin 52.2136,5.9636 --ez satelliet true --ez schuin true --ez donker true
 neem foto-gent --es begin 51.054,3.725 --ez satelliet true; neem foto-keulen --es begin 50.94,6.96 --ez satelliet true --es taal de; neem foto-grens --es begin 51.83,6.10 --ez satelliet true
 # de knoppen zelf: satelliet, 3D en weer terug
-adb shell am force-stop $P; adb shell am start -n $P/.DemoRitActivity --es begin 52.2136,5.9636 > /dev/null; sleep 20
+adb shell am force-stop $P; adb shell am start -n $P/.DemoRitActivity --es begin 52.2136,5.9636 --es taal nl > /dev/null; sleep 20
 B=$(adb shell wm size | grep -oE '[0-9]+x[0-9]+' | tail -1 | cut -dx -f1); adb shell uiautomator dump /sdcard/u.xml > /dev/null; adb shell cat /sdcard/u.xml > uit/u.xml
 tik() { python3 - "$1" <<'P'
 import re,subprocess,sys

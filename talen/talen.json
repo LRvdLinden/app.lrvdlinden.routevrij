@@ -2799,9 +2799,9 @@
 "fr": "Seulement si vous l'activez. PDOK et Digitaal Vlaanderen voient alors votre adresse IP et la zone affichée. Digitaal Vlaanderen conserve cela 90 jours au maximum.",
 "en": "Only if you turn it on. PDOK and Digitaal Vlaanderen then see your IP address and which part of the map you view. Digitaal Vlaanderen keeps that for up to 90 days."
 },
-"Nieuw op de kaart: satellietbeeld, kaart in 3D en een knop om te navigeren. Verder alles van de eerste versie: navigeren met stem, rijstroken en live verkeer, zonder account en zonder dat iemand je volgt.": {
-"de": "Neu auf der Karte: Satellitenbild, Karte in 3D und ein Knopf zum Navigieren. Dazu alles aus der ersten Version: Navigieren mit Stimme, Fahrstreifen und Live-Verkehr, ohne Konto und ohne dass dir jemand folgt.",
-"fr": "Nouveau sur la carte : vue satellite, carte en 3D et un bouton pour naviguer. Et tout ce qu'offrait la première version : navigation avec voix, voies et trafic en direct, sans compte et sans que personne ne vous suive.",
-"en": "New on the map: satellite view, a 3D map and a button to navigate. Plus everything from the first version: navigation with voice, lanes and live traffic, without an account and without anyone following you."
+"Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, op een kaart in 3D of met satellietbeeld. Zonder account en zonder dat iemand je volgt.": {
+"de": "Das ist die erste Version von Routevrij. Navigieren mit Stimme, Fahrstreifen und Live-Verkehr, auf einer Karte in 3D oder mit Satellitenbild. Ohne Konto und ohne dass dir jemand folgt.",
+"fr": "Voici la première version de Routevrij. Navigation avec voix, voies et trafic en direct, sur une carte en 3D ou en vue satellite. Sans compte et sans que personne ne vous suive.",
+"en": "This is the first version of Routevrij. Navigate with voice, lanes and live traffic, on a 3D map or with satellite view. Without an account and without anyone following you."
 }
 }
