@@ -12,7 +12,7 @@ on:
       notes_nl:
         description: Wat is nieuw
         required: false
-        default: "Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, op een kaart in 3D of met satellietbeeld. Zonder account en zonder dat iemand je volgt."
+        default: "Nieuw: de tekstborden boven de snelweg in beeld, het hectometerpaaltje waar je langs rijdt en het scherm Waar ben ik? voor pech of nood. Zoek ook op een paal, zoals A2 173,5. Werkt in Nederland."
   push:
     branches: [main]
     paths: ["android/**", "talen/**", ".github/workflows/android.yml"]
@@ -105,14 +105,14 @@ jobs:
         env:
           NAAM: ${{ steps.v.outputs.name }}
           CODE: ${{ steps.v.outputs.code }}
-          NIEUW: "${{ inputs.notes_nl || 'Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, op een kaart in 3D of met satellietbeeld. Zonder account en zonder dat iemand je volgt.' }}"
+          NIEUW: "${{ inputs.notes_nl || 'Nieuw: de tekstborden boven de snelweg in beeld, het hectometerpaaltje waar je langs rijdt en het scherm Waar ben ik? voor pech of nood. Zoek ook op een paal, zoals A2 173,5. Werkt in Nederland.' }}"
         run: |
           mkdir -p uit; python3 tools/bouw_site.py; cp -r website uit/web
           cp android/app/build/outputs/apk/release/app-release.apk uit/web/download/routevrij.apk
           python3 - <<'P'
           import datetime, hashlib, json, os
           p = "uit/web/download/routevrij.apk"; b = open(p, "rb").read()
-          boek = json.load(open("talen/talen.json")); eerste = "Dit is de eerste versie van Routevrij. Navigeren met stem, rijstroken en live verkeer, op een kaart in 3D of met satellietbeeld. Zonder account en zonder dat iemand je volgt."
+          boek = json.load(open("talen/talen.json")); eerste = "Nieuw: de tekstborden boven de snelweg in beeld, het hectometerpaaltje waar je langs rijdt en het scherm Waar ben ik? voor pech of nood. Zoek ook op een paal, zoals A2 173,5. Werkt in Nederland."
           NIEUW = boek[eerste]      # bij een volgende uitgave: zet de nieuwe zin in talen/talen.txt en hier
           json.dump({"versionName": os.environ["NAAM"], "versionCode": int(os.environ["CODE"]), "url": "https://routevrij.lrvdlinden.app/download/routevrij.apk",
                      "size": len(b), "sha256": hashlib.sha256(b).hexdigest(), "published": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

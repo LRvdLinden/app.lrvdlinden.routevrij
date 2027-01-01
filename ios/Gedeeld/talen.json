@@ -3028,5 +3028,10 @@
 "de": "Fahrtrichtung Nordwesten",
 "fr": "en direction du nord-ouest",
 "en": "heading north-west"
+},
+"Nieuw: de tekstborden boven de snelweg in beeld, het hectometerpaaltje waar je langs rijdt en het scherm Waar ben ik? voor pech of nood. Zoek ook op een paal, zoals A2 173,5. Werkt in Nederland.": {
+"de": "Neu: die Textanzeigen über der Autobahn, die Kilometertafel, an der du vorbeifährst, und die Seite Wo bin ich? für Panne oder Notfall. Suche auch nach einer Tafel, zum Beispiel A2 173,5. Nur in den Niederlanden.",
+"fr": "Nouveau : les panneaux à messages au-dessus de l'autoroute, la borne que vous longez et l'écran Où suis-je ? en cas de panne ou d'urgence. Cherchez aussi une borne, par exemple A2 173,5. Uniquement aux Pays-Bas.",
+"en": "New: the text signs above the motorway, the roadside sign you are passing and the Where am I? screen for a breakdown or emergency. You can also search for a sign, such as A2 173,5. Only in the Netherlands."
 }
 }
