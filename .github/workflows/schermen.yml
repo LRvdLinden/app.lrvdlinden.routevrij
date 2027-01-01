@@ -91,8 +91,8 @@ jobs:
           if [ "${{ inputs.snel }}" != true ]; then
           neem iphone-6.1 "$(type '^iPhone 1(5|6) \(')" "$I" "$APP" $B "$S"
           neem ipad-13 "$(type '^iPad Pro 13-inch')" "$I" "$APP" $B "$S"
-          neem watch "$(type '^Apple Watch Series 1[01] \(46mm\)')" "$O" "$W" $B.watchkitapp "rit ritstrook ritwaarschuwing ritrest ritlijst ritpauze riter ritstart ritoud"
-          neem watch-ultra "$(type '^Apple Watch Ultra [23]')" "$O" "$W" $B.watchkitapp "rit ritstrook ritwaarschuwing ritrest ritlijst ritpauze riter ritstart ritoud"
+          neem watch "$(type '^Apple Watch Series 1[01] \(46mm\)')" "$O" "$W" $B.watchkitapp "rit ritstrook ritwaarschuwing ritwaar ritrest ritlijst ritpauze riter ritstart ritoud"
+          neem watch-ultra "$(type '^Apple Watch Ultra [23]')" "$O" "$W" $B.watchkitapp "rit ritstrook ritwaarschuwing ritwaar ritrest ritlijst ritpauze riter ritstart ritoud"
           fi
           find ~/Library/Logs/DiagnosticReports -name "Routevrij*" -newer "$RUNNER_TEMP/rt.txt" -exec sh -c 'head -c 6000 "$1" > "uit/crash-$(basename "$1").txt"' _ {} \; 2> /dev/null
           cat "$log"; for f in uit/*/*.png; do echo "$f $(sips -g pixelWidth -g pixelHeight "$f" | awk '/pixel/{print $2}' | xargs)"; done | tee -a "$log"
