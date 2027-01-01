@@ -32,8 +32,10 @@ struct BeginScherm: View {
             }
         }
         .mapScope(kaartruimte)
+        // de eerste keer dat we weten waar je bent: naar je straat, zoals in Laadvrij
+        .onChange(of: staat.locatie.plek == nil) { _, leeg in if !leeg, !rit.bezig { naarMij() } }
         #if DEBUG
-        .task { guard let d = Demo.scherm, d.hasPrefix("begin-") else { return }; satelliet = d.contains("sat"); naarMij(); try? await Task.sleep(for: .seconds(3)); if d.contains("3d") { kantel() } }
+        .task { guard let d = Demo.scherm, d.hasPrefix("begin") else { return }; satelliet = d.contains("sat"); naarMij(); try? await Task.sleep(for: .seconds(3)); if d.contains("3d") { kantel() } }
         #endif
         .sheet(item: $instellen) { e in NavigationStack { AdresInvoer(werk: e == .werk).toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Sluit")) { instellen = nil } } } } }
     }
