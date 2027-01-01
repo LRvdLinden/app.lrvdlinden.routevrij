@@ -297,6 +297,7 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
         if (rijden) { val g = v!!; var m = 0.0; var t = System.currentTimeMillis() - (op / (kmu / 3.6) * 1000).toLong(); while (m < op) { val s = minOf(200.0, op - m); m += s; t += (s / (kmu / 3.6) * 1000).toLong(); val q = g.spoor.plek(m); g.gps(q.lat, q.lon, kmu / 3.6, null, 5.0, false, t) }; gereden = op }
         tik++; lijn++
     }
+    internal fun demoBord(l: List<NaviBord>) { val g = v ?: return; g.verkeer(NaviStand(emptyList(), verkeerIn, null, null, l)); g.plek?.let { hectoBij = null; paaltje(it, g.koers, "A1") }; tik++ }
     internal fun demoMee(m: Mee) { stop(); mee = m; fase = Fase.MEERIJDEN; tik++; lijn++ }
     internal fun demoVraag(x: Vraag, ms: Long = 8000) { bevestig = Bevestig(x, System.currentTimeMillis() + ms) }
     internal fun demoEr(a: Aankomst, h: Punt, g: List<Garage>?) { fase = Fase.ER; aankomstVan = a; garages = g; fix = Location("demo").apply { latitude = h.lat; longitude = h.lon } }

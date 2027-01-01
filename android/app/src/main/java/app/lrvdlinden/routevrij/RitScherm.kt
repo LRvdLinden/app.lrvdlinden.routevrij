@@ -125,7 +125,7 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
         // op een liggende telefoon past er onder de rijstroken niets meer
         val na = g.daarna; val hoog = LocalConfiguration.current.screenHeightDp; val vol = hoog < 480 && !rit.zoekt && (kruis != null || g.huidig.stroken != null && g.totStap < 2500)
         g.traject?.let { TrajectBalk(it, g.gemiddeld, (g.op - it.op) / maxOf(1, it.lengte)) }
-        val b = g.bord?.takeIf { f == null && kruis == null && !vol && !rit.zoekt && hoog >= 480 }; if (b != null) BordKaart(b, b.op - g.op, g.route.rij(b, g.spoor))
+        val b = g.bord?.takeIf { f == null && kruis == null && !vol && !rit.zoekt && (hoog >= 680 || g.traject == null && rit.bevestig == null) }; if (b != null) { if (hoog < 680) BordRegel(b, b.op - g.op) else BordKaart(b, b.op - g.op, g.route.rij(b, g.spoor)) }
         if (f != null) FlitsKaart(f, f.op - g.op)
         else if (b != null && hoog < 760) {}
         else if (vol || (g.traject != null || rit.bevestig != null) && hoog < 680) {}      // past er niet meer bij
@@ -147,7 +147,7 @@ fun reisDuur(rit: Rit): Int = rit.routes.getOrNull(rit.keuze)?.totaal ?: 0
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (t != null) TrajectBalk(t, m.gemiddeld, 0.0)
         if (f != null) FlitsKaart(f.first, f.second)
-        m.bord?.let { (b, d) -> if (f == null) BordKaart(b, d) }
+        m.bord?.let { (b, d) -> if (f == null) { if (LocalConfiguration.current.screenHeightDp < 680) BordRegel(b, d) else BordKaart(b, d) } }
         if (x != null) Row(Modifier.fillMaxWidth().shadow(10.dp, RoundedCornerShape(24.dp)).background(K.vlak, RoundedCornerShape(24.dp)).semantics(mergeDescendants = true) {}.padding(12.dp, 10.dp), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) { Image(painterResource(beeldVan(x.first.soort)), null, Modifier.size(50.dp)); Column { Groot(NaviTekst.afstand(x.second), maat = 26); Text(NaviTekst.melding(x.first), fontWeight = FontWeight.SemiBold) } } } }
 @Composable private fun MenuInhoud(rit: Rit, kies: (String) -> Unit) = Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { Groot(tr("Jouw rit"), maat = 28)
     Vlak(ruimte = 6.dp) {
@@ -208,7 +208,7 @@ fun DrawScopeStap(s: NaviStap, c: androidx.compose.ui.graphics.drawscope.DrawSco
     val g = rit.v; val m = rit.mee; if (g == null && m == null) return; rit.tik; val l = g?.limiet?.takeIf { it < 999 }; val kmu = g?.kmu ?: m!!.kmu; val hard = l != null && rit.navi.keuzes.teHard && kmu > l + 5
     Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp), verticalAlignment = Alignment.Bottom) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (rit.navi.keuzes.palen && !rit.gepauzeerd && LocalConfiguration.current.screenHeightDp >= 480) rit.hecto?.let { PaalKnop(it) { rit.waar = true } }
+        if (rit.navi.keuzes.palen && !rit.gepauzeerd && LocalConfiguration.current.screenHeightDp >= 680) rit.hecto?.let { PaalKnop(it) { rit.waar = true } }
         if (rit.modus == "auto" && !rit.gepauzeerd) Row(Modifier.shadow(10.dp, CircleShape).background(if (hard) K.bezetVlak else K.vlak, CircleShape).padding(5.dp).semantics(mergeDescendants = true) { if (hard) stateDescription = tr("Je rijdt te hard") }, verticalAlignment = Alignment.CenterVertically) {
             if (l != null) Limiet(l, 54)
             Column(Modifier.padding(start = if (l != null) 10.dp else 16.dp, end = 14.dp, top = 4.dp, bottom = 4.dp)) { Groot("${Math.round(kmu)}", maat = 24, kleur = if (hard) K.bezetTekst else K.tekst); Text(tr("km/u"), color = if (hard) K.bezetKlein else K.grijs, fontSize = 13.sp, lineHeight = 15.sp, fontWeight = FontWeight.SemiBold) }

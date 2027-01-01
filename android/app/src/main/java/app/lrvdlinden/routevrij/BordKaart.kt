@@ -61,6 +61,10 @@ fun bordBeeld(b: NaviBord): android.graphics.Bitmap? = b.beeld?.let { runCatchin
     if (breed) Column(m, Arrangement.spacedBy(10.dp)) { Scherm(b, beeld, Modifier.fillMaxWidth()); Uitleg(b, kop, mijn) }
     else Row(m, Arrangement.spacedBy(12.dp)) { Scherm(b, beeld, Modifier.width(142.dp)); Box(Modifier.weight(1f)) { Uitleg(b, kop, mijn) } }
 }
+/** Op een laag scherm: alleen wat erop staat. */
+@Composable fun BordRegel(b: NaviBord, over: Double) = Column(Modifier.fillMaxWidth().shadow(8.dp, RoundedCornerShape(20.dp)).background(if (b.letOp) K.bezetVlak else K.vlak, RoundedCornerShape(20.dp)).semantics(mergeDescendants = true) {}.padding(14.dp, 8.dp)) {
+    Text(if (over > 30) tr("Bord over %1", NaviTekst.afstand(over)) else tr("Bord"), color = if (b.letOp) K.bezetTekst else K.grijs, fontSize = 13.sp, lineHeight = 16.sp, fontWeight = FontWeight.SemiBold, maxLines = 1)
+    Text(if (b.zin == null && b.tijden.isNotEmpty()) b.tijden.take(3).joinToString(", ") { "${it.weg.ifEmpty { it.naar }} ${it.min?.let { m -> "$m min" } ?: "-"}" } else b.kort, color = if (b.letOp) K.bezetKlein else K.tekst, fontSize = 15.sp, lineHeight = 19.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis) }
 @Composable private fun Scherm(b: NaviBord, i: ImageBitmap?, m: Modifier) = Box(m.heightIn(max = 108.dp).background(Color.Black, RoundedCornerShape(10.dp)).padding(6.dp), Alignment.Center) {
     if (i != null) Image(i, null, Modifier.fillMaxWidth(), contentScale = ContentScale.Fit, filterQuality = FilterQuality.None)
     else Column { b.regels.forEach { Text(it, color = Color(0xFFFFDB8C), fontFamily = FontFamily.Monospace, fontWeight = FontWeight.SemiBold, fontSize = 12.sp, lineHeight = 15.sp, maxLines = 1, overflow = TextOverflow.Ellipsis) } } }
