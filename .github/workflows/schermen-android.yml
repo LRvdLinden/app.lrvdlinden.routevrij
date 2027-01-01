@@ -14,6 +14,9 @@ on:
       schermen:
         description: Welke schermen (leeg = allemaal)
         default: ""
+  push:
+    branches: [build-2]
+    paths: [".github/workflows/schermen-android.yml"]
 
 permissions:
   contents: write
