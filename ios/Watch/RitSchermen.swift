@@ -14,10 +14,11 @@ struct RitWatch: View {
                 Nu(bericht: bericht).tag(0)
                 Rest(bericht: bericht).tag(1)
                 if !bericht.hierna.isEmpty { Hierna(bericht: bericht).tag(2) }
+                if let p = bericht.paal, p.count == 4 { Waar(paal: p, gemeente: bericht.gemeente ?? "").tag(3) }
             }
             .tabViewStyle(.verticalPage)
             #if DEBUG
-            .onAppear { blad = ["ritrest": 1, "ritlijst": 2][UserDefaults.standard.string(forKey: "scherm") ?? ""] ?? 0 }
+            .onAppear { blad = ["ritrest": 1, "ritlijst": 2, "ritwaar": 3][UserDefaults.standard.string(forKey: "scherm") ?? ""] ?? 0 }
             #endif
         }
     }
@@ -87,6 +88,20 @@ private struct Nu: View {
     }
     private var voorlezen: String {
         [tr("Over %1", ritAfstand(Double(rit.meters))), bericht.kop, bericht.weg, bericht.baan ?? "", bericht.letOp?.tekst ?? "", tr("Aankomst %1", klok(bericht.aankomst))].filter { !$0.isEmpty }.joined(separator: ". ")
+    }
+}
+
+/// Het hectometerpaaltje waar je bent, om door te geven bij pech of een ongeval.
+private struct Waar: View {
+    let paal: [String], gemeente: String
+    var body: some View {
+        Vers {
+            VStack(spacing: 8) {
+                HectoBord(weg: paal[0], zijde: paal[1], getal: paal[2], letter: paal[3], maat: 1.45)
+                if !gemeente.isEmpty { Text(gemeente).font(.footnote.weight(.semibold)).lineLimit(1).minimumScaleFactor(0.7) }
+                Link(destination: URL(string: "tel:112")!) { Text(tr("Bel 112")).font(.headline).frame(maxWidth: .infinity, minHeight: 40).foregroundStyle(.white).background(Color(red: 0.76, green: 0.11, blue: 0.16), in: Capsule()) }.buttonStyle(.plain)
+            }.padding(.horizontal, 4).frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
     }
 }
 

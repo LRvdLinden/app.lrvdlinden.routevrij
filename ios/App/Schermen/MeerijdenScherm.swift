@@ -6,7 +6,7 @@ struct MeerijdenScherm: View {
     @State private var los = false
     @State private var terug = 0
     @State private var blad: Blad?
-    private enum Blad: Identifiable { case melden, bestemming, instellingen; var id: Self { self } }
+    private enum Blad: Identifiable { case melden, bestemming, instellingen, waar; var id: Self { self } }
     private let m = Meerijden.shared
     private var breed: Bool { breedte == .regular }
 
@@ -15,10 +15,14 @@ struct MeerijdenScherm: View {
             RitKaart(rand: EdgeInsets(top: 150, leading: breed ? 460 : 44, bottom: 200, trailing: 44), los: $los, terug: terug).ignoresSafeArea()
             VStack(alignment: .leading, spacing: 12) {
                 Group { if let t = m.traject { TrajectBalk(t: t, snelheid: m.snelheid) } else { kop } }.padding(.horizontal, breed ? 0 : 12)
+                if let b = m.tekstbord { BordKaart(bord: b, over: Double(b.op)).padding(.horizontal, breed ? 0 : 12) }
                 Spacer(minLength: 0)
                 BerichtBalk().frame(maxWidth: .infinity)
                 HStack(alignment: .bottom) {
-                    Snelheid(kmu: m.snelheid, limiet: nil)
+                    VStack(alignment: .leading, spacing: 8) {
+                        if NaviInstellingen.shared.palen, let p = m.hecto { PaalKnop(paal: p) { blad = .waar } }
+                        Snelheid(kmu: m.snelheid, limiet: nil)
+                    }
                     Spacer()
                     VStack(spacing: 12) {
                         RondeKnop(icoon: NaviInstellingen.shared.stil ? "speaker.slash.fill" : "speaker.wave.2.fill", uitleg: NaviInstellingen.shared.stil ? tr("Stem aan") : tr("Stem uit")) { NaviInstellingen.shared.stil.toggle() }
@@ -37,6 +41,7 @@ struct MeerijdenScherm: View {
             switch b {
             case .melden: MeldScherm().presentationDetents([.large]).presentationCornerRadius(32)
             case .bestemming: Bestemming()
+            case .waar: WaarBenIk().presentationDetents([.large]).presentationCornerRadius(32)
             case .instellingen: NavigationStack { NaviInstellingenScherm(sluitbaar: true) }
             }
         }

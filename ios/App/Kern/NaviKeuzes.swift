@@ -52,6 +52,10 @@ final class NaviInstellingen {
     var flits = NaviInstellingen.lees("flits", false) { didSet { zet(flits, "flits") } }
     /// Trillen op de Apple Watch, voor afslagen, waarschuwingen en aankomst.
     var horloge = NaviInstellingen.lees("horloge", true) { didSet { zet(horloge, "horloge") } }
+    // Tekstborden en hectometerpalen, alleen in Nederland
+    var borden = BordKeuze(rawValue: UserDefaults.standard.string(forKey: "navi.borden") ?? "") ?? .belangrijk { didSet { zet(borden.rawValue, "borden") } }
+    var bordStem = NaviInstellingen.lees("bordStem", true) { didSet { zet(bordStem, "bordStem") } }
+    var palen = NaviInstellingen.lees("palen", true) { didSet { zet(palen, "palen") } }
     // Meldingen van anderen
     var anderen = NaviInstellingen.lees("anderen", true) { didSet { zet(anderen, "anderen") } }
     var bevestigen = NaviInstellingen.lees("bevestigen", true) { didSet { zet(bevestigen, "bevestigen") } }

@@ -21,6 +21,7 @@ struct NaviInstellingenScherm: View {
             stem
             InDeAuto()
             waarschuwingen
+            borden
             Section {
                 Toggle(tr("Flitspalen en trajectcontroles"), isOn: Binding(get: { i.flits }, set: { aan in if aan, !gelezen { uitleg = true } else { i.flits = aan } }))
             } footer: { Text(tr("Alleen in Nederland")) }
@@ -74,6 +75,13 @@ struct NaviInstellingenScherm: View {
             Toggle(isOn: $i.lichten) { regel(tr("Verkeerslichten tonen"), tr("De eerstvolgende twee, alleen in Nederland")) }
             Toggle(isOn: $i.teHard) { regel(tr("Snelheid te hoog"), tr("Kleurt rood als je meer dan 5 km/u te hard rijdt")) }
         }
+    }
+    private var borden: some View {
+        Section {
+            Picker(tr("Tekstborden boven de weg"), selection: $i.borden) { ForEach(BordKeuze.allCases) { Text($0.naam).tag($0) } }.pickerStyle(.navigationLink)
+            Toggle(isOn: $i.bordStem) { regel(tr("Borden voorlezen"), tr("Alleen waarschuwingen")) }.disabled(i.borden == .uit)
+            Toggle(tr("Hectometerpaal tonen"), isOn: $i.palen)
+        } header: { Text(tr("Borden en palen")) } footer: { Text(tr("Belangrijk is een afgesloten weg, een omleiding of werk. Reistijden zie je bij Alle borden. Werkt alleen in Nederland.")) }
     }
     private func regel(_ t: String, _ o: String) -> some View { VStack(alignment: .leading, spacing: 2) { Text(t); Text(o).font(.subheadline).foregroundStyle(Theme.grijs) } }
     private func eigen(_ naam: String, _ icoon: String, _ adres: String, _ soort: Bestemming.Soort, bekend: Bool) -> some View {

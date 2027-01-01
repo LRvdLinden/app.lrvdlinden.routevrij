@@ -26,12 +26,12 @@ struct NaviFlits: Hashable, Identifiable, Sendable {
 struct NaviRoute: Hashable, Sendable {
     let m: Int, s: Int, lijn: String, stappen: [NaviStap], limiet: [[Int]], wegen: [String], landen: [String], via: String
     var verkeer: [NaviMelding], vertraging: Int
-    var kenmerk = "", tol = false, veer = false, snelweg = true, lichten: [Int] = [], flits: [NaviFlits] = []
+    var kenmerk = "", tol = false, veer = false, snelweg = true, lichten: [Int] = [], flits: [NaviFlits] = [], borden: [NaviBord] = []
     var totaal: Int { s + vertraging }
 }
 struct NaviAntwoord: Decodable, Sendable { let routes: [NaviRoute]; let verkeerIn: [String] }
-struct NaviVerkeer: Decodable, Sendable { let verkeer: [NaviMelding]; let vertraging: Int; let verkeerIn: [String]; var flits: [NaviFlits]?; var lichten: [Int]? }
-struct NaviRond: Decodable, Sendable { var inNl: Bool?; var verkeerIn: [String]?; let verkeer: [NaviMelding]; var flits: [NaviFlits]? }
+struct NaviVerkeer: Decodable, Sendable { let verkeer: [NaviMelding]; let vertraging: Int; let verkeerIn: [String]; var flits: [NaviFlits]?; var lichten: [Int]?; var borden: [NaviBord]? }
+struct NaviRond: Decodable, Sendable { var inNl: Bool?; var verkeerIn: [String]?; let verkeer: [NaviMelding]; var flits: [NaviFlits]?; var borden: [NaviBord]? }
 
 // Nieuwe velden mogen ontbreken of anders zijn: dan blijft de rest van de route bruikbaar, ook met een oudere server.
 private struct Vak: CodingKey { let stringValue: String; var intValue: Int? { nil }; init(_ s: String) { stringValue = s }; init?(stringValue s: String) { stringValue = s }; init?(intValue: Int) { nil } }
@@ -61,7 +61,7 @@ extension NaviRoute: Decodable {
         let c = try d.container(keyedBy: Vak.self)
         self.init(m: try c.moet("m"), s: try c.moet("s"), lijn: try c.moet("lijn"), stappen: try c.moet("stappen"), limiet: c.mag("limiet") ?? [], wegen: c.mag("wegen") ?? [], landen: c.mag("landen") ?? [], via: c.mag("via") ?? "",
                   verkeer: c.mag("verkeer") ?? [], vertraging: c.getal("vertraging") ?? 0, kenmerk: c.mag("kenmerk") ?? "", tol: c.mag("tol") ?? false, veer: c.mag("veer") ?? false, snelweg: c.mag("snelweg") ?? true,
-                  lichten: c.mag("lichten") ?? [], flits: c.mag("flits") ?? [])
+                  lichten: c.mag("lichten") ?? [], flits: c.mag("flits") ?? [], borden: c.mag("borden") ?? [])
     }
 }
 

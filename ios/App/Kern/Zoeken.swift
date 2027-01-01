@@ -4,8 +4,15 @@ import MapKit
 struct Vondst: Identifiable, Sendable { let plek: Plek; let adres: String; var id: String { plek.id } }
 
 /// Zoeken op adres, plaats of bedrijf, voor CarPlay en voor andere apps die Routevrij om een route vragen.
+extension HectoPaal {
+    var plek: Plek { .adres(naam, lat, lon) }
+    var onderschrift: String { [richting, gemeente.isEmpty ? nil : tr("gemeente %1", gemeente)].compactMap { $0 }.joined(separator: ", ") }
+    var vondst: Vondst { Vondst(plek: plek, adres: onderschrift) }
+}
+
 @MainActor enum Zoeken {
     static func zoek(_ t: String) async -> [Vondst] {
+        if Palen.vraag(t) != nil { await Palen.shared.wacht(); let p = Palen.shared.zoek(t); if !p.isEmpty { return p.map(\.vondst) } }
         let q = MKLocalSearch.Request(); q.naturalLanguageQuery = t; q.resultTypes = [.address, .pointOfInterest]
         q.region = .init(center: Staat.shared.locatie.plek?.coordinate ?? .init(latitude: 52.2, longitude: 5.4), latitudinalMeters: 300_000, longitudinalMeters: 300_000)
         guard let r = try? await MKLocalSearch(request: q).start() else { return [] }

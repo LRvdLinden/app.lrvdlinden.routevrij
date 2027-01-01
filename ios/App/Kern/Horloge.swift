@@ -80,6 +80,7 @@ final class Horloge: NSObject {
             b.hierna = l.map { let x = route.stappen[$0]; return .init(soort: x.soort, pijl: x.pijl, kop: x.kop, weg: Self.weg(x), verder: Int(spoor.stapOp[$0] - spoor.stapOp[l.lowerBound])) }
         }
         b.letOp = letOp()
+        if i.palen, let p = rit.hecto { b.paal = [p.weg, p.zijde, p.getal, p.letter]; b.gemeente = p.gemeente }
         return b
     }
     private static func weg(_ s: NaviStap) -> String {
@@ -98,6 +99,7 @@ final class Horloge: NSObject {
         let grens = max(600, rit.snelheid * 15), telt: Set<String> = ["file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "hulpdienst"]
         func ver(_ x: NaviMelding) -> Double { Double(x.op) - rit.op }
         let dichtbij = rit.komend.first { telt.contains($0.soort) && ver($0) > 50 && ver($0) <= grens }
+        if dichtbij == nil, let b = rit.tekstbord, b.letOp, let z = b.zin, case let d = Double(b.op) - rit.op, d > 50, d <= max(900, grens) { return .init(id: "b" + b.id, soort: "bord", icoon: "signpost.right.fill", tekst: z, meters: Int(d), fel: true, tik: true) }
         guard let x = dichtbij ?? rit.straks else { return nil }
         let d = ver(x), hulp = x.soort == "hulpdienst"
         return .init(id: "v" + x.id, soort: x.soort, icoon: NaviTekst.symbool(x.soort), tekst: NaviTekst.melding(x), meters: d > 50 && !hulp ? Int(d) : nil, fel: hulp, tik: dichtbij != nil)

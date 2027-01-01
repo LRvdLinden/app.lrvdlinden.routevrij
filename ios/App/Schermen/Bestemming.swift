@@ -12,6 +12,7 @@ struct Bestemming: View {
     @State private var tekst = ""
     @State private var l: [MKMapItem]?
     @State private var bezig = false
+    @State private var palen: [HectoPaal] = []
     @State private var vervoer = Vervoer.auto
     @State private var plaatsen = Plaatsen.shared
     @State private var instellen: Soort?
@@ -28,9 +29,10 @@ struct Bestemming: View {
     private var inhoud: some View {
         List {
             zoekveld
-            if let l, magTypen { uitkomst(l) } else {
+            if !palen.isEmpty, magTypen { Section(tr("Hectometerpalen")) { ForEach(palen) { p in Button { kies(p.plek) } label: { HStack(spacing: 12) { HectoBord(p); VStack(alignment: .leading, spacing: 1) { Text([p.weg, p.richting].compactMap { $0 }.joined(separator: ", ")).font(.headline); if !p.gemeente.isEmpty { Text(tr("Gemeente %1", p.gemeente)).font(.subheadline).foregroundStyle(Theme.grijs) } }; Spacer(minLength: 0) }.foregroundStyle(Theme.tekst).contentShape(Rectangle()) }.buttonStyle(.plain).accessibilityElement(children: .combine) } } }
+            else if let l, magTypen { uitkomst(l) } else {
                 switch soort {
-                case .rijden: Group { vervoerkeuze; snel; meerijden; eigenPlekken; routes; recent }
+                case .rijden: Group { vervoerkeuze; snel; meerijden; waar; eigenPlekken; routes; recent }
                 case .stop: Group { snel; eigenPlekken; recent }
                 case .thuis, .werk: Group { hier; recent }
                 }
@@ -40,8 +42,13 @@ struct Bestemming: View {
         .navigationDestination(item: $instellen) { AdresInvoer(werk: $0 == .werk) }
         .onAppear { if soort == .thuis || soort == .werk { typt = true }; staat.locatie.vraag() }
         .task(id: tekst) { await zoek() }
+        #if DEBUG
+        .onAppear { if Demo.scherm == "navipaal" { tekst = "A2 173,5" } }
+        #endif
     }
     private func zoek() async {
+        if Palen.vraag(tekst) != nil { await Palen.shared.wacht() }
+        palen = Palen.shared.zoek(tekst); if !palen.isEmpty { l = nil; bezig = false; return }
         guard tekst.count > 2 else { l = nil; bezig = false; return }
         bezig = true; try? await Task.sleep(for: .milliseconds(350)); guard !Task.isCancelled else { return }
         let q = MKLocalSearch.Request(); q.naturalLanguageQuery = tekst; q.resultTypes = [.address, .pointOfInterest]
@@ -56,7 +63,7 @@ struct Bestemming: View {
             Section {
                 HStack(spacing: 10) {
                     Image(systemName: "magnifyingglass").foregroundStyle(Theme.accent)
-                    TextField(tr("Adres, plaats of locatie"), text: $tekst).focused($typt).submitLabel(.search).autocorrectionDisabled().textContentType(.fullStreetAddress)
+                    TextField(tr("Adres, plaats of hectometerpaal"), text: $tekst).focused($typt).submitLabel(.search).autocorrectionDisabled().textContentType(.fullStreetAddress)
                     if bezig { ProgressView() } else if !tekst.isEmpty { Button { tekst = "" } label: { Image(systemName: "xmark.circle.fill").foregroundStyle(Theme.grijs).frame(width: 36, height: 36) }.buttonStyle(.plain).accessibilityLabel(tr("Wis de zoekopdracht")) }
                 }.frame(minHeight: 36)
             }
@@ -102,6 +109,9 @@ struct Bestemming: View {
     }
     private var meerijden: some View {
         Section { rij(tr("Meerijden"), "steeringwheel", tr("Zonder route, wel met waarschuwingen op je weg")) { dicht(); Meerijden.shared.start() } }
+    }
+    private var waar: some View {
+        Section { NavigationLink { WaarBenIk(los: false) } label: { PlekRegel(naam: tr("Waar ben ik?"), icoon: "signpost.right.fill", onder: tr("Het hectometerpaaltje bij je, voor pech of nood")) } }
     }
     @ViewBuilder private var eigenPlekken: some View {
         if !plaatsen.favorieten.isEmpty { Section(tr("Favorieten")) { ForEach(plaatsen.favorieten) { p in plekRij(p, "star.fill", ver(p), ster: true) { kies(p) } }.onDelete { plaatsen.weg(favoriet: $0) } } }

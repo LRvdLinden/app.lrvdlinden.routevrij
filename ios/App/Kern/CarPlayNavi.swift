@@ -116,6 +116,10 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         if ["huis", "thuis", "mijn huis", "hause", "zuhause", "nach hause", "maison", "la maison", "à la maison", "home"].contains(k), let h = p.thuis { return { [weak self] in self?.kies(h) } }
         if ["werk", "mijn werk", "het werk", "arbeit", "zur arbeit", "travail", "au travail", "work"].contains(k), let w = p.werk { return { [weak self] in self?.kies(w) } }
         if let f = p.favorieten.first(where: { $0.naam.lowercased() == k }) { return { [weak self] in self?.kies(f) } }
+        if k.contains(tr("waar ben ik")) || k == "hectometerpaal" {
+            await Palen.shared.wacht(); let p = (rit.plek ?? Staat.shared.locatie.plek?.coordinate).flatMap { Palen.shared.bij($0, koers: rit.fase == .rijden ? rit.koers : nil, straal: 300) }
+            return { [weak self] in self?.bericht(p.map { "\($0.naam), \($0.gemeente)" } ?? tr("Er is geen hectometerpaal bij je in de buurt.")); if let p { Stem.shared.zeg(tr("Je bent bij hectometerpaal %1. Gemeente %2.", p.gesproken, p.gemeente), waarschuwing: true) } }
+        }
         let l = await Zoeken.zoek(z)
         if l.count == 1 { return { [weak self] in self?.kies(l[0].plek) } }
         return { [weak self] in if l.isEmpty { self?.bericht(tr("Niets gevonden voor %1", z)) } else { self?.toonVondsten(l, z) } }
@@ -277,6 +281,10 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         if rit.fase == .rijden, let f = rit.flits, nieuw("flits\(f.id)") {
             let d = Double(f.op) - rit.op
             if d < 600 || alarm?.sleutel == "flits\(f.id)" { return flitsWens(f.id, f.soort, f.limiet, d) }
+        }
+        if let b = rit.fase == .rijden ? rit.tekstbord : mee.aan ? mee.tekstbord : nil, b.letOp, nieuw("bord\(b.id)") {
+            let d = Double(b.op) - (rit.fase == .rijden ? rit.op : 0)
+            if d > 0, d < 1200 || alarm?.sleutel == "bord\(b.id)" { return Wens(sleutel: "bord\(b.id)", kop: b.zin ?? b.regels.joined(separator: " "), tekst: tr("Bord over %1", NaviTekst.afstand(d)), icoon: "signpost.right.fill", ja: knop(tr("Oké")), duur: 10) }
         }
         let rijdt = rit.fase == .rijden, x = rijdt ? rit.straks : mee.aan ? mee.straks : nil, kmu = rijdt ? rit.snelheid : mee.snelheid
         if let x, nieuw("flits\(x.id)"), nieuw("weg\(x.id)") {

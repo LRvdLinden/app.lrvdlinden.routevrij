@@ -2803,5 +2803,230 @@
 "de": "Das ist die erste Version von Routevrij. Navigieren mit Stimme, Fahrstreifen und Live-Verkehr, auf einer Karte in 3D oder mit Satellitenbild. Ohne Konto und ohne dass dir jemand folgt.",
 "fr": "Voici la première version de Routevrij. Navigation avec voix, voies et trafic en direct, sur une carte en 3D ou en vue satellite. Sans compte et sans que personne ne vous suive.",
 "en": "This is the first version of Routevrij. Navigate with voice, lanes and live traffic, on a 3D map or with satellite view. Without an account and without anyone following you."
+},
+"rechts": {
+"de": "rechts",
+"fr": "droite",
+"en": "right"
+},
+"links": {
+"de": "links",
+"fr": "gauche",
+"en": "left"
+},
+"waar ben ik": {
+"de": "wo bin ich",
+"fr": "où suis-je",
+"en": "where am i"
+},
+"Er is geen hectometerpaal bij je in de buurt.": {
+"de": "In deiner Nähe steht keine niederländische Kilometertafel.",
+"fr": "Il n'y a pas de borne hectométrique néerlandaise près de vous.",
+"en": "There is no Dutch hectometre sign near you."
+},
+"Je bent bij hectometerpaal %1. Gemeente %2.": {
+"de": "Du bist an der Kilometertafel %1. Gemeinde %2.",
+"fr": "Vous êtes à la borne hectométrique %1. Commune de %2.",
+"en": "You are at hectometre sign %1. Municipality of %2."
+},
+"Bord over %1": {
+"de": "Schild in %1",
+"fr": "Panneau dans %1",
+"en": "Sign in %1"
+},
+"letter %1": {
+"de": "Buchstabe %1",
+"fr": "lettre %1",
+"en": "letter %1"
+},
+"Alleen als het belangrijk is": {
+"de": "Nur wenn es wichtig ist",
+"fr": "Seulement si c'est important",
+"en": "Only when it matters"
+},
+"Alle borden": {
+"de": "Alle Schilder",
+"fr": "Tous les panneaux",
+"en": "All signs"
+},
+"Uit": {
+"de": "Aus",
+"fr": "Désactivé",
+"en": "Off"
+},
+"Let op. Over %1 staat op het bord: %2.": {
+"de": "Achtung. In %1 steht auf dem Schild: %2.",
+"fr": "Attention. Dans %1, le panneau indique : %2.",
+"en": "Caution. In %1 the sign says: %2."
+},
+"N3 dicht richting Dordrecht: volg Breda": {
+"de": "N3 gesperrt Richtung Dordrecht: Breda folgen",
+"fr": "N3 fermé direction Dordrecht: suivez Breda",
+"en": "N3 closed towards Dordrecht: follow Breda"
+},
+"gemeente %1": {
+"de": "Gemeinde %1",
+"fr": "commune de %1",
+"en": "municipality of %1"
+},
+"Gemeente %1": {
+"de": "Gemeinde %1",
+"fr": "Commune de %1",
+"en": "Municipality of %1"
+},
+"Dit werkt zonder internet. Je plek blijft op je telefoon tot je hem zelf deelt.": {
+"de": "Das funktioniert ohne Internet. Dein Standort bleibt auf deinem Handy, bis du ihn selbst teilst.",
+"fr": "Cela fonctionne sans internet. Votre position reste sur votre téléphone jusqu'à ce que vous la partagiez.",
+"en": "This works without internet. Your location stays on your phone until you share it."
+},
+"Hectometerpalen": {
+"de": "Kilometertafeln",
+"fr": "Bornes hectométriques",
+"en": "Hectometre signs"
+},
+"Adres, plaats of hectometerpaal": {
+"de": "Adresse, Ort oder Kilometertafel",
+"fr": "Adresse, ville ou borne",
+"en": "Address, town or hectometre sign"
+},
+"Waar ben ik?": {
+"de": "Wo bin ich?",
+"fr": "Où suis-je ?",
+"en": "Where am I?"
+},
+"Het hectometerpaaltje bij je, voor pech of nood": {
+"de": "Die Kilometertafel bei dir, für Panne oder Notfall",
+"fr": "La borne près de vous, en cas de panne ou d'urgence",
+"en": "The roadside sign near you, for a breakdown or emergency"
+},
+"Bord": {
+"de": "Schild",
+"fr": "Panneau",
+"en": "Sign"
+},
+"Lees voor": {
+"de": "Vorlesen",
+"fr": "Lire à voix haute",
+"en": "Read aloud"
+},
+"Deze paal staat %1 bij je vandaan": {
+"de": "Diese Tafel steht %1 von dir entfernt",
+"fr": "Cette borne est à %1 de vous",
+"en": "This sign is %1 away from you"
+},
+"Je locatie zoeken": {
+"de": "Dein Standort wird gesucht",
+"fr": "Recherche de votre position",
+"en": "Finding your location"
+},
+"Je locatie klopt nu op ongeveer %1": {
+"de": "Dein Standort ist gerade auf etwa %1 genau",
+"fr": "Votre position est précise à environ %1",
+"en": "Your location is accurate to about %1"
+},
+"Bel 112": {
+"de": "112 anrufen",
+"fr": "Appeler le 112",
+"en": "Call 112"
+},
+"Deel mijn plek": {
+"de": "Standort teilen",
+"fr": "Partager ma position",
+"en": "Share my location"
+},
+"Pech op de snelweg?": {
+"de": "Panne auf der Autobahn?",
+"fr": "En panne sur l'autoroute ?",
+"en": "Broken down on the motorway?"
+},
+"Zet je alarmlichten aan, stap rechts uit en wacht achter de vangrail. Noem aan de telefoon de weg, het nummer en links of rechts.": {
+"de": "Schalte die Warnblinker ein, steig rechts aus und warte hinter der Leitplanke. Nenne am Telefon die Straße, die Nummer und links oder rechts.",
+"fr": "Allumez vos feux de détresse, sortez à droite et attendez derrière la glissière. Au téléphone, indiquez la route, le numéro et gauche ou droite.",
+"en": "Turn on your hazard lights, get out on the right and wait behind the barrier. On the phone, give the road, the number and left or right."
+},
+"Bel 112 bij acuut gevaar of als je op een open spitsstrook staat.": {
+"de": "Ruf 112 an bei akuter Gefahr oder wenn du auf einem freigegebenen Seitenstreifen stehst.",
+"fr": "Appelez le 112 en cas de danger immédiat ou si vous êtes sur une bande d'arrêt d'urgence ouverte à la circulation.",
+"en": "Call 112 if you are in immediate danger or on a hard shoulder that is open to traffic."
+},
+"Is het op een andere manier onveilig, bel dan Rijkswaterstaat.": {
+"de": "Ist es aus einem anderen Grund unsicher, ruf Rijkswaterstaat an, die niederländische Straßenbehörde.",
+"fr": "Si la situation est dangereuse pour une autre raison, appelez Rijkswaterstaat, le gestionnaire des routes néerlandais.",
+"en": "If it is unsafe in another way, call Rijkswaterstaat, the Dutch roads authority."
+},
+"Ik ben hier:": {
+"de": "Ich bin hier:",
+"fr": "Je suis ici :",
+"en": "I am here:"
+},
+"Ik ben bij hectometerpaal %1 (gemeente %2).": {
+"de": "Ich bin in den Niederlanden an der Kilometertafel (hectometerpaal) %1, Gemeinde %2.",
+"fr": "Je suis aux Pays-Bas, à la borne (hectometerpaal) %1, commune de %2.",
+"en": "I am in the Netherlands at hectometre sign (hectometerpaal) %1, municipality of %2."
+},
+"Tekstborden boven de weg": {
+"de": "Textanzeigen über der Straße",
+"fr": "Panneaux à messages",
+"en": "Overhead text signs"
+},
+"Borden voorlezen": {
+"de": "Schilder vorlesen",
+"fr": "Lire les panneaux",
+"en": "Read signs aloud"
+},
+"Hectometerpaal tonen": {
+"de": "Kilometertafel anzeigen",
+"fr": "Afficher la borne",
+"en": "Show hectometre sign"
+},
+"Borden en palen": {
+"de": "Schilder und Kilometertafeln",
+"fr": "Panneaux et bornes",
+"en": "Signs and markers"
+},
+"Belangrijk is een afgesloten weg, een omleiding of werk. Reistijden zie je bij Alle borden. Werkt alleen in Nederland.": {
+"de": "Wichtig sind eine gesperrte Straße, eine Umleitung oder Bauarbeiten. Reisezeiten siehst du bei Alle Schilder. Nur in den Niederlanden.",
+"fr": "Important : une route fermée, une déviation ou des travaux. Les temps de parcours s'affichent avec Tous les panneaux. Uniquement aux Pays-Bas.",
+"en": "Important means a closed road, a diversion or roadworks. Travel times appear with All signs. Only in the Netherlands."
+},
+"rijrichting noord": {
+"de": "Fahrtrichtung Norden",
+"fr": "en direction du nord",
+"en": "heading north"
+},
+"rijrichting noordoost": {
+"de": "Fahrtrichtung Nordosten",
+"fr": "en direction du nord-est",
+"en": "heading north-east"
+},
+"rijrichting oost": {
+"de": "Fahrtrichtung Osten",
+"fr": "en direction de l'est",
+"en": "heading east"
+},
+"rijrichting zuidoost": {
+"de": "Fahrtrichtung Südosten",
+"fr": "en direction du sud-est",
+"en": "heading south-east"
+},
+"rijrichting zuid": {
+"de": "Fahrtrichtung Süden",
+"fr": "en direction du sud",
+"en": "heading south"
+},
+"rijrichting zuidwest": {
+"de": "Fahrtrichtung Südwesten",
+"fr": "en direction du sud-ouest",
+"en": "heading south-west"
+},
+"rijrichting west": {
+"de": "Fahrtrichtung Westen",
+"fr": "en direction de l'ouest",
+"en": "heading west"
+},
+"rijrichting noordwest": {
+"de": "Fahrtrichtung Nordwesten",
+"fr": "en direction du nord-ouest",
+"en": "heading north-west"
 }
 }

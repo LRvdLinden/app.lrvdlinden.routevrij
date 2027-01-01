@@ -26,6 +26,8 @@ struct RitBericht: Codable, Equatable, Sendable {
     var doel = "", vervoer = "auto"
     var zoekt = false, tikken = true
     var hierna: [Stap] = []
+    /// Het hectometerpaaltje waar je langs rijdt: weg, zijde, getal en letter. Gaat alleen van je iPhone naar je eigen Watch.
+    var paal: [String]?, gemeente: String?
 
     /// Ouder dan dit tonen we geen afslag meer.
     static let vers: TimeInterval = 20

@@ -62,6 +62,10 @@ final class Rit: NSObject, CLLocationManagerDelegate {
     /// Flitspaal of controle binnen een kilometer; alleen als de gebruiker dat aanzet.
     private(set) var flits: NaviFlits?
     private(set) var traject: TrajectMeter?
+    /// Het tekstbord dat eraan komt, en de hectometerpaal waar je nu langs rijdt.
+    private(set) var tekstbord: NaviBord?
+    private(set) var hecto: HectoPaal?
+    @ObservationIgnored private var hectoOp = -1e9
     var overzicht = false
 
     @ObservationIgnored private let gps = CLLocationManager()
@@ -113,6 +117,7 @@ final class Rit: NSObject, CLLocationManagerDelegate {
     // MARK: Beginnen en stoppen
 
     func begin(_ p: Plek, vervoer v: Vervoer = .auto, via: [Plek] = []) {
+        Palen.shared.laad()
         wis(); Meerijden.shared.stop(); doel = p; vervoer = v; halten = via.prefix(Self.maxStops).map(Halte.init); fase = .zoeken
         haal = Task {
             guard let hier = await wachtOpPlek() else { return }
@@ -299,12 +304,12 @@ final class Rit: NSObject, CLLocationManagerDelegate {
 
     private func vraag(_ hier: CLLocation, via: [Halte]? = nil) async throws -> NaviAntwoord {
         // Alleen plekken en keuzes: geen toestelcode en geen namen van stops.
-        struct Body: Encodable { let v = 3; let taal: String, van: [Double], naar: [Double], koers: Int?, via: [Via], vermijd: [String], modus: String, rustig: Bool, flits: Bool }
+        struct Body: Encodable { let v = 3; let taal: String, van: [Double], naar: [Double], koers: Int?, via: [Via], vermijd: [String], modus: String, rustig: Bool, flits: Bool, borden: Bool }
         struct Via: Encodable { let p: [Double]; let soort = "stop" }
         guard let d = doel else { throw CancellationError() }
         let i = NaviInstellingen.shared, l = (via ?? halten).prefix(Self.maxVia).map { Via(p: [$0.plek.lat, $0.plek.lon]) }
         let a: NaviAntwoord = try await stuur("navi", Body(taal: Taal.code, van: [hier.coordinate.latitude, hier.coordinate.longitude], naar: [d.lat, d.lon], koers: hier.speed > 3 && hier.course >= 0 ? Int(hier.course) % 360 : nil, via: Array(l),
-            vermijd: vervoer == .auto ? i.vermijd : i.geenVeer ? ["veer"] : [], modus: vervoer.rawValue, rustig: vervoer == .auto && i.rustig, flits: vervoer == .auto && i.flits))
+            vermijd: vervoer == .auto ? i.vermijd : i.geenVeer ? ["veer"] : [], modus: vervoer.rawValue, rustig: vervoer == .auto && i.rustig, flits: vervoer == .auto && i.flits, borden: vervoer == .auto && i.borden != .uit))
         return NaviAntwoord(routes: a.routes.filter { !$0.stappen.isEmpty }, verkeerIn: a.verkeerIn)
     }
     private func stuur<T: Decodable>(_ pad: String, _ b: some Encodable) async throws -> T {
@@ -322,11 +327,12 @@ final class Rit: NSObject, CLLocationManagerDelegate {
         if let v = voorstel, let t = v.tot, t < .now { neemVoorstel(); return }
         if Date.now.timeIntervalSince(laatsteVerkeer) > 120 {
             laatsteVerkeer = .now
-            struct Body: Encodable { let v = 3; let taal: String, lijn: String, wegen: [String], landen: [String], flits: Bool }
+            struct Body: Encodable { let v = 3; let taal: String, lijn: String, wegen: [String], landen: [String], flits: Bool, borden: Bool }
             let van = op, stuk = spoor.stuk(van, min(spoor.lengte, van + 150_000)), n = versie
-            if stuk.count > 1, let v: NaviVerkeer = try? await stuur("navi/verkeer", Body(taal: Taal.code, lijn: Spoor.lijn(stuk), wegen: route.wegen, landen: route.landen, flits: NaviInstellingen.shared.flits)), n == versie, fase == .rijden {
+            if stuk.count > 1, let v: NaviVerkeer = try? await stuur("navi/verkeer", Body(taal: Taal.code, lijn: Spoor.lijn(stuk), wegen: route.wegen, landen: route.landen, flits: NaviInstellingen.shared.flits, borden: NaviInstellingen.shared.borden != .uit)), n == versie, fase == .rijden {
                 var r = route; r.verkeer = v.verkeer.map { var x = $0; x.op += Int(van); return x }; r.vertraging = v.vertraging
                 if let f = v.flits { r.flits = f.map { var x = $0; x.op += Int(van); return x } }
+                if let b = v.borden { r.borden = b.map { var x = $0; x.op += Int(van); return x } }
                 self.route = r; verkeerIn = v.verkeerIn; verkeerVersie += 1; reken()
                 if v.vertraging >= 240 || v.verkeer.contains(where: { $0.soort == "dicht" }) { await zoekSneller() }
             }
@@ -412,11 +418,13 @@ final class Rit: NSObject, CLLocationManagerDelegate {
         let bord = route.verkeer.last { $0.limiet != nil && Double($0.op) <= op && op - Double($0.op) < 1500 }?.limiet
         limiet = vervoer == .auto ? bord ?? (l > 0 ? l : nil) : nil
         straks = komend.first { $0.soort != "snelheid" && Double($0.op) - op < 5000 }
+        tekstbord = vervoer == .auto ? route.bord(na: op, NaviInstellingen.shared.borden) : nil
+        if vervoer == .auto, abs(op - hectoOp) > 20, let p = plek { hectoOp = op; hecto = Palen.shared.bij(p, koers: koers, weg: hier.weg) }
         guard fase == .rijden else { return }
         langsHalte()
         let dichtbij: Double = vervoer == .lopen ? 20 : 35
         if restMeters < dichtbij || (stap == route.stappen.count - 1 && restMeters < 60 && snelheid < 12 && vervoer != .lopen) { aangekomen(); return }
-        flitsen(route); vraagBevestiging(route)
+        flitsen(route); vraagBevestiging(route); leesBord()
         spreek(route)
     }
 
@@ -445,6 +453,11 @@ final class Rit: NSObject, CLLocationManagerDelegate {
         }
         flits = r.flits.first { Double($0.op) > op && Double($0.op) - op < 1000 && (NaviInstellingen.shared.anderen || $0.soort != "flitser") && !Melder.shared.isEigen($0.stemId) }
         if let f = flits { let d = Double(f.op) - op; if d <= 600, d > 40, gezegd.insert("f" + f.id).inserted { zeg(NaviTekst.flits(f, over: d), waarschuwing: true) } }
+    }
+    /// Een waarschuwing op een tekstbord zeggen we één keer, op tijd om nog te kunnen kiezen.
+    private func leesBord() {
+        guard NaviInstellingen.shared.bordStem, let b = tekstbord, case let d = Double(b.op) - op, d > 150, d < max(900, snelheid * 15), let z = NaviTekst.bord(b, over: d), gezegd.insert("b" + b.id + (b.zin ?? "")).inserted else { return }
+        zeg(z, waarschuwing: true)
     }
     /// Net langs een melding van gebruikers gereden: vraag of het er nog is.
     private func vraagBevestiging(_ r: NaviRoute) {

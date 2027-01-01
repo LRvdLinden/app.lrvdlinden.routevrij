@@ -14,6 +14,9 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
     private(set) var koers = 0.0
     private(set) var snelheid = 0.0
     private(set) var traject: TrajectMeter?
+    private(set) var tekstbord: NaviBord?
+    private(set) var hecto: HectoPaal?
+    @ObservationIgnored private var borden: [NaviBord] = []
     /// Buiten Nederland hebben we alleen verkeer waar dat open data is.
     private(set) var inNl = true
     private(set) var fout: String?
@@ -36,6 +39,7 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
 
     func start() {
         guard !aan, !Rit.shared.bezig else { return }
+        Palen.shared.laad(); tekstbord = nil; hecto = nil; borden = []
         aan = true; fout = nil; gezegd = []; naderde = []; rond = []; trajecten = []; gehaald = nil; fix = nil; plek = nil; bekend = false; inNl = true; versie += 1
         if gps.authorizationStatus == .notDetermined { gps.requestWhenInUseAuthorization() } else { begin() }
         UIApplication.shared.isIdleTimerDisabled = true
@@ -56,9 +60,9 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
         let f = NaviInstellingen.shared.flits
         if let g = gehaald, Date.now.timeIntervalSince(g.at) < 60, p.distance(from: g.plek) < 4000, g.flits == f { return }
         haalt = true; defer { haalt = false }
-        struct Body: Encodable { let v = 3; let taal: String, lat, lon: Double, koers: Int?, straal = 15_000, flits: Bool }
+        struct Body: Encodable { let v = 3; let taal: String, lat, lon: Double, koers: Int?, straal = 15_000, flits: Bool, borden: Bool }
         var r = URLRequest(url: Routevrij.api.appending(path: "navi/rond"), timeoutInterval: 20); r.httpMethod = "POST"; r.setValue("application/json", forHTTPHeaderField: "Content-Type")
-        r.httpBody = try? JSONEncoder().encode(Body(taal: Taal.code, lat: p.coordinate.latitude, lon: p.coordinate.longitude, koers: p.speed > 3 && p.course >= 0 ? Int(p.course) % 360 : nil, flits: f))
+        r.httpBody = try? JSONEncoder().encode(Body(taal: Taal.code, lat: p.coordinate.latitude, lon: p.coordinate.longitude, koers: p.speed > 3 && p.course >= 0 ? Int(p.course) % 360 : nil, flits: f, borden: NaviInstellingen.shared.borden != .uit))
         guard let d = try? await Net.haal(r), let a = try? JSONDecoder().decode(NaviRond.self, from: d), aan else { if gehaald.map({ Date.now.timeIntervalSince($0.at) > 300 }) ?? true { bekend = false }; return }
         gehaald = (.now, p, f); bekend = a.verkeerIn.map { !$0.isEmpty } ?? true; inNl = a.inNl ?? true
         let fl = f && inNl ? a.flits ?? [] : []
@@ -71,6 +75,7 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
             guard let la = c?.latitude ?? x.lat, let lo = c?.longitude ?? x.lon else { return nil }
             return NaviMelding(id: x.id, soort: x.soort, tekst: NaviTekst.standaard(x.soort), lat: la, lon: lo, lengte: x.lengte, limiet: x.limiet, koers: x.koers, n: x.n, gebruiker: x.soort == "flitser", mid: x.stemId)
         }
+        borden = a.borden ?? []
         zet(a.verkeer.filter { $0.soort != "snelheid" } + camera)
     }
     private func zet(_ l: [NaviMelding]) { rond = l; versie += 1; reken() }
@@ -107,6 +112,12 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
                 Stem.shared.zeg(NaviTekst.isFlits(x.soort) ? NaviTekst.flits(NaviFlits(id: x.id, soort: x.soort, limiet: x.limiet), over: d) : NaviTekst.letOp(x, over: d), waarschuwing: true)
             }
         }
+        // tekstborden staan langs de weg: vooruit in een kegel en voor jouw rijrichting
+        tekstbord = borden.map { ($0, Spoor.meters(plek, .init(latitude: $0.lat, longitude: $0.lon))) }.filter { b, d in
+            i.borden.toont(b) && d < (b.letOp ? 1500 : 900) && Spoor.hoek(Spoor.koers(plek, .init(latitude: b.lat, longitude: b.lon)), koers) < (d < 300 ? 45 : 15) && (b.koers.map { Spoor.hoek(Double($0), koers) < 50 } ?? true)
+        }.min { $0.1 < $1.1 }.map { var b = $0.0; b.op = Int($0.1); return b }
+        if i.bordStem, snelheid > 10, let b = tekstbord, b.op > 150, Double(b.op) < max(900, snelheid * 15), let z = NaviTekst.bord(b, over: Double(b.op)), gezegd.insert("b" + b.id + (b.zin ?? "")).inserted { Stem.shared.zeg(z, waarschuwing: true) }
+        hecto = Palen.shared.bij(plek, koers: snelheid > 10 ? koers : nil)
         // net voorbij: is het er nog?
         if i.bevestigen, i.anderen, Melder.shared.vraag == nil, let (x, _) = l.first(where: { naderde.contains($0.0.id) && $0.1 > 80 && $0.1 < 700 && !voor($0.0, $0.1) && Melder.shared.magVragen($0.0.mid) }) { Melder.shared.vraagNa(x.mid, x.soort, x.tekst) }
         volgTraject()
