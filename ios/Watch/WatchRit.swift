@@ -117,12 +117,12 @@ final class WatchRit: NSObject, CLLocationManagerDelegate {
     func demo(_ s: String) {
         let dag = Calendar.current.date(bySettingHour: 10, minute: 24, second: 0, of: .now) ?? .now
         var b = RitBericht(); b.fase = .rijden; b.doel = "Kamp 12, Amersfoort"; b.aankomst = dag; b.seconden = 2580; b.rest = 42_300; b.tikken = false
-        b.soort = "afslaan"; b.pijl = "rechts"; b.kop = "Sla rechtsaf"; b.weg = "Europaweg"; b.meters = 300
-        b.hierna = [.init(soort: "afslaan", pijl: "rechts", kop: "Sla rechtsaf", weg: "Europaweg", verder: 0), .init(soort: "afrit", pijl: "licht_rechts", kop: "Neem afslag 19", weg: "A1 Amersfoort", verder: 3900), .init(soort: "aanhouden", pijl: "licht_links", kop: "Houd links aan", weg: "A1 Amersfoort", verder: 37_500),
-                    .init(soort: "rotonde", pijl: "links", kop: "Neem de derde afslag", weg: "Stadsring", verder: 40_900), .init(soort: "aankomst", pijl: "recht", kop: tr("Je bent er"), weg: "", verder: 42_000)]
+        b.soort = "afslaan"; b.pijl = "rechts"; b.kop = DemoTaal.zin("Sla rechtsaf"); b.weg = "Europaweg"; b.meters = 300
+        b.hierna = [.init(soort: "afslaan", pijl: "rechts", kop: DemoTaal.zin("Sla rechtsaf"), weg: "Europaweg", verder: 0), .init(soort: "afrit", pijl: "licht_rechts", kop: DemoTaal.zin("Neem afslag 19"), weg: "A1 Amersfoort", verder: 3900), .init(soort: "aanhouden", pijl: "licht_links", kop: DemoTaal.zin("Houd links aan"), weg: "A1 Amersfoort", verder: 37_500),
+                    .init(soort: "rotonde", pijl: "links", kop: DemoTaal.zin("Neem de derde afslag"), weg: "Stadsring", verder: 40_900), .init(soort: "aankomst", pijl: "recht", kop: tr("Je bent er"), weg: "", verder: 42_000)]
         switch s {
         case "ritstrook":
-            b.soort = "aanhouden"; b.pijl = "licht_rechts"; b.kop = "Houd rechts aan"; b.weg = "A28 Zwolle, Amersfoort"; b.meters = 800; b.seconden = 540; b.rest = 7_100; b.baan = tr("Kies een van de twee rechter rijstroken")
+            b.soort = "aanhouden"; b.pijl = "licht_rechts"; b.kop = DemoTaal.zin("Houd rechts aan"); b.weg = "A28 Zwolle, Amersfoort"; b.meters = 800; b.seconden = 540; b.rest = 7_100; b.baan = tr("Kies een van de twee rechter rijstroken")
             b.stroken = [.init(p: ["recht"], g: false), .init(p: ["recht"], g: false), .init(p: ["licht_rechts"], g: true, k: "licht_rechts"), .init(p: ["licht_rechts"], g: true, k: "licht_rechts")]
         case "ritwaarschuwing", "ritrest":
             b.kop = tr("Blijf op deze weg"); b.weg = "A28 Zwolle, Amersfoort"; b.soort = "aanhouden"; b.pijl = "licht_rechts"; b.meters = 9_700; b.seconden = 1_020; b.rest = 16_400
