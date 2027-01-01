@@ -2,7 +2,7 @@
 
 - Privacy is de belofte van deze app. Bij een route, verkeer of zoeken gaat nooit een toestelcode mee; alleen bij een melding of stem die de gebruiker zelf doet.
   Geen statistieken over gebruikers, geen reclame, geen Google-diensten. Verandert er iets aan wat het toestel verlaat, pas dan ook het scherm "Jouw privacy", de privacyverklaring en de App Privacy-labels aan.
-- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Nu: 1.0.0 build 2 op alle platforms (kaartknoppen, satellietbeeld en 3D op het beginscherm).
+- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Nu: 1.0.0 build 3 op alle platforms (tekstborden en hectometerpalen, alleen in Nederland).
 - Talen: Nederlands, Duits, Frans en Engels, overal. De sleutel is de Nederlandse zin.
 - Flitspalen alleen in Nederland en standaard uit. In Duitsland zijn flitswaarschuwingen verboden.
 - België: alleen verkeer in Vlaanderen. De app zegt dat eerlijk.
@@ -16,3 +16,5 @@
 - Navigatie-animatie van de site: `website/assets/navi.js` (teksten uit `rit` in `teksten_home.py`). Schermen in `website/assets/app/`. Verander je css, js of beelden, verhoog dan `V` in `bouw_site.py`.
 - Beheer: `website/beheer/` is alleen een pagina. Navigatie, meldingen en bronnen komen van de Laadvrij-server, App Store en websitecijfers van `stats.lrvdlinden.app`; zelfde inlog. Geen geheimen of database hier. Toon er geen toestellen, codes, routes of internetadressen. Uitleg: `docs/beheer.md`.
 - Satellietbeeld: iPhone Apple, Android `Luchtfoto.kt` (PDOK voor Nederland, Digitaal Vlaanderen voor Vlaanderen en Brussel; geen open landelijke luchtfoto voor Duitsland). Staat uit; op Android eerst de uitleg, want Digitaal Vlaanderen vraagt dat vooraf te melden. Bronvermelding moet in beeld blijven.
+- Hectometerpalen zitten in de app (`ios/App/palen.bin`, `res/raw/palen.gz`, gemaakt door `tools/palen_nl.py` in de Laadvrij-repo). "Waar ben ik?" en zoeken op een paal vragen niets aan een server; houd dat zo.
+- Tekstborden (NDW) komen van de Laadvrij-server, met een vertaling van de bekende woorden. Kent de server een woord niet, dan is er alleen het beeld en zegt de stem niets. `Palen`, `Borden` en `BordKaart` zijn gelijk aan die van Laadvrij.
