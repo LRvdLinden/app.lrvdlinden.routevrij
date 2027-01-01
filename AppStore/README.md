@@ -17,3 +17,7 @@ Het scherm met de meldingen staat alleen in de Nederlandse set: er staat een fli
 6. Vul je telefoonnummer en e-mailadres voor Apple zelf in.
 7. CarPlay staat in de teksten: het recht staat aan bij de App ID. Controleer dat de build is gemaakt met `CARPLAY = True`.
 8. Upload de beelden en kies de build.
+
+## Apple Watch
+`screenshots/<taal>/watch-ultra-3/`: vijf beelden van 422 x 514 (Ultra 3) per taal, met getekende Watch, kop en regel. Apple wil één Watch-maat, in alle talen gelijk. Alleen deze opnieuw maken: `python3 AppStore/tools/beelden.py <map> watch`.
+`reserve/<taal>/watch-zonder-kader/`: dezelfde schermen zonder kader en tekst (416 x 496), voor als App Review daarom vraagt.
