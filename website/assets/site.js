@@ -10,14 +10,30 @@ This code (in whole or in part) is the property of PixelForges and may not be
 copied, reused, modified or distributed without prior written permission.
 Request permission: https://pixelforges.nl (contact form) or hallo@pixelforges.nl
 */
-// Alleen voor de Android-pagina: staat er een app klaar, dan tonen we de knop met versie en controlegetal. Verder doet deze site niets met scripts.
+// Verschijnen bij scrollen, de keuze bij "Wat je telefoon verlaat" en de versie van de Android-app. Geen cookies, geen metingen, niets naar anderen.
 (function () {
   "use strict";
-  var h = document.querySelector("[data-android]"); if (!h) return;
-  fetch("/download/android.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
-    if (!d.versionCode) return;
-    h.querySelector("a").hidden = false; h.querySelector("[data-wacht]").hidden = true; h.querySelector("[data-info]").hidden = false;
-    h.querySelector("[data-v]").textContent = d.versionName; h.querySelector("[data-mb]").textContent = Math.round(d.size / 1e6);
-    var s = document.querySelector("[data-sha]"); if (d.sha256) { s.hidden = false; s.querySelector("code").textContent = d.sha256; }
+  var $$ = function (s, e) { return [].slice.call((e || document).querySelectorAll(s)); };
+
+  // alleen wat nog onder beeld staat komt in beeld geschoven; zonder script is alles gewoon te zien
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("aan"); e.target.classList.remove("wacht"); io.unobserve(e.target); } }); }, { rootMargin: "0px 0px -6% 0px" });
+    $$(".r").forEach(function (e) { if (e.getBoundingClientRect().top > innerHeight) { e.classList.add("wacht"); io.observe(e); } });
+  }
+
+  // wat je telefoon verlaat: één onderwerp tegelijk
+  $$(".tocht").forEach(function (d) {
+    var k = $$(".tk4 button", d), p = $$(".tp", d); d.querySelector(".tk4").hidden = false; d.classList.add("kies");
+    function kies(i) { k.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); }); p.forEach(function (x, j) { x.classList.toggle("nu", j === i); }); }
+    k.forEach(function (b, i) { b.addEventListener("click", function () { kies(i); }); }); kies(0);
+  });
+
+  // staat er een Android-app klaar, dan tonen we de knop met versie en controlegetal
+  if (document.querySelector("[data-apk]")) fetch("/download/android.json", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) {
+    if (!a || !(a.versionCode > 0)) return;
+    var t = document.documentElement.lang, n = a.notes || {};
+    $$("[data-apk]").forEach(function (e) { e.hidden = false; }); $$("[data-geen-apk]").forEach(function (e) { e.hidden = true; });
+    var f = { versie: a.versionName + " (" + a.versionCode + ")", grootte: a.size ? (a.size / 1e6).toLocaleString(t, { maximumFractionDigits: 1 }) + " MB" : "", datum: a.published ? new Date(a.published).toLocaleDateString(t, { day: "numeric", month: "long", year: "numeric" }) : "", nieuw: n[t], sha: a.sha256 };
+    $$("[data-f]").forEach(function (e) { if (f[e.dataset.f]) e.textContent = f[e.dataset.f]; });
   }).catch(function () {});
 })();

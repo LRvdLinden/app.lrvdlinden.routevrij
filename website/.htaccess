@@ -7,6 +7,7 @@ ErrorDocument 404 /404.html
 AddType application/vnd.android.package-archive .apk
 AddType application/manifest+json .webmanifest
 AddType font/woff2 .woff2
+AddType image/webp .webp
 <IfModule mod_headers.c>
   Header set Referrer-Policy "no-referrer"
   Header set X-Content-Type-Options "nosniff"
@@ -19,4 +20,5 @@ AddType font/woff2 .woff2
   ExpiresActive On
   ExpiresByType font/woff2 "access plus 1 year"
   ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
 </IfModule>

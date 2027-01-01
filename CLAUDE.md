@@ -10,6 +10,7 @@
 - Controle: in `android/` `./gradlew testDebugUnitTest`. Schermafbeeldingen: `RV_BEELD=/map RV_TAAL=de ./gradlew testDebugUnitTest --tests '*BeeldTest*'`.
 - Geen geheimen in de repo of in een ZIP. Online zetten doet Léon zelf; geen GitHub Pages. Commits in het Nederlands.
 - Teksten: nooit rechtstreeks in een vertaald bestand. Zin toevoegen in `talen/talen.txt` (nl|de|fr|en), `python3 talen/verdeel.py`, en in de code `tr("…")`. App Intents: `talen/siri.txt`.
-- Project voor Xcode: `python3 ios/maak_project.py` (versie, build en CarPlay-recht staan bovenin). Site: `python3 tools/bouw_site.py`, teksten in `tools/teksten.py`. HTML niet met de hand wijzigen.
+- Project voor Xcode: `python3 ios/maak_project.py` (versie, build en CarPlay-recht staan bovenin). Site: `python3 tools/bouw_site.py`, teksten in `tools/teksten.py` en `tools/teksten_home.py` (tegels, animaties, Android-pagina). HTML niet met de hand wijzigen.
 - Melden kan in NL, BE en DE; flitsers alleen in NL. De meldcode wisselt elke dag.
 - De site heeft geen cookies, statistieken of bestanden van anderen. Zo houden.
+- Navigatie-animatie van de site: `website/assets/navi.js` (teksten uit `rit` in `teksten_home.py`). Schermen in `website/assets/app/`. Verander je css, js of beelden, verhoog dan `V` in `bouw_site.py`.
