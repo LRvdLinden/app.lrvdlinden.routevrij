@@ -42,8 +42,8 @@ object Luchtfoto {
 
     /** Let op: TileSet.setBounds met losse getallen roept in MapLibre 11.8 eindeloos zichzelf aan, vandaar de arrays. Foto onder de namen; waar geen foto is blijft de gewone kaart staan. */
     fun leg(s: Style) {
-        s.addSource(RasterSource("foto_nl", TileSet("2.2.0", "$PDOK/{z}/{x}/{y}.jpeg").apply { minZoom = 6f; maxZoom = 19f; bounds = arrayOf(3.2f, 50.74f, 7.24f, 53.6f); attribution = "Luchtfoto Nederland: Beeldmateriaal.nl, PDOK (CC BY 4.0)" }, 256))
-        s.addSource(RasterSource("foto_vl", TileSet("2.2.0", VLAANDEREN).apply { minZoom = 6f; maxZoom = 19f; bounds = arrayOf(2.53f, 50.685f, 5.92f, 51.52f); attribution = "Bron: Luchtopnamen Digitaal Vlaanderen" }, 256))
+        s.addSource(RasterSource("foto_nl", TileSet("2.2.0", "$PDOK/{z}/{x}/{y}.jpeg").apply { minZoom = 6f; maxZoom = 19f; setBounds(arrayOf(3.2f, 50.74f, 7.24f, 53.6f)); attribution = "Luchtfoto Nederland: Beeldmateriaal.nl, PDOK (CC BY 4.0)" }, 256))
+        s.addSource(RasterSource("foto_vl", TileSet("2.2.0", VLAANDEREN).apply { minZoom = 6f; maxZoom = 19f; setBounds(arrayOf(2.53f, 50.685f, 5.92f, 51.52f)); attribution = "Bron: Luchtopnamen Digitaal Vlaanderen" }, 256))
         val eerste = s.layers.let { l -> l.getOrNull(l.indexOfLast { it !is SymbolLayer } + 1)?.id }
         s.layers.filter { it is FillExtrusionLayer }.forEach { it.setProperties(visibility("none")) }      // grijze blokken over een foto zijn lelijk
         for (n in listOf("foto_nl", "foto_vl")) RasterLayer("l_$n", n).let { if (eerste != null) s.addLayerBelow(it, eerste) else s.addLayer(it) }

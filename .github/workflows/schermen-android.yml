@@ -50,3 +50,4 @@ jobs:
           cd uit; git init -q -b schermen-android; git config user.name routevrij; git config user.email routevrij@users.noreply.github.com
           git add -A; git commit -qm "Schermen van ${GITHUB_SHA::7}"; git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" schermen-android:schermen-android-${{ inputs.gpu || 'swangle_indirect' }}-${{ inputs.api || '30' }}
 # proef 2
+# proef 3
