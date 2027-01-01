@@ -48,7 +48,7 @@ with sync_playwright() as p:
                 maat = w * (.072 if ip else .1)
                 maak(f'<style>body{{background:{vl};color:{tk}}}em{{color:{ac}}}</style><div style="position:absolute;left:{w*.055}px;right:{w*.055}px;top:{h*.05}px;text-align:center"><h1 style="font-size:{maat}px">{kop}</h1><p style="font-size:{maat*.43}px">{sub}</p></div>'
                      + toestel(f, w * (.70 if ip else .77), ip)(f"left:50%;transform:translateX(-50%);top:{h*(.225 if ip else .222)}px"), w, h, UIT / "screenshots" / loc / map_ / f"{n:02d}_{naam}_{w}x{h}.png")
-        for map_ in ("watch", "watch-ultra"):       # alleen het scherm, zonder kader
+        for map_ in ("watch",):       # alleen het scherm, zonder kader; één formaat is genoeg voor alle Watches
             for n, s in enumerate(("rit", "ritstrook", "ritwaarschuwing", "ritlijst", "riter"), 1):
                 f = BRON / taal / map_ / f"{s}-light.png"
                 if not f.exists(): mist.append(("ontbreekt", str(f))); continue
