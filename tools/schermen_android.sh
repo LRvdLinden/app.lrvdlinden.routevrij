@@ -13,7 +13,7 @@ foto() { adb exec-out screencap -p > "uit/$1.png"; }
 if [ "$UITGAVE" = true ]; then
   # de verkleinde uitgave zoals een gebruiker hem krijgt (de emulator staat op Engels)
   adb install -r -g android/proef.apk; adb logcat -c; adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 > /dev/null; sleep 12; foto u1-welkom
-  tik Skip; sleep 15; foto u2-begin; tik "Satellite view"; sleep 3; foto u3-vraag; tik "Turn on"; sleep 15; foto u4-foto; tik "3D map"; sleep 8; foto u5-3d; tik "Settings"; sleep 3; foto u6-instellingen
+  tik Skip; sleep 50; foto u2-begin; tik "Satellite view"; sleep 3; foto u3-vraag; tik "Turn on"; sleep 30; foto u4-foto; tik "3D map"; sleep 8; foto u5-3d; tik "Settings"; sleep 3; foto u6-instellingen
   adb shell pidof $P > /dev/null && echo "uitgave: draait" > uit/verslag.txt || echo "uitgave: gestopt" > uit/verslag.txt; adb logcat -d | grep -E "FATAL|AndroidRuntime|Mbgl.* E " | tail -60 > uit/log.txt; exit 0
 fi
 adb install -r -g android/app/build/outputs/apk/debug/app-debug.apk
