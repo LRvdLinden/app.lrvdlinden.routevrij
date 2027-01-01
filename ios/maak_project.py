@@ -91,4 +91,7 @@ for t in ("Routevrij", "RoutevrijWatch"):
 ''', encoding="utf-8")
 e = HIER / "Config/App.entitlements"; t = e.read_text(encoding="utf-8"); recht = "\t<key>com.apple.developer.carplay-maps</key>\n\t<true/>\n"
 e.write_text(t.replace(recht, "").replace("<dict>\n", "<dict>\n" + (recht if CARPLAY else ""), 1), encoding="utf-8")
+# Apple weigert app-iconen met een alfakanaal. Byte 25 van een PNG is het kleurtype: 2 is RGB zonder alfa.
+for f in HIER.glob("**/*.appiconset/*.png"):
+    if f.read_bytes()[25] != 2: raise SystemExit(f"{f.relative_to(HIER)} heeft een alfakanaal; Apple keurt dat af")
 print(f"Routevrij {VERSIE} ({BUILD}): {len(objecten)} objecten")
