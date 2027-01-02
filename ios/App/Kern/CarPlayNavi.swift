@@ -344,15 +344,41 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
     nonisolated func mapTemplate(_ t: CPMapTemplate, shouldShowNotificationFor m: CPManeuver) -> Bool { true }
 }
 
-/// Het venster van CarPlay: alleen de kaart. CarPlay vertelt zelf welk deel vrij is van panelen en knoppen.
+/// Het venster van CarPlay: de kaart, met alleen je snelheid en het limietbord erop. CarPlay vertelt zelf welk deel vrij is van panelen en knoppen.
 private final class CarPlayKaart: UIViewController {
     private let kaart: RitKaartView
     init(_ k: RitKaartView) { kaart = k; k.opAutoscherm = true; super.init(nibName: nil, bundle: nil) }
     required init?(coder: NSCoder) { nil }
     override func loadView() { view = kaart }
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        // alleen om te kijken, zonder tikken en binnen het vrije deel: dan mag het van Apple (CARPLAY.md)
+        let h = UIHostingController(rootView: CarPlaySnelheid()); h.sizingOptions = .intrinsicContentSize; h.safeAreaRegions = []
+        let v: UIView = h.view; v.backgroundColor = .clear; v.isUserInteractionEnabled = false; v.translatesAutoresizingMaskIntoConstraints = false
+        addChild(h); view.addSubview(v); h.didMove(toParent: self); let g = view.safeAreaLayoutGuide
+        NSLayoutConstraint.activate([v.leadingAnchor.constraint(equalTo: g.leadingAnchor, constant: 8), v.bottomAnchor.constraint(equalTo: g.bottomAnchor, constant: -8)])
+    }
     override func viewSafeAreaInsetsDidChange() {
         super.viewSafeAreaInsetsDidChange()
         let s = view.safeAreaInsets; kaart.rand = UIEdgeInsets(top: s.top + 24, left: s.left + 24, bottom: s.bottom + 24, right: s.right + 24)
+    }
+}
+
+/// Je snelheid met het bord ernaast, tijdens een rit en bij Meerijden. Zelfde regels als op de iPhone, kleiner.
+private struct CarPlaySnelheid: View {
+    private var rit: Rit { .shared }
+    private var mee: Meerijden { .shared }
+    var body: some View {
+        let rijdt = rit.fase == .rijden && !rit.gepauzeerd && rit.vervoer != .lopen
+        if rijdt || (rit.fase == .uit && mee.aan) {
+            let kmu = rijdt ? rit.snelheid : mee.snelheid, l = (rijdt ? rit.limiet : mee.traject?.limiet).flatMap { $0 > 0 && $0 < 999 ? $0 : nil }
+            let hard = NaviInstellingen.shared.teHard && (l.map { kmu > Double($0) + 5 } ?? false)
+            HStack(spacing: 7) {
+                if let l { SnelheidBord(limiet: l, maat: 38) }
+                VStack(spacing: -2) { Text(verbatim: "\(Int(kmu.rounded()))").font(.system(size: 19, weight: .bold)).monospacedDigit(); Text(tr("km/u")).font(.system(size: 9, weight: .semibold)).foregroundStyle(hard ? .white : Theme.grijs) }
+                    .foregroundStyle(hard ? .white : Theme.tekst).frame(minWidth: 34).padding(.leading, l == nil ? 6 : 0).padding(.trailing, 8)
+            }.padding(3).frame(minHeight: 44).background(hard ? Color(vast: 0xC3261C) : Theme.vlak, in: Capsule()).fixedSize().dynamicTypeSize(.large)
+        }
     }
 }
 

@@ -71,9 +71,15 @@ class KaartOpVlak(private val c: android.content.Context, private val rit: Rit, 
 /** Je gemiddelde in een trajectcontrole, op de kaart zelf: een NavigationTemplate heeft daar geen plek voor. */
 private class AutoTraject(c: android.content.Context, private val rit: Rit, private val dpi: Float) : android.view.View(c) {
     var vrij = android.graphics.Rect(); private val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
-    override fun onDraw(k: Canvas) { val t = rit.v?.traject ?: rit.mee?.traject ?: return; if (rit.gepauzeerd) return; val g = rit.v?.gemiddeld ?: rit.mee?.gemiddeld; val fout = g != null && t.limiet > 0 && Math.round(g) > t.limiet
+    override fun onDraw(k: Canvas) { snelheid(k); val t = rit.v?.traject ?: rit.mee?.traject ?: return; if (rit.gepauzeerd) return; val g = rit.v?.gemiddeld ?: rit.mee?.gemiddeld; val fout = g != null && t.limiet > 0 && Math.round(g) > t.limiet
         val tekst = (if (g == null) tr("Trajectcontrole") else tr("Gemiddeld %1", Math.round(g))) + if (t.limiet > 0) ", max ${t.limiet}" else ""; p.textSize = 22 * dpi; p.isFakeBoldText = true; val b = p.measureText(tekst) + 32 * dpi; val h = 44 * dpi; val x = vrij.exactCenterX() - b / 2; val y = vrij.bottom - h - 12 * dpi
         p.color = if (fout) 0xFFFF9A4D.toInt() else 0xFF1C1533.toInt(); k.drawRoundRect(x, y, x + b, y + h, h / 2, h / 2, p); p.color = if (fout) 0xFF1C1533.toInt() else -1; k.drawText(tekst, x + 16 * dpi, y + h / 2 - (p.ascent() + p.descent()) / 2, p) }
+    /** Je snelheid met het limietbord, linksonder in het vrije deel. Alleen om te kijken. */
+    private fun snelheid(k: Canvas) { if (rit.gepauzeerd || rit.modus == "lopen" || vrij.isEmpty) return; val g = rit.v.takeIf { rit.fase == Fase.RIJDEN }; val m = rit.mee.takeIf { rit.fase == Fase.MEERIJDEN }; val kmu = g?.kmu ?: m?.kmu ?: return
+        val l = (if (g != null) g.limiet else m?.traject?.limiet)?.takeIf { it in 1..998 }; val hard = rit.navi.keuzes.teHard && l != null && kmu > l + 5; val h = 56 * dpi; val x = vrij.left + 12 * dpi; val y = vrij.bottom - h - 12 * dpi; val midden = y + h / 2; val w = (if (l != null) h else 10 * dpi) + 56 * dpi
+        p.isFakeBoldText = true; p.textAlign = android.graphics.Paint.Align.CENTER; p.color = if (hard) 0xFFC3261C.toInt() else -1; k.drawRoundRect(x, y, x + w, y + h, h / 2, h / 2, p)
+        if (l != null) { val mx = x + h / 2; p.color = 0xFFD3242C.toInt(); k.drawCircle(mx, midden, h * .44f, p); p.color = -1; k.drawCircle(mx, midden, h * .34f, p); p.color = 0xFF000000.toInt(); p.textSize = h * (if (l > 99) .30f else .36f); k.drawText("$l", mx, midden - (p.ascent() + p.descent()) / 2, p) }
+        val tx = x + w - 30 * dpi; p.color = if (hard) -1 else 0xFF1C1533.toInt(); p.textSize = 24 * dpi; k.drawText("${Math.round(kmu)}", tx, midden + 4 * dpi, p); p.textSize = 12 * dpi; k.drawText(tr("km/u"), tx, midden + 18 * dpi, p); p.textAlign = android.graphics.Paint.Align.LEFT }
 }
 
 /** De kaart achter de panelen van Android Auto. */

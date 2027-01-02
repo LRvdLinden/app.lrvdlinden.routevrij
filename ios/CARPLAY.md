@@ -11,3 +11,5 @@ Testen: simulator, I/O > External Displays > CarPlay. Zonder microfoon: start ee
 
 Afspraken van Apple: het venster toont alleen de kaart; alles anders gaat via de sjablonen. Verwijs nooit naar de iPhone.
 Geef `pushTemplate`, `presentTemplate` en `dismissTemplate` altijd een completion mee, anders crasht de app bij een fout.
+
+Op de kaart van CarPlay staan alleen je snelheid en het limietbord. Dat mag volgens een Apple-engineer (developer.apple.com/forums/thread/852888), zolang je er niet op kunt tikken en ze binnen de safe area staan. Verder geen panelen of knoppen op de kaart.
