@@ -13,7 +13,7 @@ enum MeldSoort: String, Codable, CaseIterable, Identifiable, Sendable {
     }
     /// Voor het rooster in CarPlay, waar ongeveer 14 tekens passen.
     var kort: String {
-        guard naam.count > 14 else { return naam }
+        guard naam.count > 14 || self == .werk || self == .verkeerscamera else { return naam }
         return switch self {
         case .pech: tr("Pechauto"); case .werk: tr("Wegwerk"); case .wegdek: tr("Wegdek"); case .dier: tr("Dier"); case .persoon: tr("Persoon"); case .limiet: tr("Limiet"); case .verkeerscamera: tr("Camera"); default: naam
         }
