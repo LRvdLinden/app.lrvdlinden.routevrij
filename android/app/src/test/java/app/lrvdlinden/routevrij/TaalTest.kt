@@ -13,8 +13,8 @@ class TaalTest {
     @After fun terug() { Taal.vast = "nl" }
     private fun <T> op(t: String, f: () -> T): T { Taal.vast = t; return f() }
     @Test fun codesBlijvenCodes() { for (t in Taal.TALEN) op(t) {      // een vertaald codewoord zou waarschuwingen en instellingen stilletjes stukmaken
-        assertEquals(setOf("file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "hulpdienst"), Voortgang.LET_OP)
-        assertEquals(listOf("flitser", "file", "ongeval", "pech", "obstakel", "zicht", "glad"), Rit.MELDINGEN.map { it.first }); assertEquals(NaviKeuzes(rustig = true, tol = true), NaviKeuzes.lees(NaviKeuzes(rustig = true, tol = true).json()))
+        assertEquals(setOf("file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "dier", "persoon", "wegdek", "hulpdienst"), Voortgang.LET_OP)
+        assertEquals(listOf("flitser", "flitspaal", "pech", "ongeval", "werk", "file", "wegdek", "obstakel", "dier", "persoon", "spookrijder", "glad", "limiet", "verkeerscamera", "zicht"), Rit.MELDINGEN.map { it.first }); assertEquals(NaviKeuzes(rustig = true, tol = true), NaviKeuzes.lees(NaviKeuzes(rustig = true, tol = true).json()))
         assertTrue(Net.naviVraag(Punt(52.0, 5.0), Punt(53.0, 6.0), null, emptyList(), "auto", NaviKeuzes(rustig = true), emptySet()).let { it.getBoolean("rustig") && it.getString("taal") == t }) } }
     @Test fun gesproken() { val f = NaviFlits("a", "flitspaal", limiet = 80); val u = NaviMelding("x", "ongeval", "Unfall", 0.0, 0.0, 0, 0, 0, 0, null, null)
         assertEquals("Achtung. In 600 Metern kommt ein Blitzer. Das Tempolimit ist 80.", op("de") { flitsZin(f, 600.0) }); assertEquals("Attention. Dans 600 mètres, radar fixe. La vitesse maximale est de 80.", op("fr") { flitsZin(f, 600.0) }); assertEquals("Attention. Speed camera in 600 metres. The speed limit is 80.", op("en") { flitsZin(f, 600.0) })

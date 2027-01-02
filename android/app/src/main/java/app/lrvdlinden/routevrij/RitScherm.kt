@@ -51,7 +51,7 @@ import kotlin.math.sin
 
 private val DiepPaars = Color(0xFF44209A)
 fun beeldVan(soort: String) = when (soort) { "file" -> R.drawable.verkeer_file; "ongeval" -> R.drawable.verkeer_ongeval; "pech" -> R.drawable.verkeer_pech; "werk" -> R.drawable.verkeer_werk; "dicht" -> R.drawable.verkeer_dicht; "kruis" -> R.drawable.verkeer_kruis; "brug" -> R.drawable.verkeer_brug; "zicht" -> R.drawable.verkeer_zicht; "glad" -> R.drawable.verkeer_glad; "hulpdienst" -> R.drawable.verkeer_hulpdienst
-    "flitspaal" -> R.drawable.verkeer_flitspaal; "roodlicht" -> R.drawable.verkeer_roodlicht; "traject" -> R.drawable.verkeer_traject; "flitser" -> R.drawable.verkeer_flitser; else -> R.drawable.verkeer_obstakel }
+    "flitspaal" -> R.drawable.verkeer_flitspaal; "roodlicht" -> R.drawable.verkeer_roodlicht; "traject" -> R.drawable.verkeer_traject; "flitser" -> R.drawable.verkeer_flitser; "dier" -> R.drawable.verkeer_dier; "persoon" -> R.drawable.verkeer_persoon; "spookrijder" -> R.drawable.verkeer_spookrijder; "wegdek" -> R.drawable.verkeer_wegdek; "verkeerscamera" -> R.drawable.verkeer_verkeerscamera; "limiet" -> R.drawable.verkeer_limiet; else -> R.drawable.verkeer_obstakel }
 
 /** Navigeren: route kiezen, rijden, aankomen, of meerijden zonder route. */
 @Composable fun RitScherm(staat: Staat, s: Stand, kaart: @Composable (Modifier, IntArray, Int, (Boolean) -> Unit) -> Unit = { m, r, t, l -> RitKaartBeeld(staat.rit, m, r, t, l) }) {
@@ -79,7 +79,7 @@ fun beeldVan(soort: String) = when (soort) { "file" -> R.drawable.verkeer_file; 
     } }
     val weg = { blad = "" }
     when (blad) {
-        "melden" -> Blad(weg) { MeldInhoud(rit.meldKeuzes) { weg(); rit.meld(it) } }
+        "melden" -> Blad(weg) { MeldInhoud(rit.meldKeuzes, weg) { w, n -> weg(); rit.meld(w, n) } }
         "menu" -> Blad(weg) { MenuInhoud(rit) { blad = it; if (it == "instellingen") { weg(); staat.naviPagina = true } } }
         "stops" -> Blad(weg) { StopsInhoud(rit.via, rit.doel?.naam.orEmpty(), false, rit::zetTussen, { rit.voegToe(Plek("adres", it.naam, it.lat, it.lon)) }, weg) }
         "langs" -> Blad(weg) { LangsInhoud(rit) { weg(); rit.voegToe(it) } }
@@ -217,6 +217,7 @@ fun DrawScopeStap(s: NaviStap, c: androidx.compose.ui.graphics.drawscope.DrawSco
         Spacer(Modifier.weight(1f))
         Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // op een laag scherm staan stem en hele route in het menu
+            if (!rit.gepauzeerd && !laag) { val staat = app(LocalContext.current).staat; KaartKeuze(rit.navi.keuzes.kaart) { staat.kiesKaart(true, it) } }
             if (!rit.gepauzeerd && !laag) GlasKnop(if (rit.stil) Icons.AutoMirrored.Outlined.VolumeOff else Icons.AutoMirrored.Outlined.VolumeUp, if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem() }
             if (los || rit.overzicht) GlasKnop(Icons.Outlined.Navigation, if (g == null) tr("Terug naar waar je bent") else tr("Terug naar de rit"), actief = true, klik = terug) else if (g != null && !rit.gepauzeerd && !laag) GlasKnop(Icons.Outlined.Map, tr("Hele route")) { rit.overzicht = true }
             if (!rit.gepauzeerd && rit.modus == "auto") Row(Modifier.shadow(12.dp, CircleShape).background(Oranje, CircleShape).clip(CircleShape).clickable(role = Role.Button, onClick = melden).heightIn(min = 58.dp).padding(horizontal = 20.dp), Arrangement.spacedBy(8.dp), Alignment.CenterVertically) { Icon(Icons.Outlined.Campaign, null, Modifier.size(26.dp), Inkt); Text(tr("Melden"), color = Inkt, fontWeight = FontWeight.Bold, fontSize = 17.sp) }

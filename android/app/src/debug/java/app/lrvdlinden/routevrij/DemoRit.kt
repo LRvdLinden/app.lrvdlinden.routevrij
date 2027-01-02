@@ -36,8 +36,8 @@ object DemoRit {
 /** adb shell am start -n app.lrvdlinden.routevrij/.DemoRitActivity --es scherm navi --ez donker true */
 class DemoRitActivity : ComponentActivity() {
     override fun onCreate(b: Bundle?) { super.onCreate(b); intent.getStringExtra("taal")?.let { Taal.vast = it }; enableEdgeToEdge(); val app = application as RoutevrijApp; 
-        // --es begin "52.2136,5.9636" toont het beginscherm daar, met --ez satelliet true en --ez schuin true
-        intent.getStringExtra("begin")?.let { w -> val (la, lo) = w.split(",").map(String::toDouble); app.opslag.wijzig { it.copy(welkomKlaar = true) }; app.staat.hier = la to lo; app.staat.satelliet = intent.getBooleanExtra("satelliet", false); app.staat.schuin = intent.getBooleanExtra("schuin", false)
+        // --es begin "52.2136,5.9636" toont het beginscherm daar, met --es kaart 3d of satelliet
+        intent.getStringExtra("begin")?.let { w -> val (la, lo) = w.split(",").map(String::toDouble); app.opslag.wijzig { it.copy(welkomKlaar = true) }; app.staat.hier = la to lo; app.staat.navi.zet(app.staat.navi.keuzes.copy(foto = true, kaart = intent.getStringExtra("kaart") ?: "3d", begin = intent.getStringExtra("kaart") ?: "normaal"))
             val d = intent.getBooleanExtra("donker", false); setContent { RoutevrijThema(if (d) "dark" else "light") { Hoofd(app.staat, app.opslag.stand.value) } }; return }
         val sc = intent.getStringExtra("scherm") ?: "navi"; if (sc.startsWith("bord") || sc == "waar") DemoBorden.zet(app, sc == "bordtijd") else DemoRit.zet(app, sc); if (sc == "waar") app.staat.rit.waar = true
         if (intent.getBooleanExtra("auto", false)) { val v = android.view.SurfaceView(this); val k = KaartOpVlak(this, app.staat.rit, lifecycleScope); v.holder.addCallback(object : android.view.SurfaceHolder.Callback { override fun surfaceCreated(h: android.view.SurfaceHolder) {}; override fun surfaceDestroyed(h: android.view.SurfaceHolder) = k.dicht(); override fun surfaceChanged(h: android.view.SurfaceHolder, f: Int, w: Int, ho: Int) = k.open(h.surface, w, ho, 240, false) }); setContentView(v); return }

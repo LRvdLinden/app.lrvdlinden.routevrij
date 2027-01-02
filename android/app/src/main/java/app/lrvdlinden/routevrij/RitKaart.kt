@@ -24,20 +24,27 @@ import org.maplibre.geojson.Point
 
 /** Wereldkaart (OpenStreetMap via OpenFreeMap) schuin van achter de auto. Voor de telefoon en voor Android Auto. */
 class RitKaart(private val c: Context, private val rit: Rit, private val donker: Boolean, private val dpi: Float) {
-    init { MapLibre.getInstance(c.applicationContext) }
+    init { MapLibre.getInstance(c.applicationContext); Luchtfoto.voorbereid() }
     val view: MapView = MapView(c, MapLibreMapOptions.createFromAttributes(c).textureMode(true).logoEnabled(false).attributionEnabled(true).compassEnabled(false).camera(CameraPosition.Builder().target(LatLng(52.13, 5.29)).zoom(7.0).build()))
-    private var kaart: MapLibreMap? = null; private var stijl: Style? = null
+    private var kaart: MapLibreMap? = null; private var stijl: Style? = null; private var soort = ""
+    private val bron = android.widget.TextView(c).apply { textSize = 11f; setTextColor(-1); setBackgroundColor(0x99000000.toInt()); setPadding((6 * dpi).toInt(), (1 * dpi).toInt(), (6 * dpi).toInt(), (1 * dpi).toInt()); visibility = android.view.View.GONE }
     private var lijn = -1; private var stap = -1; private var heel = false; private var icoon = ""; private var lichten: List<Int>? = null
     /** Ruimte die panelen innemen, in pixels: links, boven, rechts, onder. */
     var rand = intArrayOf(60, 60, 60, 60); set(x) { if (!field.contentEquals(x)) { field = x; heel = false; werkBij() } }
     var los = false; set(x) { field = x; opLos?.invoke(x); if (!x) werkBij() }
     var opLos: ((Boolean) -> Unit)? = null
 
-    fun start() { view.onCreate(null); view.onStart(); view.onResume()
+    fun start() { view.addView(bron, android.widget.FrameLayout.LayoutParams(-2, -2, android.view.Gravity.BOTTOM or android.view.Gravity.START)); view.onCreate(null); view.onStart(); view.onResume()
         view.getMapAsync { m -> kaart = m; m.uiSettings.isTiltGesturesEnabled = false; m.uiSettings.setAttributionMargins((8 * dpi).toInt(), 0, 0, (8 * dpi).toInt())
             m.addOnCameraMoveStartedListener { if (it == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE && (rit.fase == Fase.RIJDEN || rit.fase == Fase.MEERIJDEN)) los = true }
-            m.setStyle(if (donker) "https://tiles.openfreemap.org/styles/dark" else "https://tiles.openfreemap.org/styles/liberty") { s -> stijl = s; lagen(s); lijn = -1; stap = -1; heel = false; icoon = ""; lichten = null; werkBij() } } }
+            laadStijl(m) } }
     fun stop() { view.onPause(); view.onStop(); view.onDestroy(); kaart = null; stijl = null }
+
+    private fun laadStijl(m: MapLibreMap) { soort = rit.navi.keuzes.kaart; stijl = null
+        m.setStyle(KaartSoort.stijl(soort, donker)) { s -> stijl = s; if (soort == KaartSoort.SATELLIET) Luchtfoto.leg(s); lagen(s); lijn = -1; stap = -1; heel = false; icoon = ""; lichten = null; werkBij() } }
+    /** Van wie de foto is moet in beeld blijven. */
+    private fun toonBron(p: LatLng?) { val t = if (soort == KaartSoort.SATELLIET && p != null) KaartSoort.bron(Luchtfoto.gebied(p.latitude, p.longitude)) else ""
+        bron.visibility = if (t.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE; if (bron.text != t) bron.text = t; bron.translationX = rand[0] + 4 * dpi; bron.translationY = -(rand[3] + 4 * dpi) }
 
     private fun lagen(s: Style) {
         s.layers.filter { it.id.startsWith("poi") }.forEach { it.setProperties(visibility("none")) }      // winkels en prullenbakken leiden af tijdens het rijden
@@ -63,7 +70,7 @@ class RitKaart(private val c: Context, private val rit: Rit, private val donker:
     private fun zet(n: String, f: List<Feature>) { stijl?.getSourceAs<GeoJsonSource>(n)?.setGeoJson(FeatureCollection.fromFeatures(f)) }
 
     fun werkBij() {
-        val m = kaart ?: return; if (stijl == null) return; val g = rit.v
+        val m = kaart ?: return; if (soort != rit.navi.keuzes.kaart) { laadStijl(m); return }; if (stijl == null) return; toonBron(m.cameraPosition.target); val g = rit.v
         val i = rit.navi.keuzes.icoon.let { if (it == "auto" && rit.modus != "auto") "pijl" else it }; if (icoon != i) { icoon = i; stijl?.addImage("auto", RitBeeld.icoon(i, (64 * dpi).toInt()))
             stijl?.getLayer("l_auto")?.setProperties(iconPitchAlignment(if (i == "pijl") "map" else "viewport")) }      // op een schuine kaart zouden auto en stip platgedrukt worden
         rit.mee?.let { rijMee(m, it); return }
@@ -100,7 +107,7 @@ class RitKaart(private val c: Context, private val rit: Rit, private val donker:
         zet("anders", if (rit.fase == Fase.KIEZEN) rit.routes.filterIndexed { i, _ -> i != rit.keuze }.map { Feature.fromGeometry(streep(ontcijfer(it.lijn))) } else emptyList())
         zet("route", listOf(Feature.fromGeometry(streep(g.spoor.punten))))
         zet("file", g.route.verkeer.filter { it.soort == "file" && it.lengte > 0 }.map { x -> Feature.fromGeometry(streep(g.spoor.stuk(x.op.toDouble(), (x.op + x.lengte).toDouble()))).apply { addStringProperty("kleur", if (x.kmu in 1..24) "#C3261C" else "#FF9A4D") } })
-        val k = rit.navi.keuzes; val auto = rit.modus == "auto"; val flits = if (!k.flits || !auto) emptyList() else g.route.flits.filter { k.anderen || it.soort != "flitser" }
+        val k = rit.navi.keuzes; val auto = rit.modus == "auto"; val flits = if (!k.flits || !auto) emptyList() else g.route.flits.filter { k.anderen || it.stem == null }
         zet("traject", flits.filter { it.soort == "traject" }.map { Feature.fromGeometry(streep(g.spoor.stuk(it.op.toDouble(), (it.op + it.lengte).toDouble()))) })
         if (rit.fase != Fase.RIJDEN) { lichten = null; zet("lichten", emptyList()) }
         zet("punten", g.route.verkeer.filter { it.soort in SOORTEN && k.toont(it) }.map { x -> val q = if (x.soort == "file" || x.lat == 0.0) g.spoor.plek(x.op.toDouble()) else Punt(x.lat, x.lon); punt(q.lat, q.lon, "v_${x.soort}") } + flits.map { x -> g.spoor.plek(x.op.toDouble()).let { punt(it.lat, it.lon, "v_${x.soort}") } }
@@ -108,5 +115,5 @@ class RitKaart(private val c: Context, private val rit: Rit, private val donker:
     }
     private fun punt(la: Double, lo: Double, b: String) = Feature.fromGeometry(Point.fromLngLat(lo, la)).apply { addStringProperty("beeld", b) }
 
-    private companion object { val SOORTEN = listOf("file", "ongeval", "pech", "obstakel", "werk", "dicht", "kruis", "brug", "zicht", "glad", "hulpdienst", "flitspaal", "roodlicht", "traject", "flitser") }
+    private companion object { val SOORTEN = listOf("file", "ongeval", "pech", "obstakel", "werk", "dicht", "kruis", "brug", "zicht", "glad", "hulpdienst", "flitspaal", "roodlicht", "traject", "flitser", "dier", "persoon", "spookrijder", "wegdek", "verkeerscamera") }
 }

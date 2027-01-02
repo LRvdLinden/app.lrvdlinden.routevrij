@@ -54,7 +54,8 @@ val FLITS_UITLEG get() = tr("Werkt alleen in Nederland. In Duitsland, Frankrijk 
         Klein(tr("Vermijden lukt niet altijd. Zit er toch tol of een veerpont in de route, dan zie je dat voor je vertrekt."))
         Groot(tr("Kaart"), maat = 22)
         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(8.dp)) { Pil(tr("Rijrichting boven"), !k.noord, Modifier.weight(1f)) { zet(k.copy(noord = false)) }; Pil(tr("Noorden boven"), k.noord, Modifier.weight(1f)) { zet(k.copy(noord = true)) } }
-        Vlak { Schakel(tr("Kaart in 3D"), tr("Schuin van achteren"), k.drieD) { zet(k.copy(drieD = it)) } }
+        KaartPillen(tr("Kaart onderweg"), k.kaart) { staat.kiesKaart(true, it) }
+        KaartPillen(tr("Kaart bij het openen"), k.begin) { staat.kiesKaart(false, it) }
         Groot(tr("Stem"), maat = 22)
         Vlak {
             Schakel(tr("Gesproken aanwijzingen"), tr("Muziek gaat even zachter"), !k.stil) { zet(k.copy(stil = !it)) }

@@ -32,7 +32,7 @@ class BeeldTest {
     private fun rit(naam: String, scherm: String, donker: Boolean = false) { if (scherm.startsWith("bord")) DemoBorden.zet(app, scherm == "bordtijd") else DemoRit.zet(app, scherm); toon(naam, donker) { RitScherm(app.staat, app.opslag.stand.value) { m, _, _, _ -> Box(m.background(Color(if (donker) 0xFF201838 else 0xFFDFE6D8))) } } }
     private fun blad(naam: String, donker: Boolean = false, f: @Composable ColumnScope.() -> Unit) = toon(naam, donker) { Column(Modifier.fillMaxSize().background(K.grond).padding(20.dp), Arrangement.spacedBy(12.dp), content = f) }
     @Test fun beginLicht() = begin("begin"); @Test fun beginDonker() = begin("begin-donker", true)
-    @Test fun beginFoto() = begin("begin-foto") { it.satelliet = true; it.schuin = true; it.midden = 52.21 to 5.96 }; @Test fun beginVlaanderen() = begin("begin-vlaanderen", true) { it.satelliet = true; it.midden = 51.05 to 3.72 }; @Test fun beginGeenFoto() = begin("begin-geenfoto") { it.satelliet = true; it.midden = 50.94 to 6.96 }; @Test fun fotoVraag() = begin("begin-fotovraag") { it.vraagtFoto = true }
+    @Test fun beginFoto() = begin("begin-foto") { it.navi.zet(NaviKeuzes(begin = "satelliet", foto = true)); it.midden = 52.21 to 5.96 }; @Test fun beginVlaanderen() = begin("begin-vlaanderen", true) { it.navi.zet(NaviKeuzes(begin = "satelliet", foto = true)); it.midden = 51.05 to 3.72 }; @Test fun beginGeenFoto() = begin("begin-geenfoto") { it.navi.zet(NaviKeuzes(begin = "satelliet", foto = true)); it.midden = 50.94 to 6.96 }; @Test fun fotoVraag() = begin("begin-fotovraag") { it.vraagtFoto = false }
     @Test fun welkom() = begin("welkom", s = Stand())
     @Test fun instellingen() = begin("instellingen") { it.instellingen = true }
     @Test fun privacy() = begin("privacy") { it.privacy = true }; @Test fun privacyDonker() = begin("privacy-donker", true) { it.privacy = true }
@@ -43,7 +43,7 @@ class BeeldTest {
     @Test @Config(sdk = [34], qualifiers = "w320dp-h600dp-xhdpi", fontScale = 1.5f) fun naviKlein() = rit("navi-klein", "navi")
     @Test @Config(sdk = [34], qualifiers = "w891dp-h411dp-land-xhdpi") fun liggend() = rit("liggend", "rijstrook")
     @Test fun bestemming() = blad("bestemming") { remember { plekken() }; BestemmingInhoud(app.staat, false, {}) {} }
-    @Test fun melden() = blad("melden") { MeldInhoud(Rit.MELDINGEN) {} }
+    @Test fun melden() = blad("melden") { MeldInhoud(Rit.MELDINGEN, {}) { _, _ -> } }; @Test fun melden2() = blad("melden2", true) { MeldInhoud(Rit.MELDINGEN, {}, 1) { _, _ -> } }; @Test fun meldenLimiet() = blad("melden-limiet") { MeldInhoud(Rit.MELDINGEN, {}, 0, true) { _, _ -> } }
     @Test fun vertrek() = blad("vertrek") { VertrekInhoud(Vertrek(true, Vertrek.straks(9 * 60)), 3000, "Amersfoort", {}, {}) }
     @Test fun thuis() = blad("thuis") { EigenPlekInhoud("Thuis", null, false, Punt(52.2, 5.9), false, { _, _ -> }, {}) }
 

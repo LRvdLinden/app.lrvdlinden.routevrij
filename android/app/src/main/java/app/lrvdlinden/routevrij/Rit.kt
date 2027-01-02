@@ -262,20 +262,20 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
 
     /** Flitsers melden kan alleen in Nederland; daarbuiten is ervoor waarschuwen vaak verboden. De server beslist precies, hier volstaat grof. */
     private fun inNl(la: Double, lo: Double) = la in 50.75..53.6 && lo in 3.3..7.25
-    val meldKeuzes get() = MELDINGEN.filter { it.first != "flitser" || fix?.let { p -> inNl(p.latitude, p.longitude) } ?: (Taal.land == "NL") }
+    val meldKeuzes get() = MELDINGEN.filter { it.first !in ALLEEN_NL || fix?.let { p -> inNl(p.latitude, p.longitude) } ?: (Taal.land == "NL") }
 
     /** Meldt iets op de plek waar je nu bent. Alleen na een tik van de gebruiker. */
-    fun meld(soort: String) { if (MELDINGEN.none { it.first == soort }) return
+    fun meld(soort: String, waarde: Int? = null) { if (MELDINGEN.none { it.first == soort }) return
         scope.launch {
             val los = !bezig; if (los) volgGps(); var n = 0; fun vers() = fix?.takeIf { System.currentTimeMillis() - it.time < 30_000 }
             while (vers() == null && n++ < 25) delay(200); val h = vers(); if (los && !bezig) stopGps()
             if (h == null) { zegBericht(tr("We weten niet waar je bent. Zet je locatie aan.")); return@launch }
-            runCatching { Net.melding(soort, Punt(h.latitude, h.longitude), if (h.hasBearing() && h.speed > 3) h.bearing.toInt() else null, navi.nummer) }
-                .onSuccess { eigen += it; listOf("v", "f", "b").forEach { x -> gezegd += x + it }; zegBericht(tr("Dank je, gemeld")); laatsteVerkeer = minOf(laatsteVerkeer, nuSec() - 110); laatsteRond = minOf(laatsteRond, nuSec() - 50) }
-                .onFailure { if (it is CancellationException) throw it; zegBericht((it as? ServerFout)?.tekst?.takeIf { Taal.code == "nl" } ?: if (it is ServerFout && soort == "flitser" && !inNl(h.latitude, h.longitude)) tr("Een flitser melden kan alleen in Nederland.") else if (it is ServerFout) tr("Melden lukt nu niet. Probeer het zo nog eens.") else tr("Melden lukt niet zonder internet.")) }
+            runCatching { Net.melding(soort, Punt(h.latitude, h.longitude), if (h.hasBearing() && h.speed > 3) h.bearing.toInt() else null, navi.nummer, waarde) }
+                .onSuccess { eigen += it; listOf("v", "f", "b").forEach { x -> gezegd += x + it }; when (soort) { "spookrijder", "persoon" -> zegBericht(tr("Gemeld. Is er direct gevaar? Bel 112."), 9000); "limiet", "verkeerscamera" -> zegBericht(tr("Dank je, we kijken het na.")); else -> zegBericht(tr("Dank je, gemeld")) }; laatsteVerkeer = minOf(laatsteVerkeer, nuSec() - 110); laatsteRond = minOf(laatsteRond, nuSec() - 50) }
+                .onFailure { if (it is CancellationException) throw it; zegBericht((it as? ServerFout)?.tekst?.takeIf { Taal.code == "nl" } ?: if (it is ServerFout && soort in ALLEEN_NL && !inNl(h.latitude, h.longitude)) tr("Dit melden kan alleen in Nederland.") else if (it is ServerFout) tr("Melden lukt nu niet. Probeer het zo nog eens.") else tr("Melden lukt niet zonder internet.")) }
         }
     }
-    fun zegBericht(t: String) { bericht = t; berichtTaak?.cancel(); berichtTaak = scope.launch { delay(4000); bericht = null } }
+    fun zegBericht(t: String, ms: Long = 4000) { bericht = t; berichtTaak?.cancel(); berichtTaak = scope.launch { delay(ms); bericht = null } }
     private fun vraagNog(l: MutableList<Vraag>) { val x = l.firstOrNull { it.mid !in eigen }; l.clear(); if (x == null || bevestig != null || voorstel != null) return
         bevestig = Bevestig(x, System.currentTimeMillis() + 8000); vraagTaak?.cancel(); vraagTaak = scope.launch { delay(8000); bevestig = null } }
     fun antwoord(ja: Boolean) { val x = bevestig?.vraag ?: return; vraagTaak?.cancel(); bevestig = null; zegBericht(tr("Dank je wel")); scope.launch { runCatching { Net.stem(x.mid, ja, navi.nummer) } } }
@@ -305,7 +305,9 @@ class Rit(private val c: Context, private val staat: Staat, private val scope: C
 
     companion object {
         /** Wat je kunt melden: soort voor de server en de naam op de knop. */
-        val MELDINGEN get() = listOf("flitser" to tr("Flitser"), "file" to tr("File"), "ongeval" to tr("Ongeval"), "pech" to tr("Stilstaande auto"), "obstakel" to tr("Iets op de weg"), "zicht" to tr("Slecht zicht"), "glad" to tr("Glad"))
+        val MELDINGEN get() = listOf("flitser" to tr("Flitser"), "flitspaal" to tr("Flitspaal"), "pech" to tr("Stilstaand voertuig"), "ongeval" to tr("Ongeval"), "werk" to tr("Werkzaamheden"), "file" to tr("File"), "wegdek" to tr("Slecht wegdek"), "obstakel" to tr("Voorwerp"), "dier" to tr("Dier op de weg"), "persoon" to tr("Persoon op de weg"), "spookrijder" to tr("Spookrijder"), "glad" to tr("Slipgevaar"), "limiet" to tr("Maximumsnelheid"), "verkeerscamera" to tr("Verkeerscamera"), "zicht" to tr("Slecht zicht"))
+        /** Alleen in Nederland: waarschuwen voor controles mag elders niet, of we hebben er geen kaart van. */
+        val ALLEEN_NL = setOf("flitser", "flitspaal", "verkeerscamera")
         val LANGS get() = listOf("koffie" to tr("Koffie"), "toilet" to tr("Toilet"), "supermarkt" to tr("Supermarkt"), "eten" to tr("Eten"))
     }
 }

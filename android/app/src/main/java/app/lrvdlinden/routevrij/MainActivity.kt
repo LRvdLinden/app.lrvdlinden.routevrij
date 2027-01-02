@@ -87,8 +87,7 @@ class MainActivity : ComponentActivity() {
     val dpi = LocalDensity.current.density
     val rechts: @Composable () -> Unit = {
         GlasKnop(Icons.Outlined.AssistantDirection, tr("Navigeren of meerijden")) { staat.naviZoek = true }
-        KaartKnop(Icons.Outlined.Layers, tr("Satellietbeeld"), staat.satelliet) { staat.wisselSatelliet() }
-        KaartKnop(null, tr("Kaart in 3D"), staat.schuin, "3D") { staat.schuin = !staat.schuin }
+        KaartKeuze(navi.keuzes.begin) { staat.kiesKaart(false, it) }
         GlasKnop(Icons.Outlined.NearMe, tr("Naar mijn locatie")) { if (staat.magLocatie()) staat.locatie(true) else vraag.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)) }
     }
     val links: @Composable () -> Unit = {
@@ -121,13 +120,11 @@ class MainActivity : ComponentActivity() {
         }
         }
     }
-    if (staat.vraagtFoto) androidx.compose.material3.AlertDialog({ staat.vraagtFoto = false }, { androidx.compose.material3.TextButton({ staat.fotoAkkoord() }) { Text(tr("Zet aan"), fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton({ staat.vraagtFoto = false }) { Text(tr("Annuleren")) } },
-        title = { Groot(tr("Satellietbeeld aanzetten?"), maat = 24) }, text = { Text(tr("De foto's komen van de overheid: PDOK in Nederland en Digitaal Vlaanderen in België. Zij zien je IP-adres en welk stuk kaart je bekijkt. Digitaal Vlaanderen bewaart dat hooguit 90 dagen. Zonder satellietbeeld gaat er niets naar hen toe."), Modifier.verticalScroll(rememberScrollState())) }, containerColor = K.vlak)
 }
 /** Van wie de luchtfoto is, of eerlijk dat we er hier geen hebben. */
 @Composable private fun FotoRegel(midden: Pair<Double, Double>?) { val g = midden?.let { Luchtfoto.gebied(it.first, it.second) }
     if (midden != null && g == null) Text(tr("Hier hebben we geen satellietbeeld, alleen in Nederland en Vlaanderen."), Modifier.padding(14.dp, 0.dp, 14.dp, 10.dp).glas(K.copy(glas = K.grond), RoundedCornerShape(18.dp)).padding(14.dp, 10.dp), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, textAlign = TextAlign.Center)
-    else Text(if (g == Luchtfoto.Gebied.VLAANDEREN) "Bron: Luchtopnamen Digitaal Vlaanderen" else "Beeldmateriaal.nl, PDOK (CC BY 4.0)", Modifier.padding(bottom = 8.dp).clip(RoundedCornerShape(6.dp)).background(K.glas).padding(6.dp, 1.dp), K.tekst, fontSize = 11.sp, lineHeight = 15.sp) }
+    else Text(KaartSoort.bron(g ?: Luchtfoto.Gebied.NEDERLAND), Modifier.padding(bottom = 8.dp).clip(RoundedCornerShape(6.dp)).background(K.glas).padding(6.dp, 1.dp), K.tekst, fontSize = 11.sp, lineHeight = 15.sp) }
 @Composable private fun Tegel(icoon: androidx.compose.ui.graphics.vector.ImageVector, t: String, vol: Boolean, m: Modifier, klik: () -> Unit) { val vlak = if (!vol) K.vlak else if (K.donker) Limoen else Paars; val voor = if (!vol) K.tekst else if (K.donker) Inkt else Color.White
     Column(m.fillMaxHeight().heightIn(min = 76.dp).clip(RoundedCornerShape(20.dp)).background(vlak).clickable(role = Role.Button, onClick = klik).padding(14.dp, 12.dp), Arrangement.spacedBy(6.dp)) { Icon(if (vol) icoon else Icons.Outlined.Add, null, Modifier.size(24.dp), if (vol) voor else K.accent); Text(t, color = voor, fontWeight = FontWeight.Bold, fontSize = 16.sp, maxLines = 1) } }
 
@@ -137,7 +134,8 @@ class MainActivity : ComponentActivity() {
     if (staat.naviZoek) NaviZoek(staat) { staat.naviZoek = false }
     if (rit.waar) Blad({ rit.waar = false }) { WaarBenIk(staat) }
     staat.eigen?.let { w -> EigenPlekBlad(staat, w) { staat.eigen = null } }
-    if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud(rit.meldKeuzes) { staat.meldt = false; rit.meld(it) } }
+    if (staat.meldt) Blad({ staat.meldt = false }) { MeldInhoud(rit.meldKeuzes, { staat.meldt = false }) { w, n -> staat.meldt = false; rit.meld(w, n) } }
+    FotoVraag(staat)
     if (!rit.bezig || staat.naviPagina) rit.bericht?.let { Bericht(it, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(20.dp, 0.dp, 20.dp, 24.dp)) }
     staat.wacht?.let { o -> androidx.compose.material3.AlertDialog({ staat.wacht = null }, { androidx.compose.material3.TextButton({ staat.voer(o) }) { Text(tr("Stop en ga verder"), fontWeight = FontWeight.Bold) } }, dismissButton = { androidx.compose.material3.TextButton({ staat.wacht = null }) { Text(tr("Blijf rijden")) } },
         title = { Groot(tr("Je bent al onderweg"), maat = 24) }, text = { Text(tr("Je rijdt naar %1. Wil je die rit stoppen?", rit.doel?.naam.orEmpty())) }, containerColor = K.vlak) }
@@ -175,22 +173,17 @@ class MainActivity : ComponentActivity() {
         val pad = androidx.compose.ui.graphics.Path().apply { p(0f, -96f).let { moveTo(it.x, it.y) }; p(74f, 40f).let { lineTo(it.x, it.y) }; p(0f, 18f).let { lineTo(it.x, it.y) }; p(-74f, 40f).let { lineTo(it.x, it.y) }; close() }
         drawPath(pad, pijl); drawPath(pad, pijl, style = androidx.compose.ui.graphics.drawscope.Stroke(18 * u, join = androidx.compose.ui.graphics.StrokeJoin.Round)) } }
 
-/** De donkere kaartstijl heeft zelf geen hoogte in de gebouwen; in 3D wil je die wel zien. */
-private fun gebouwen(s: org.maplibre.android.maps.Style) { val id = s.sources.firstOrNull { it is org.maplibre.android.style.sources.VectorSource }?.id ?: return
-    s.addLayer(org.maplibre.android.style.layers.FillExtrusionLayer("rv_3d", id).apply { sourceLayer = "building"; minZoom = 14f }.withProperties(org.maplibre.android.style.layers.PropertyFactory.fillExtrusionColor("#3B2F60"), org.maplibre.android.style.layers.PropertyFactory.fillExtrusionOpacity(.7f),
-        org.maplibre.android.style.layers.PropertyFactory.fillExtrusionHeight(org.maplibre.android.style.expressions.Expression.get("render_height")), org.maplibre.android.style.layers.PropertyFactory.fillExtrusionBase(org.maplibre.android.style.expressions.Expression.get("render_min_height")))) }
-
 /** Rustige kaart zonder rit. Volgt je niet: hij springt alleen naar je toe als je erom vraagt. */
 @Composable fun BeginKaart(staat: Staat, m: Modifier) { val c = LocalContext.current; val donker = K.donker; val dpi = androidx.compose.ui.platform.LocalDensity.current.density
     var kaart by remember(donker) { mutableStateOf<org.maplibre.android.maps.MapLibreMap?>(null) }; var stijl by remember(donker) { mutableStateOf<org.maplibre.android.maps.Style?>(null) }
     val v = remember(donker) { val h = staat.hier; org.maplibre.android.MapLibre.getInstance(c.applicationContext); Luchtfoto.voorbereid()
         org.maplibre.android.maps.MapView(c, org.maplibre.android.maps.MapLibreMapOptions.createFromAttributes(c).textureMode(true).logoEnabled(false).compassEnabled(false).camera(org.maplibre.android.camera.CameraPosition.Builder().target(org.maplibre.android.geometry.LatLng(h?.first ?: 51.6, h?.second ?: 5.6)).zoom(if (h == null) 6.3 else 14.5).build())).apply { onCreate(null); onStart(); onResume()
             getMapAsync { k -> k.uiSettings.attributionGravity = android.view.Gravity.BOTTOM or android.view.Gravity.START; kaart = k
-                var gebaar = false; k.addOnCameraMoveStartedListener { gebaar = it == org.maplibre.android.maps.MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE }
-                k.addOnCameraIdleListener { val p = k.cameraPosition; p.target?.let { staat.midden = it.latitude to it.longitude }; if (gebaar) staat.schuin = p.tilt > 20 } } } }
-    LaunchedEffect(kaart, staat.satelliet) { val k = kaart ?: return@LaunchedEffect; stijl = null
-        k.setStyle(if (donker && !staat.satelliet) "https://tiles.openfreemap.org/styles/dark" else "https://tiles.openfreemap.org/styles/liberty") { s -> s.addSource(org.maplibre.android.style.sources.GeoJsonSource("ik")); s.addImage("ik", RitBeeld.icoon("stip", (44 * dpi).toInt()))
-            if (staat.satelliet) Luchtfoto.leg(s) else if (donker) gebouwen(s)
+                k.uiSettings.isTiltGesturesEnabled = false
+                k.addOnCameraIdleListener { val p = k.cameraPosition; p.target?.let { staat.midden = it.latitude to it.longitude } } } } }
+    LaunchedEffect(kaart, staat.navi.keuzes.begin) { val k = kaart ?: return@LaunchedEffect; stijl = null
+        k.setStyle(KaartSoort.stijl(staat.navi.keuzes.begin, donker)) { s -> s.addSource(org.maplibre.android.style.sources.GeoJsonSource("ik")); s.addImage("ik", RitBeeld.icoon("stip", (44 * dpi).toInt()))
+            if (staat.satelliet) Luchtfoto.leg(s) else if (donker && staat.schuin) KaartSoort.gebouwen(s)
             s.addLayer(org.maplibre.android.style.layers.SymbolLayer("l_ik", "ik").withProperties(org.maplibre.android.style.layers.PropertyFactory.iconImage("ik"), org.maplibre.android.style.layers.PropertyFactory.iconAllowOverlap(true))); stijl = s } }
     LaunchedEffect(kaart, staat.paneelHoog) { kaart?.uiSettings?.setAttributionMargins((10 * dpi).toInt(), 0, 0, staat.paneelHoog + (8 * dpi).toInt()) }
     LaunchedEffect(kaart, staat.schuin) { val k = kaart ?: return@LaunchedEffect; val p = k.cameraPosition

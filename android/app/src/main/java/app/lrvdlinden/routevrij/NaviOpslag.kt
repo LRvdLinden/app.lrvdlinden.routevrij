@@ -11,22 +11,24 @@ import java.util.UUID
 /** Alles van Instellingen > Navigatie. */
 data class NaviKeuzes(
     val icoon: String = "pijl", val snelweg: Boolean = false, val tol: Boolean = false, val veer: Boolean = false, val rustig: Boolean = false, val omrijden: Boolean = true,
-    val noord: Boolean = false, val drieD: Boolean = true, val stil: Boolean = false, val volume: Int = 1, val alleenLetOp: Boolean = false,
+    val noord: Boolean = false, val kaart: String = "3d", val stil: Boolean = false, val volume: Int = 1, val alleenLetOp: Boolean = false,
     val files: Boolean = true, val ongevallen: Boolean = true, val werk: Boolean = true, val bruggen: Boolean = true, val lichten: Boolean = true, val teHard: Boolean = false,
     val flits: Boolean = false, val anderen: Boolean = true, val bevestig: Boolean = true,
     /** Tekstborden (belangrijk, alles of uit) en hectometerpalen, alleen in Nederland. */
-    val borden: String = "belangrijk", val bordStem: Boolean = true, val palen: Boolean = true) {
+    val borden: String = "belangrijk", val bordStem: Boolean = true, val palen: Boolean = true,
+    /** Zie KaartSoort. 'foto': de uitleg bij het satellietbeeld is gelezen. */ val begin: String = "normaal", val foto: Boolean = false) {
+    val drieD get() = kaart != KaartSoort.NORMAAL
     /** Een dichte weg, een rood kruis en een ambulance laten we altijd zien. */
-    fun toont(m: NaviMelding) = (anderen || !m.gebruiker) && when (m.soort) { "file" -> files; "ongeval", "pech", "obstakel", "zicht", "glad" -> ongevallen; "werk" -> werk; "brug" -> bruggen; else -> true }
+    fun toont(m: NaviMelding) = (anderen || !m.gebruiker) && when (m.soort) { "file" -> files; "ongeval", "pech", "obstakel", "zicht", "glad", "dier", "persoon", "wegdek" -> ongevallen; "werk" -> werk; "brug" -> bruggen; else -> true }
     /** Wat de server mag vermijden; de volgorde ligt vast, zodat dezelfde vraag ook uit de tussenopslag kan komen. */
     val vermijd get() = listOfNotNull("snelweg".takeIf { snelweg }, "tol".takeIf { tol }, "veer".takeIf { veer })
-    fun json() = JSONObject().put("icoon", icoon).put("snelweg", snelweg).put("tol", tol).put("veer", veer).put("rustig", rustig).put("omrijden", omrijden).put("noord", noord).put("drieD", drieD).put("stil", stil).put("volume", volume).put("alleenLetOp", alleenLetOp)
+    fun json() = JSONObject().put("icoon", icoon).put("snelweg", snelweg).put("tol", tol).put("veer", veer).put("rustig", rustig).put("omrijden", omrijden).put("noord", noord).put("kaart", kaart).put("begin", begin).put("foto", foto).put("stil", stil).put("volume", volume).put("alleenLetOp", alleenLetOp)
         .put("files", files).put("ongevallen", ongevallen).put("werk", werk).put("bruggen", bruggen).put("lichten", lichten).put("teHard", teHard).put("flits", flits).put("anderen", anderen).put("bevestig", bevestig).put("borden", borden).put("bordStem", bordStem).put("palen", palen)
     companion object {
         val ICONEN get() = listOf("pijl" to tr("Pijl"), "auto" to tr("Auto"), "stip" to tr("Stip"))
         fun lees(o: JSONObject, s: NaviKeuzes = NaviKeuzes()) = NaviKeuzes(o.optString("icoon").takeIf { i -> ICONEN.any { it.first == i } } ?: s.icoon, o.optBoolean("snelweg", s.snelweg), o.optBoolean("tol", s.tol), o.optBoolean("veer", s.veer), o.optBoolean("rustig", s.rustig), o.optBoolean("omrijden", s.omrijden),
-            o.optBoolean("noord", s.noord), o.optBoolean("drieD", s.drieD), o.optBoolean("stil", s.stil), o.optInt("volume", s.volume).coerceIn(0, 2), o.optBoolean("alleenLetOp", s.alleenLetOp), o.optBoolean("files", s.files), o.optBoolean("ongevallen", s.ongevallen), o.optBoolean("werk", s.werk), o.optBoolean("bruggen", s.bruggen),
-            o.optBoolean("lichten", s.lichten), o.optBoolean("teHard", s.teHard), o.optBoolean("flits", s.flits), o.optBoolean("anderen", s.anderen), o.optBoolean("bevestig", s.bevestig), o.optString("borden").takeIf { it in BORDKEUZES } ?: s.borden, o.optBoolean("bordStem", s.bordStem), o.optBoolean("palen", s.palen))
+            o.optBoolean("noord", s.noord), o.optString("kaart").takeIf { it in KaartSoort.ALLE } ?: if (o.has("drieD")) (if (o.optBoolean("drieD")) "3d" else "normaal") else s.kaart, o.optBoolean("stil", s.stil), o.optInt("volume", s.volume).coerceIn(0, 2), o.optBoolean("alleenLetOp", s.alleenLetOp), o.optBoolean("files", s.files), o.optBoolean("ongevallen", s.ongevallen), o.optBoolean("werk", s.werk), o.optBoolean("bruggen", s.bruggen),
+            o.optBoolean("lichten", s.lichten), o.optBoolean("teHard", s.teHard), o.optBoolean("flits", s.flits), o.optBoolean("anderen", s.anderen), o.optBoolean("bevestig", s.bevestig), o.optString("borden").takeIf { it in BORDKEUZES } ?: s.borden, o.optBoolean("bordStem", s.bordStem), o.optBoolean("palen", s.palen), o.optString("begin").takeIf { it in KaartSoort.ALLE } ?: s.begin, o.optBoolean("foto", s.foto))
     }
 }
 

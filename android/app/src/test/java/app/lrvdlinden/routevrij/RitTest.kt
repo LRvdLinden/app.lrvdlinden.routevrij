@@ -62,6 +62,8 @@ class RitTest {
     @Test fun verkeerslichtInDeZin() { val i = basis.stappen.indexOfFirst { it.zin.startsWith("Sla") && it.m > 300 }; val o = Spoor(basis).stapOp[i]; val v = Voortgang(basis.copy(lichten = listOf(o.toInt() + 20))); val l = ArrayList<String>(); var m = maxOf(0.0, o - 400)
         while (m < o) { m += 12; val p = v.spoor.plek(m); v.gps(p.lat, p.lon, 12.0, null, 5.0, true); l += v.zeggen; v.zeggen.clear() }
         assertTrue(l.toString(), l.any { it.contains("la bij de verkeerslichten ") }) }
+    @Test fun spookrijderGaatVoor() { fun m(s: String, op: Int) = Spoor(basis).plek(op.toDouble()).let { NaviMelding(s, s, NaviTekst.standaard(s), it.lat, it.lon, op, 0, 0, 0, null, null) }
+        val v = Voortgang(basis.copy(verkeer = listOf(m("verkeerscamera", 10_500), m("pech", 11_000), m("spookrijder", 14_000)))); rijd(v, 9900.0, 10_100.0, 90.0, 0); assertTrue(v.waarschuwen.first(), v.waarschuwen.first().contains("spookrijder") && "haal niet in" in v.waarschuwen.first()); assertEquals("pech", v.straks?.soort) }
     @Test fun wegwerkUitEnBrugAan() { fun m(s: String, g: Boolean = false) = NaviMelding(s, s, s, 0.0, 0.0, 0, 0, 0, 0, null, null, gebruiker = g)
         val k = NaviKeuzes(werk = false, files = false, anderen = false)
         assertFalse(k.toont(m("werk"))); assertFalse(k.toont(m("file"))); assertTrue(k.toont(m("brug"))); assertFalse(k.toont(m("pech", true))); assertTrue(k.toont(m("hulpdienst"))); assertTrue(k.toont(m("dicht"))) }

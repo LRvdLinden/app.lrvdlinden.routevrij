@@ -97,7 +97,15 @@ private fun plaatje(c: CarContext, res: Int) = CarIcon.Builder(IconCompat.create
 private fun grens(c: CarContext, soort: Int, std: Int) = runCatching { c.getCarService(ConstraintManager::class.java).getContentLimit(soort) }.getOrDefault(std).coerceAtLeast(2)
 
 /** Een regel in een lijst op het autoscherm. */
-class AutoRegel(val titel: String, val onder: String? = null, val beeld: Int? = null, val klik: () -> Unit)
+class AutoRegel(val titel: String, val onder: String? = null, val beeld: Int? = null, val bord: Int? = null, val klik: () -> Unit)
+/** Rooster met grote ronde iconen. Wat er niet op past staat achter "Meer". */
+internal class AutoRooster(c: CarContext, private val titel: String, private val regels: () -> List<AutoRegel>) : Screen(c) {
+    override fun onGetTemplate(): Template { val l = regels(); val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID, 6); val toon = if (l.size > n) l.take(n - 1) + AutoRegel(tr("Meer"), beeld = R.drawable.ic_meer) { screenManager.push(AutoRooster(carContext, titel) { regels().drop(n - 1) }) } else l
+        return GridTemplate.Builder().setTitle(titel).setHeaderAction(Action.BACK).setSingleList(ItemList.Builder().apply { toon.forEach { x -> addItem(GridItem.Builder().setTitle(x.titel).setImage(x.bord?.let { beeld(snelheidsbord(it)) } ?: plaatje(carContext, x.beeld!!), GridItem.IMAGE_TYPE_LARGE).setOnClickListener { x.klik() }.build()) } }.build()).build() }
+    private fun beeld(b: Bitmap) = CarIcon.Builder(IconCompat.createWithBitmap(b)).build()
+    private fun snelheidsbord(n: Int): Bitmap { val b = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888); val k = Canvas(b); val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG); p.color = 0xFFC3261C.toInt(); k.drawCircle(64f, 64f, 64f, p); p.color = -1; k.drawCircle(64f, 64f, 49f, p)
+        p.color = 0xFF1C1533.toInt(); p.textSize = if (n > 99) 46f else 56f; p.isFakeBoldText = true; p.textAlign = android.graphics.Paint.Align.CENTER; k.drawText("$n", 64f, 64f - (p.ascent() + p.descent()) / 2, p); return b }
+}
 /** Lijst met tikbare regels. Tijdens het rijden mogen er meestal zes in beeld; wat er niet op past staat achter "Meer". Null is nog laden. */
 internal class AutoLijst(c: CarContext, private val titel: String, private val leeg: String = tr("Niets gevonden"), private val regels: () -> List<AutoRegel>?) : Screen(c) {
     override fun onGetTemplate(): Template { val l = regels(); val b = ListTemplate.Builder().setTitle(titel).setHeaderAction(Action.BACK); if (l == null) return b.setLoading(true).build()
@@ -170,7 +178,10 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
     private fun terug() { runCatching { screenManager.popToRoot() } }
     private fun bestemmingen() = AutoLijst(carContext, tr("Recent en opgeslagen")) { val navi = staat.navi
         navi.routes.map { r -> AutoRegel(r.naam, routeOnder(r)) { terug(); rit.begin(r.doel, r.tussen, r.modus) } } + (navi.favorieten + navi.recent.filterNot(navi::isFavoriet)).map { p -> AutoRegel(p.naam, if (navi.isFavoriet(p)) tr("Favoriet") else null) { terug(); rit.begin(p) } } }
-    private fun melden() = AutoLijst(carContext, tr("Melden")) { rit.meldKeuzes.map { (w, t) -> AutoRegel(t, beeld = beeldVan(w)) { terug(); rit.meld(w) } } }
+    private fun melden() = AutoRooster(carContext, tr("Melden")) { rit.meldKeuzes.map { (w, t) -> AutoRegel(t, beeld = beeldVan(w)) { if (w == "limiet") screenManager.push(limieten()) else { terug(); rit.meld(w) } } } }
+    private fun limieten() = AutoRooster(carContext, tr("Welke snelheid geldt hier?")) { listOf(30, 50, 60, 70, 80, 100, 120, 130).map { n -> AutoRegel("$n", bord = n) { terug(); rit.meld("limiet", n) } } }
+    /** Normaal, 3D of satelliet. De uitleg bij het satellietbeeld lees je één keer op je telefoon, niet tijdens het rijden. */
+    private fun kaarten() = AutoLijst(carContext, tr("Kaart")) { val k = staat.navi.keuzes; KaartSoort.ALLE.map { s -> AutoRegel(KaartSoort.naam(s), if (s == k.kaart) tr("Gekozen") else null) { terug(); if (s == KaartSoort.SATELLIET && !k.foto) toast(tr("Zet satelliet eerst één keer aan op je telefoon.")) else staat.kiesKaart(true, s) } } }
     private fun meer() = AutoLijst(carContext, tr("Je rit")) { listOfNotNull(AutoRegel(tr("Stop langs de route"), tr("Koffie, toilet, supermarkt of eten")) { screenManager.push(langs()) }, AutoRegel(tr("Tussenstop zoeken"), tr("Adres of plaats")) { screenManager.push(AutoZoek(carContext, staat, true)) },
         rit.via.firstOrNull()?.let { x -> AutoRegel(tr("Sla volgende stop over"), x.naam) { terug(); rit.slaOver() } }, AutoRegel(if (rit.stil) tr("Stem aan") else tr("Stem uit")) { rit.wisselStem(); terug() }, AutoRegel(if (rit.overzicht) tr("Terug naar de rit") else tr("Hele route")) { rit.overzicht = !rit.overzicht; terug() }) }
     private fun langs() = AutoLijst(carContext, tr("Langs de route")) { Rit.LANGS.map { (w, t) -> AutoRegel(t) { screenManager.push(gevonden(w, t)) } } }
@@ -189,6 +200,7 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
     private fun bericht(t: String?, onder: String? = null, vararg knoppen: Action = arrayOf(knop(tr("Sluit")) { rit.stop() })): Template = NavigationTemplate.Builder().setActionStrip(balk(*knoppen)).apply { if (t == null) setNavigationInfo(RoutingInfo.Builder().setLoading(true).build()) else setNavigationInfo(MessageInfo.Builder(t).apply { onder?.let { setText(it) } }.build()) }.build()
     private fun meerijden(): Template { val m = rit.mee; val f = m?.flits; val x = m?.straks
         return NavigationTemplate.Builder().setBackgroundColor(PAARS).setActionStrip(balk(knop(tr("Melden")) { screenManager.push(melden()) }, knop(tr("Zoeken")) { screenManager.push(AutoZoek(carContext, staat)) }, knop(tr("Stop")) { rit.stop() }))
+            .apply { if (niveau >= 2) setMapActionStrip(balk(icoon(R.drawable.ic_lagen) { screenManager.push(kaarten()) })) }
             .apply { val (kop, onder, b) = if (f != null) Triple(NaviTekst.flits(f.first.soort), tr("Over %1", NaviTekst.afstand(f.second)), f.first.soort) else if (x != null) Triple(NaviTekst.melding(x.first), tr("Over %1", NaviTekst.afstand(x.second)), x.first.soort) else return@apply
                 setNavigationInfo(MessageInfo.Builder(kop).setText(onder).setImage(plaatje(carContext, beeldVan(b))).build()) }.build() }
 
@@ -211,7 +223,7 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
         return NavigationTemplate.Builder().setNavigationInfo(info).setDestinationTravelEstimate(duurNaar(rit.restSeconden, g.restMeters)).setBackgroundColor(PAARS)
             // hooguit vier knoppen; op de kaart zelf alleen iconen
             .setActionStrip(balk(knop(tr("Melden")) { screenManager.push(melden()) }, knop(tr("Meer")) { screenManager.push(meer()) }, knop(tr("Stop")) { rit.stop() }))
-            .apply { if (niveau >= 2) setMapActionStrip(balk(icoon(if (rit.stil) R.drawable.ic_stem_uit else R.drawable.ic_stem) { rit.wisselStem() }, icoon(if (rit.overzicht) R.drawable.ic_meerijden else R.drawable.ic_overzicht) { rit.overzicht = !rit.overzicht })) }.build()
+            .apply { if (niveau >= 2) setMapActionStrip(balk(icoon(if (rit.stil) R.drawable.ic_stem_uit else R.drawable.ic_stem) { rit.wisselStem() }, icoon(if (rit.overzicht) R.drawable.ic_meerijden else R.drawable.ic_overzicht) { rit.overzicht = !rit.overzicht }, icoon(R.drawable.ic_lagen) { screenManager.push(kaarten()) })) }.build()
     }
     private companion object { val PAARS = CarColor.createCustom(0xFF44209A.toInt(), 0xFF44209A.toInt()) }
 }

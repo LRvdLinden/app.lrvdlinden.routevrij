@@ -110,7 +110,7 @@ object NaviTekst {
     fun straks(s: NaviStap) = when (s.soort) { "aankomst" -> tr("ben je er"); "stop" -> tr("ben je bij je tussenstop"); else -> null }
     fun flits(soort: String) = when (soort) { "roodlicht" -> tr("Roodlichtcamera"); "traject" -> tr("Trajectcontrole"); "flitser" -> tr("Snelheidscontrole"); else -> tr("Flitspaal") }
     fun standaard(soort: String) = when (soort) { "file" -> tr("Langzaam verkeer"); "ongeval" -> tr("Ongeval"); "pech" -> tr("Stilstaande auto"); "obstakel" -> tr("Iets op de weg"); "werk" -> tr("Wegwerkzaamheden"); "dicht" -> tr("Weg afgesloten"); "brug" -> tr("Brug open"); "zicht" -> tr("Slecht zicht"); "glad" -> tr("Gladde weg")
-        "hulpdienst" -> tr("Er nadert een ambulance. Maak rustig ruimte"); "flitspaal", "roodlicht", "traject", "flitser" -> flits(soort); else -> tr("Melding") }
+        "hulpdienst" -> tr("Er nadert een ambulance. Maak rustig ruimte"); "flitspaal", "roodlicht", "traject", "flitser" -> flits(soort); "dier" -> tr("Dier op de weg"); "persoon" -> tr("Persoon op de weg"); "spookrijder" -> tr("Spookrijder"); "wegdek" -> tr("Slecht wegdek"); "verkeerscamera" -> tr("Verkeerscamera"); else -> tr("Melding") }
     /** Wanneer de stem iets zegt: hoe harder je rijdt, hoe eerder. */
     fun momenten(kmu: Double) = if (kmu >= 80) listOf(2000.0, 800.0, 250.0) else if (kmu >= 45) listOf(800.0, 300.0, 80.0) else listOf(250.0, 90.0, 25.0)
     fun duur(s: Int): String { val m = max(1, Math.round(s / 60.0).toInt()); return if (m < 60) tr("%1 min", m) else if (m % 60 == 0) tr("%1 uur", m / 60) else tr("%1 u %2 min", m / 60, m % 60) }
@@ -134,7 +134,8 @@ data class Vraag(val mid: String, val soort: String, val tekst: String)
 fun flitsZin(x: NaviFlits, d: Double): String { val hier = d < 60; val op = NaviTekst.gesproken(d); val max = if (x.limiet > 0) " " + tr("De maximumsnelheid is %1.", x.limiet) else ""
     return (when (x.soort) { "traject" -> if (hier) tr("Let op. Hier begint een trajectcontrole.") else tr("Let op. Over %1 begint een trajectcontrole.", op); "flitser" -> if (hier) tr("Let op. Hier is een snelheidscontrole gemeld.") else tr("Let op. Over %1 is een snelheidscontrole gemeld.", op)
         "roodlicht" -> if (hier) tr("Let op. Hier een roodlichtcamera.") else tr("Let op. Over %1 een roodlichtcamera.", op); else -> if (hier) tr("Let op. Hier een flitspaal.") else tr("Let op. Over %1 een flitspaal.", op) }) + max }
-fun letOpZin(x: NaviMelding, d: Double) = if (x.soort == "hulpdienst") tr("Let op. Er nadert een ambulance. Maak rustig ruimte.") else tr("Let op. Over %1, %2.", NaviTekst.gesproken(d), NaviTekst.melding(x).klein())
+fun letOpZin(x: NaviMelding, d: Double) = if (x.soort == "spookrijder") tr("Let op. Over ongeveer %1 is een spookrijder gemeld. Rijd rechts en haal niet in.", NaviTekst.gesproken(d)) else if (x.soort == "persoon") tr("Let op. Over %1 loopt iemand op de weg. Rijd rustig.", NaviTekst.gesproken(d))
+    else if (x.soort == "hulpdienst") tr("Let op. Er nadert een ambulance. Maak rustig ruimte.") else tr("Let op. Over %1, %2.", NaviTekst.gesproken(d), NaviTekst.melding(x).klein())
 
 /** Volgt één route: waar ben je, wat komt eraan, wat moet de stem zeggen. Zonder klok, scherm of netwerk, zodat een hele rit te testen is. */
 class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = HashSet(), private val meting: TrajectMeting = TrajectMeting(), private val modus: String = "auto", private val keuzes: () -> NaviKeuzes = { STANDAARD }) {
@@ -167,7 +168,7 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
 
     val huidig get() = route.stappen.getOrNull(stap) ?: route.stappen.last()
     val daarna get() = route.stappen.getOrNull(stap + 1)
-    val komend get() = route.verkeer.filter { it.op + it.lengte > op && keuzes().toont(it) }
+    val komend get() = route.verkeer.filter { it.soort != "verkeerscamera" && it.op + it.lengte > op && keuzes().toont(it) }
     /** De eerstvolgende twee verkeerslichten, voor op de kaart. */
     val lichten: List<Int> get() = if (!keuzes().lichten) emptyList() else route.lichten.filter { it > op - 5 }.take(2)
     private fun zin(s: NaviStap): String { val o = spoor.stapOp[stap]
@@ -193,8 +194,8 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
     private fun langs(oud: Double) { val k = keuzes(); if (!k.bevestig) return
         fun net(eind: Int) = oud < eind + 60 && op >= eind + 60
         for (x in route.verkeer) if (x.mid != null && k.toont(x) && net(x.op + x.lengte) && gezegd.add("b${x.mid}")) voorbij += Vraag(x.mid, x.soort, NaviTekst.melding(x.copy(lengte = 0)))
-        for (x in flitsen()) if (x.soort == "flitser" && net(x.op) && gezegd.add("b${x.stem}")) voorbij += Vraag(x.stem!!, x.soort, tr("Snelheidscontrole")) }
-    private fun flitsen() = keuzes().let { k -> if (!k.flits || modus != "auto") emptyList() else if (k.anderen) route.flits else route.flits.filter { it.soort != "flitser" } }
+        for (x in flitsen()) if (x.stem != null && net(x.op) && gezegd.add("b${x.stem}")) voorbij += Vraag(x.stem!!, x.soort, NaviTekst.flits(x.soort)) }
+    private fun flitsen() = keuzes().let { k -> if (!k.flits || modus != "auto") emptyList() else if (k.anderen) route.flits else route.flits.filter { it.stem == null } }
 
     private fun reken() {
         val oud = stap; while (stap < route.stappen.size - 1 && spoor.stapOp[stap] < op + 8) stap++
@@ -220,7 +221,9 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
             break
         }
         vorigTot = totStap
-        for (x in komend) if (x.soort in LET_OP) {
+        // een spookrijder gaat voor alles en komt je tegemoet: ver van tevoren waarschuwen
+        val spook = komend.firstOrNull { it.soort == "spookrijder" && it.op - op < 5000 }?.takeIf { gezegd.add("v" + it.id) }
+        if (spook != null) waarschuwen += letOpZin(spook, max(10.0, spook.op - op)) else for (x in komend) if (x.soort in LET_OP) {
             val d = x.op - op; if (d > max(600.0, kmu * 15)) break
             if (d <= 100 || !gezegd.add("v" + x.id)) continue
             waarschuwen += letOpZin(x, d); break
@@ -229,7 +232,7 @@ class Voortgang(var route: NaviRoute, private val gezegd: MutableSet<String> = H
         // een waarschuwing op een bord zeggen we één keer, op tijd om nog te kunnen kiezen
         bord?.let { b -> val d = b.op - op; if (keuzes().bordStem && d > 150 && d < max(900.0, kmu * 15)) bordZin(b, d)?.let { if (gezegd.add("b" + b.id + b.zin)) waarschuwen += it } }
     }
-    companion object { val LET_OP = setOf("file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "hulpdienst"); private val STANDAARD = NaviKeuzes(); private val PUNTEN = setOf("aankomst", "stop") }
+    companion object { val LET_OP = setOf("file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "dier", "persoon", "wegdek", "hulpdienst"); private val STANDAARD = NaviKeuzes(); private val PUNTEN = setOf("aankomst", "stop") }
 }
 
 data class Punt(val lat: Double, val lon: Double)

@@ -104,14 +104,6 @@ val MODI: List<Triple<String, String, ImageVector>> get() = listOf(Triple("auto"
     Knop(tr("Klaar"), Modifier.fillMaxWidth(), klik = klaar)
 }
 
-@Composable fun ColumnScope.MeldInhoud(soorten: List<Pair<String, String>>, meld: (String) -> Unit) {
-    Groot(tr("Wat zie je?"), maat = 28)
-    soorten.chunked(if (androidx.compose.ui.platform.LocalDensity.current.fontScale > 1.25f) 1 else 2).forEach { rij -> Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), Arrangement.spacedBy(10.dp)) { rij.forEach { (w, t) ->
-        Row(Modifier.weight(1f).fillMaxHeight().heightIn(min = 82.dp).clip(RoundedCornerShape(22.dp)).background(K.vlak).clickable(role = Role.Button) { meld(w) }.padding(12.dp), Arrangement.spacedBy(10.dp), Alignment.CenterVertically) {
-            androidx.compose.foundation.Image(androidx.compose.ui.res.painterResource(beeldVan(w)), null, Modifier.size(48.dp)); Text(t, fontWeight = FontWeight.Bold, fontSize = 17.sp) } } } }
-    Klein(if (soorten.any { it.first == "flitser" }) tr("Meld alleen als het veilig kan. Een flitser is een snelheidscontrole.") else tr("Meld alleen als het veilig kan."))
-}
-
 private sealed interface LangsStand { data object Kies : LangsStand; data class Zoekt(val soort: String) : LangsStand; data class Klaar(val soort: String, val l: List<LangsPlek>?) : LangsStand }
 @Composable fun ColumnScope.LangsInhoud(rit: Rit, kies: (Plek) -> Unit) { var st by remember { mutableStateOf<LangsStand>(LangsStand.Kies) }
     Groot(tr("Langs de route"), maat = 28)
