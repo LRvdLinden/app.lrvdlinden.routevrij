@@ -23,6 +23,7 @@ import Foundation
         let i = NaviInstellingen.shared
         i.icoon = ["navistad": .auto, "navibrug": .auto, "navilicht": .stip][s] ?? .pijl
         i.flits = ["navitraject", "naviflits", "navimee"].contains(s); i.teHard = s == "navitraject"
+        i.kaart = s.hasSuffix("sat") ? .satelliet : s.hasSuffix("plat") ? .normaal : .drieD
         if s.hasPrefix("naviinst") || s == "naviadres" { return }
         if s == "navipaal" { Staat.shared.venster = .bestemming; return }
         if s == "navibestemming" { Staat.shared.venster = .bestemming; return }
