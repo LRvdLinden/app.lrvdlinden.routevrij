@@ -2,7 +2,7 @@
 
 - Privacy is de belofte van deze app. Bij een route, verkeer of zoeken gaat nooit een toestelcode mee; alleen bij een melding of stem die de gebruiker zelf doet.
   Geen statistieken over gebruikers, geen reclame, geen Google-diensten. Verandert er iets aan wat het toestel verlaat, pas dan ook het scherm "Jouw privacy", de privacyverklaring en de App Privacy-labels aan.
-- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Nu: 1.0.0 build 4 op alle platforms (nieuw meldscherm en kaart normaal, 3D of satelliet, ook in CarPlay en Android Auto).
+- Bundle-id en Android-pakket: `app.lrvdlinden.routevrij`; nooit wijzigen. Nu: 1.0.0, Apple build 5 (Léon, 2-1-2027, zelfde code als build 4; volgende is 6) en Android versionCode 4 (nieuw meldscherm en kaart normaal, 3D of satelliet, ook in CarPlay en Android Auto).
 - Talen: Nederlands, Duits, Frans en Engels, overal. De sleutel is de Nederlandse zin.
 - Flitspalen alleen in Nederland en standaard uit. In Duitsland zijn flitswaarschuwingen verboden.
 - België: alleen verkeer in Vlaanderen. De app zegt dat eerlijk.
