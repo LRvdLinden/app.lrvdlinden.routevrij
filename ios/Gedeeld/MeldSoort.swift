@@ -11,6 +11,13 @@ enum MeldSoort: String, Codable, CaseIterable, Identifiable, Sendable {
         case .spookrijder: tr("Spookrijder"); case .glad: tr("Slipgevaar"); case .limiet: tr("Maximumsnelheid"); case .verkeerscamera: tr("Verkeerscamera"); case .zicht: tr("Slecht zicht")
         }
     }
+    /// Voor het rooster in CarPlay, waar ongeveer 14 tekens passen.
+    var kort: String {
+        guard naam.count > 14 else { return naam }
+        return switch self {
+        case .pech: tr("Pechauto"); case .werk: tr("Wegwerk"); case .wegdek: tr("Wegdek"); case .dier: tr("Dier"); case .persoon: tr("Persoon"); case .limiet: tr("Limiet"); case .verkeerscamera: tr("Camera"); default: naam
+        }
+    }
     var symbool: String {
         switch self {
         case .flitser, .flitspaal: "camera.fill"; case .file: "car.2.fill"; case .ongeval: "car.side.rear.and.collision.and.car.side.front"; case .pech: "car.side.fill"; case .werk: "cone.fill"

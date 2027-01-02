@@ -3084,6 +3084,36 @@
 "fr": "Caméra de circulation",
 "en": "Traffic camera"
 },
+"Pechauto": {
+"de": "Pannenauto",
+"fr": "En panne",
+"en": "Breakdown"
+},
+"Wegdek": {
+"de": "Fahrbahn",
+"fr": "Chaussée",
+"en": "Road surface"
+},
+"Dier": {
+"de": "Tier",
+"fr": "Animal",
+"en": "Animal"
+},
+"Persoon": {
+"de": "Person",
+"fr": "Personne",
+"en": "Person"
+},
+"Limiet": {
+"de": "Tempolimit",
+"fr": "Limitation",
+"en": "Speed limit"
+},
+"Camera": {
+"de": "Kamera",
+"fr": "Caméra",
+"en": "Camera"
+},
 "Welke snelheid geldt hier?": {
 "de": "Welches Tempolimit gilt hier?",
 "fr": "Quelle est la limite ici ?",

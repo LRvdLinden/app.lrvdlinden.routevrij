@@ -165,7 +165,7 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
     private func toonMelden(vanaf n: Int = 0) {
         let over = Array(Melder.keuzes.dropFirst(n)), deze = over.count > 8 ? Array(over.prefix(7)) : over
         var knoppen = deze.map { s in
-            CPGridButton(titleVariants: [s.naam], image: Self.rond(UIImage(named: "verkeer_" + s.rawValue))) { [weak self] _ in
+            CPGridButton(titleVariants: [s.kort], image: Self.rond(UIImage(named: "verkeer_" + s.rawValue))) { [weak self] _ in
                 if s == .limiet { self?.toonLimieten() } else { Task { @MainActor in _ = await Rit.shared.meld(s); self?.terugNaarKaart() } }
             }
         }

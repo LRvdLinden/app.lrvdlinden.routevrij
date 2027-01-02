@@ -615,6 +615,12 @@ Spookrijder|Falschfahrer|Contresens|Wrong-way driver
 Slipgevaar|Rutschgefahr|Route glissante|Slippery road
 Maximumsnelheid|Tempolimit|Limitation de vitesse|Speed limit
 Verkeerscamera|Verkehrskamera|Caméra de circulation|Traffic camera
+Pechauto|Pannenauto|En panne|Breakdown
+Wegdek|Fahrbahn|Chaussée|Road surface
+Dier|Tier|Animal|Animal
+Persoon|Person|Personne|Person
+Limiet|Tempolimit|Limitation|Speed limit
+Camera|Kamera|Caméra|Camera
 Welke snelheid geldt hier?|Welches Tempolimit gilt hier?|Quelle est la limite ici ?|What is the limit here?
 Klopt de snelheid in de app niet? Kies wat er op het bord staat. We kijken het na en verbeteren de kaart.|Stimmt das Tempolimit in der App nicht? Wähle, was auf dem Schild steht. Wir prüfen es und verbessern die Karte.|La vitesse dans l'app est fausse ? Choisissez ce qui est écrit sur le panneau. Nous vérifions et corrigeons la carte.|Is the speed limit in the app wrong? Choose what the sign says. We check it and improve the map.
 Gemeld. Is er direct gevaar? Bel 112.|Gemeldet. Besteht akute Gefahr? Ruf die 112 an.|Signalé. Danger immédiat ? Appelez le 112.|Reported. Immediate danger? Call 112.
