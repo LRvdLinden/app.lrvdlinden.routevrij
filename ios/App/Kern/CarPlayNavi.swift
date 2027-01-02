@@ -365,7 +365,8 @@ private final class CarPlayKaart: UIViewController {
         let h = UIHostingController(rootView: CarPlaySnelheid()); h.sizingOptions = .intrinsicContentSize; h.safeAreaRegions = []
         let v: UIView = h.view; v.backgroundColor = .clear; v.isUserInteractionEnabled = false; v.translatesAutoresizingMaskIntoConstraints = false
         addChild(h); view.addSubview(v); h.didMove(toParent: self); let g = view.safeAreaLayoutGuide
-        NSLayoutConstraint.activate([v.leadingAnchor.constraint(equalTo: g.leadingAnchor, constant: 8), v.bottomAnchor.constraint(equalTo: g.bottomAnchor, constant: -8)])
+        // 26: het logo van Apple Kaarten en "Juridische informatie" eronder moeten leesbaar blijven
+        NSLayoutConstraint.activate([v.leadingAnchor.constraint(equalTo: g.leadingAnchor, constant: 8), v.bottomAnchor.constraint(equalTo: g.bottomAnchor, constant: -26)])
     }
     override func viewSafeAreaInsetsDidChange() {
         super.viewSafeAreaInsetsDidChange()

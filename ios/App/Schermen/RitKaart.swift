@@ -67,7 +67,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
     }
     /// Kaart achter je aan, met je rijrichting of het noorden boven, schuin of plat.
     private func volg(_ p: CLLocationCoordinate2D, koers k: Double, ver: Double) {
-        let i = NaviInstellingen.shared, hoek = k * .pi / 180, voor = i.noordBoven ? 0 : ver * (i.schuin ? (opAutoscherm ? (rit.fase == .uit ? 0.07 : 0.13) : 0.24) : opAutoscherm ? 0.1 : 0.16) / 111_195, afstand = i.schuin ? ver : ver * 1.5
+        let i = NaviInstellingen.shared, hoek = k * .pi / 180, voor = i.noordBoven ? 0 : ver * (i.schuin ? (opAutoscherm ? (rit.fase == .uit ? 0.07 : 0.09) : 0.24) : opAutoscherm ? 0.1 : 0.16) / 111_195, afstand = i.schuin ? ver : ver * 1.5
         let mid = CLLocationCoordinate2D(latitude: p.latitude + voor * cos(hoek), longitude: p.longitude + voor * sin(hoek) / cos(p.latitude * .pi / 180))
         UIView.animate(withDuration: 1, delay: 0, options: [.curveLinear, .beginFromCurrentState, .allowUserInteraction]) { [self] in
             auto.coordinate = p
