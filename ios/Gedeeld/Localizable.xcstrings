@@ -1798,6 +1798,354 @@
      }
     }
    }
+  },
+  "flitspaal": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "flitspaal"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "fester Blitzer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "radar fixe"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "speed camera"
+     }
+    }
+   }
+  },
+  "werkzaamheden": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "werkzaamheden"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Baustelle"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "travaux"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "roadworks"
+     }
+    }
+   }
+  },
+  "wegwerkzaamheden": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "wegwerkzaamheden"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Bauarbeiten"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chantier"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "construction"
+     }
+    }
+   }
+  },
+  "slecht wegdek": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "slecht wegdek"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "schlechte Fahrbahn"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "chaussée abîmée"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "poor road surface"
+     }
+    }
+   }
+  },
+  "gat in de weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "gat in de weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Schlagloch"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "nid-de-poule"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "pothole"
+     }
+    }
+   }
+  },
+  "dier op de weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dier op de weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tier auf der Straße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "animal sur la route"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "animal on the road"
+     }
+    }
+   }
+  },
+  "dier": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "dier"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tier"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "animal"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "animal"
+     }
+    }
+   }
+  },
+  "persoon op de weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "persoon op de weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Person auf der Straße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "personne sur la route"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "person on the road"
+     }
+    }
+   }
+  },
+  "iemand op de weg": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "iemand op de weg"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "jemand auf der Straße"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "quelqu'un sur la route"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "someone on the road"
+     }
+    }
+   }
+  },
+  "spookrijder": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "spookrijder"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Falschfahrer"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "véhicule à contresens"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "wrong-way driver"
+     }
+    }
+   }
+  },
+  "maximumsnelheid": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "maximumsnelheid"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Tempolimit"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "limitation de vitesse"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "speed limit"
+     }
+    }
+   }
+  },
+  "verkeerscamera": {
+   "extractionState": "manual",
+   "localizations": {
+    "nl": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "verkeerscamera"
+     }
+    },
+    "de": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "Verkehrskamera"
+     }
+    },
+    "fr": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "caméra de circulation"
+     }
+    },
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "traffic camera"
+     }
+    }
+   }
   }
  },
  "version": "1.0"

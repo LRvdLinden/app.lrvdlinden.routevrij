@@ -84,7 +84,7 @@ val FLITS_UITLEG get() = tr("Werkt alleen in Nederland. In Duitsland, Frankrijk 
             Schakel(tr("Meldingen van anderen tonen"), tr("Wat andere gebruikers van Routevrij onderweg melden"), k.anderen) { zet(k.copy(anderen = it)) }
             Schakel(tr("Vraag mij om te bevestigen"), tr("Kort de vraag of iets er nog is"), k.bevestig, k.anderen) { zet(k.copy(bevestig = it)) }
         }
-        Klein(tr("Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat."))
+        Klein(tr("Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code."))
         Groot(tr("Thuis en Werk"), maat = 22)
         Vlak(ruimte = 6.dp) { listOf(Triple(Staat.THUIS, navi.thuis, navi.thuisAdres), Triple(Staat.WERK, navi.werk, navi.werkAdres)).forEach { (t, p, a) -> Regel(if (t == Staat.THUIS) Icons.Outlined.Home else Icons.Outlined.WorkOutline, if (p != null) tr(t) else if (t == Staat.THUIS) tr("Thuis instellen") else tr("Werk instellen"), if (p == null) null else a?.regel?.ifEmpty { null } ?: tr("Tik om te wijzigen")) { staat.eigen = t } } }
         if (navi.routes.isNotEmpty()) { Groot(tr("Opgeslagen routes"), maat = 22)

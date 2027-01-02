@@ -39,7 +39,10 @@ extension MeldSoort: AppEnum {
     static let typeDisplayRepresentation: TypeDisplayRepresentation = "Soort melding"
     static let caseDisplayRepresentations: [MeldSoort: DisplayRepresentation] = [
         .flitser: "flitser", .file: "file", .ongeval: DisplayRepresentation(title: "ongeval", synonyms: ["ongeluk"]), .pech: DisplayRepresentation(title: "stilstaande auto", synonyms: ["auto met pech"]),
-        .obstakel: DisplayRepresentation(title: "voorwerp op de weg", synonyms: ["obstakel"]), .zicht: DisplayRepresentation(title: "slecht zicht", synonyms: ["mist"]), .glad: DisplayRepresentation(title: "gladde weg", synonyms: ["gladheid"])]
+        .obstakel: DisplayRepresentation(title: "voorwerp op de weg", synonyms: ["obstakel"]), .zicht: DisplayRepresentation(title: "slecht zicht", synonyms: ["mist"]), .glad: DisplayRepresentation(title: "gladde weg", synonyms: ["gladheid"]),
+        .flitspaal: "flitspaal", .werk: DisplayRepresentation(title: "werkzaamheden", synonyms: ["wegwerkzaamheden"]), .wegdek: DisplayRepresentation(title: "slecht wegdek", synonyms: ["gat in de weg"]),
+        .dier: DisplayRepresentation(title: "dier op de weg", synonyms: ["dier"]), .persoon: DisplayRepresentation(title: "persoon op de weg", synonyms: ["iemand op de weg"]), .spookrijder: "spookrijder",
+        .limiet: "maximumsnelheid", .verkeerscamera: "verkeerscamera"]
 }
 
 @MainActor enum SiriRit {

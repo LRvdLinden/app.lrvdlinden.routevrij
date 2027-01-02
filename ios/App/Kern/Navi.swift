@@ -150,6 +150,7 @@ enum NaviTekst {
         case "file": tr("Langzaam verkeer"); case "ongeval": tr("Ongeval"); case "pech": tr("Stilstaande auto"); case "obstakel": tr("Iets op de weg"); case "werk": tr("Wegwerkzaamheden"); case "dicht": tr("Weg afgesloten")
         case "brug": tr("Brug open"); case "zicht": tr("Slecht zicht"); case "glad": tr("Gladde weg"); case "hulpdienst": tr("Er nadert een ambulance. Maak rustig ruimte")
         case "flitspaal": tr("Flitspaal"); case "roodlicht": tr("Roodlichtcamera"); case "traject": tr("Trajectcontrole"); case "flitser": tr("Snelheidscontrole")
+        case "dier": tr("Dier op de weg"); case "persoon": tr("Persoon op de weg"); case "spookrijder": tr("Spookrijder"); case "wegdek": tr("Slecht wegdek"); case "verkeerscamera": tr("Verkeerscamera")
         default: tr("Melding")
         }
     }
@@ -195,7 +196,11 @@ enum NaviTekst {
         return t + max
     }
     /// Files, ongevallen en ander gevaar voor de stem.
-    static func letOp(_ m: NaviMelding, over d: Double) -> String { m.soort == "hulpdienst" ? tr("Let op. Er nadert een ambulance. Maak rustig ruimte.") : tr("Let op. Over %1, %2.", gesproken(d), melding(m).klein) }
+    static func letOp(_ m: NaviMelding, over d: Double) -> String {
+        if m.soort == "spookrijder" { return tr("Let op. Over ongeveer %1 is een spookrijder gemeld. Rijd rechts en haal niet in.", gesproken(d)) }
+        if m.soort == "persoon" { return tr("Let op. Over %1 loopt iemand op de weg. Rijd rustig.", gesproken(d)) }
+        return m.soort == "hulpdienst" ? tr("Let op. Er nadert een ambulance. Maak rustig ruimte.") : tr("Let op. Over %1, %2.", gesproken(d), melding(m).klein)
+    }
     static func melding(_ m: NaviMelding) -> String {
         if m.soort == "kruis", let s = m.stroken { return kruis(s) }
         if m.soort == "file", let l = m.lengte, l > 0 { return tr("%1, %2 lang", m.tekst, afstand(Double(l))) }

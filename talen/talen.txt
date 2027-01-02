@@ -261,7 +261,7 @@ Meldingen van anderen tonen|Meldungen von anderen anzeigen|Afficher les signalem
 Wat andere gebruikers van Routevrij onderweg melden|Was andere Nutzer unterwegs melden|Ce que les autres utilisateurs signalent en route|What other users report on the road
 Vraag mij om te bevestigen|Mich um Bestätigung bitten|Me demander de confirmer|Ask me to confirm
 Kort de vraag of iets er nog is|Kurz die Frage, ob etwas noch da ist|Une brève question pour savoir si c'est toujours là|A short question whether something is still there
-Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat.|Wenn du etwas meldest, speichern wir Art, Ort, Richtung und Zeit mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden löschen wir das.|Quand vous signalez quelque chose, nous conservons le type, le lieu, la direction et l'heure avec un code qui ne permet pas de vous identifier. Tout est effacé dans les 24 heures.|When you report something, we keep the type, place, direction and time with a code that cannot be traced to you. We delete it within 24 hours.
+Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code.|Wenn du etwas meldest, speichern wir Art, Ort, Richtung und Zeit mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden löschen wir das. Meldest du einen festen Blitzer, eine Verkehrskamera oder ein Tempolimit, behalten wir Ort, Richtung und Tag länger für die Karte, ohne Code.|Quand vous signalez quelque chose, nous conservons le type, le lieu, la direction et l'heure avec un code qui ne permet pas de vous identifier. Tout est effacé dans les 24 heures. Si vous signalez un radar fixe, une caméra ou une limitation de vitesse, nous gardons le lieu, la direction et le jour plus longtemps pour la carte, sans code.|When you report something, we keep the type, place, direction and time with a code that cannot be traced to you. We delete it within 24 hours. If you report a fixed speed camera, traffic camera or speed limit, we keep the place, direction and day longer for the map, without a code.
 Thuis en Werk|Zuhause und Arbeit|Maison et travail|Home and work
 Tik om te wijzigen|Tippen zum Ändern|Touchez pour modifier|Tap to change
 Hernoem %1|%1 umbenennen|Renommer %1|Rename %1
@@ -413,7 +413,7 @@ Wat je typt gaat voor Nederland naar PDOK van het Kadaster en voor andere landen
 De kaart|Die Karte|La carte|The map
 OpenFreeMap levert de kaart en ziet je IP-adres en welk stuk kaart je bekijkt.|OpenFreeMap liefert die Karte und sieht deine IP-Adresse und welchen Kartenausschnitt du ansiehst.|OpenFreeMap fournit la carte et voit votre adresse IP et la zone affichée.|OpenFreeMap provides the map and sees your IP address and which part of the map you view.
 Een melding|Eine Meldung|Un signalement|A report
-Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist.|Nur wenn du selbst etwas meldest: Art, Ort, Richtung und Zeit, mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden gelöscht.|Seulement si vous signalez quelque chose : type, lieu, direction et heure, avec un code qui ne permet pas de vous identifier. Effacé dans les 24 heures.|Only when you report something yourself: type, place, direction and time, with a code that cannot be traced to you. Deleted within 24 hours.
+Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code.|Nur wenn du selbst etwas meldest: Art, Ort, Richtung und Zeit, mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden gelöscht. Meldest du einen festen Blitzer, eine Verkehrskamera oder ein Tempolimit, behalten wir Ort, Richtung und Tag länger für die Karte, ohne Code.|Seulement si vous signalez quelque chose : type, lieu, direction et heure, avec un code qui ne permet pas de vous identifier. Effacé dans les 24 heures. Si vous signalez un radar fixe, une caméra ou une limitation de vitesse, nous gardons le lieu, la direction et le jour plus longtemps pour la carte, sans code.|Only when you report something yourself: type, place, direction and time, with a code that cannot be traced to you. Deleted within 24 hours. If you report a fixed speed camera, traffic camera or speed limit, we keep the place, direction and day longer for the map, without a code.
 Wis alles op dit toestel|Alles auf diesem Gerät löschen|Tout effacer sur cet appareil|Erase everything on this device
 Alles is gewist|Alles wurde gelöscht|Tout a été effacé|Everything has been erased
 Wis alles|Alles löschen|Tout effacer|Erase all
@@ -605,3 +605,26 @@ rijrichting zuidwest|Fahrtrichtung Südwesten|en direction du sud-ouest|heading 
 rijrichting west|Fahrtrichtung Westen|en direction de l'ouest|heading west
 rijrichting noordwest|Fahrtrichtung Nordwesten|en direction du nord-ouest|heading north-west
 Nieuw: de tekstborden boven de snelweg in beeld, het hectometerpaaltje waar je langs rijdt en het scherm Waar ben ik? voor pech of nood. Zoek ook op een paal, zoals A2 173,5. Werkt in Nederland.|Neu: die Textanzeigen über der Autobahn, die Kilometertafel, an der du vorbeifährst, und die Seite Wo bin ich? für Panne oder Notfall. Suche auch nach einer Tafel, zum Beispiel A2 173,5. Nur in den Niederlanden.|Nouveau : les panneaux à messages au-dessus de l'autoroute, la borne que vous longez et l'écran Où suis-je ? en cas de panne ou d'urgence. Cherchez aussi une borne, par exemple A2 173,5. Uniquement aux Pays-Bas.|New: the text signs above the motorway, the roadside sign you are passing and the Where am I? screen for a breakdown or emergency. You can also search for a sign, such as A2 173,5. Only in the Netherlands.
+Stilstaand voertuig|Stehendes Fahrzeug|Véhicule arrêté|Stopped vehicle
+Werkzaamheden|Baustelle|Travaux|Roadworks
+Slecht wegdek|Schlechte Fahrbahn|Chaussée abîmée|Poor road surface
+Voorwerp|Gegenstand|Objet|Object
+Dier op de weg|Tier auf der Straße|Animal sur la route|Animal on the road
+Persoon op de weg|Person auf der Straße|Personne sur la route|Person on the road
+Spookrijder|Falschfahrer|Contresens|Wrong-way driver
+Slipgevaar|Rutschgefahr|Route glissante|Slippery road
+Maximumsnelheid|Tempolimit|Limitation de vitesse|Speed limit
+Verkeerscamera|Verkehrskamera|Caméra de circulation|Traffic camera
+Welke snelheid geldt hier?|Welches Tempolimit gilt hier?|Quelle est la limite ici ?|What is the limit here?
+Klopt de snelheid in de app niet? Kies wat er op het bord staat. We kijken het na en verbeteren de kaart.|Stimmt das Tempolimit in der App nicht? Wähle, was auf dem Schild steht. Wir prüfen es und verbessern die Karte.|La vitesse dans l'app est fausse ? Choisissez ce qui est écrit sur le panneau. Nous vérifions et corrigeons la carte.|Is the speed limit in the app wrong? Choose what the sign says. We check it and improve the map.
+Gemeld. Is er direct gevaar? Bel 112.|Gemeldet. Besteht akute Gefahr? Ruf die 112 an.|Signalé. Danger immédiat ? Appelez le 112.|Reported. Immediate danger? Call 112.
+Dank je, we kijken het na.|Danke, wir prüfen es.|Merci, nous allons vérifier.|Thank you, we will check it.
+Dit melden kan alleen in Nederland.|Das kannst du nur in den Niederlanden melden.|Ceci peut être signalé uniquement aux Pays-Bas.|You can only report this in the Netherlands.
+Kies de snelheid in het meldscherm.|Wähle das Tempo im Meldebildschirm.|Choisissez la vitesse dans l'écran de signalement.|Choose the speed on the report screen.
+Let op. Over ongeveer %1 is een spookrijder gemeld. Rijd rechts en haal niet in.|Achtung. In etwa %1 wurde ein Falschfahrer gemeldet. Fahr rechts und überhole nicht.|Attention. Un véhicule à contresens est signalé à environ %1. Serrez à droite et ne dépassez pas.|Warning. A wrong-way driver has been reported in about %1. Keep right and do not overtake.
+Let op. Over %1 loopt iemand op de weg. Rijd rustig.|Achtung. In %1 ist jemand auf der Straße. Fahr langsam.|Attention. Dans %1, une personne marche sur la route. Roulez doucement.|Warning. In %1 someone is on the road. Drive slowly.
+3D|3D|3D|3D
+Satelliet|Satellit|Satellite|Satellite
+Gekozen|Ausgewählt|Choisi|Selected
+Kaart onderweg|Karte unterwegs|Carte en route|Map while driving
+Kaart bij het openen|Karte beim Öffnen|Carte à l'ouverture|Map when opening

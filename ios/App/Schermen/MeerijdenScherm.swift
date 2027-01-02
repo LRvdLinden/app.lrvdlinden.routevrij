@@ -25,6 +25,7 @@ struct MeerijdenScherm: View {
                     }
                     Spacer()
                     VStack(spacing: 12) {
+                        KaartKnop(keuze: Binding(get: { NaviInstellingen.shared.kaart }, set: { NaviInstellingen.shared.kaart = $0 }))
                         RondeKnop(icoon: NaviInstellingen.shared.stil ? "speaker.slash.fill" : "speaker.wave.2.fill", uitleg: NaviInstellingen.shared.stil ? tr("Stem aan") : tr("Stem uit")) { NaviInstellingen.shared.stil.toggle() }
                         RondeKnop(icoon: "gearshape.fill", uitleg: tr("Instellingen voor navigatie")) { blad = .instellingen }
                         if los { RondeKnop(icoon: "location.north.fill", uitleg: tr("Terug naar waar je bent"), actief: true) { terug += 1 } }

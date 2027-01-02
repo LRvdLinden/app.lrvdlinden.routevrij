@@ -60,7 +60,7 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
         let f = NaviInstellingen.shared.flits
         if let g = gehaald, Date.now.timeIntervalSince(g.at) < 60, p.distance(from: g.plek) < 4000, g.flits == f { return }
         haalt = true; defer { haalt = false }
-        struct Body: Encodable { let v = 3; let taal: String, lat, lon: Double, koers: Int?, straal = 15_000, flits: Bool, borden: Bool }
+        struct Body: Encodable { let v = 3; let soorten = 2; let taal: String, lat, lon: Double, koers: Int?, straal = 15_000, flits: Bool, borden: Bool }
         var r = URLRequest(url: Routevrij.api.appending(path: "navi/rond"), timeoutInterval: 20); r.httpMethod = "POST"; r.setValue("application/json", forHTTPHeaderField: "Content-Type")
         r.httpBody = try? JSONEncoder().encode(Body(taal: Taal.code, lat: p.coordinate.latitude, lon: p.coordinate.longitude, koers: p.speed > 3 && p.course >= 0 ? Int(p.course) % 360 : nil, flits: f, borden: NaviInstellingen.shared.borden != .uit))
         guard let d = try? await Net.haal(r), let a = try? JSONDecoder().decode(NaviRond.self, from: d), aan else { if gehaald.map({ Date.now.timeIntervalSince($0.at) > 300 }) ?? true { bekend = false }; return }
@@ -73,7 +73,7 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
         let camera = fl.compactMap { x -> NaviMelding? in
             let c = x.lijn.flatMap { Spoor.uit($0).first }
             guard let la = c?.latitude ?? x.lat, let lo = c?.longitude ?? x.lon else { return nil }
-            return NaviMelding(id: x.id, soort: x.soort, tekst: NaviTekst.standaard(x.soort), lat: la, lon: lo, lengte: x.lengte, limiet: x.limiet, koers: x.koers, n: x.n, gebruiker: x.soort == "flitser", mid: x.stemId)
+            return NaviMelding(id: x.id, soort: x.soort, tekst: NaviTekst.standaard(x.soort), lat: la, lon: lo, lengte: x.lengte, limiet: x.limiet, koers: x.koers, n: x.n, gebruiker: x.stemId != nil, mid: x.stemId)
         }
         borden = a.borden ?? []
         zet(a.verkeer.filter { $0.soort != "snelheid" } + camera)
@@ -103,11 +103,12 @@ final class Meerijden: NSObject, CLLocationManagerDelegate {
             Spoor.hoek(Spoor.koers(plek, .init(latitude: x.lat, longitude: x.lon)), koers) < (d < 400 ? 50 : 22) && (x.koers.map { Spoor.hoek(Double($0), koers) < 60 } ?? true)
         }
         let l = rond.filter { i.toont($0) && !Melder.shared.isEigen($0.mid) }.map { ($0, ver($0)) }
-        let eerst = l.filter { $0.1 < 3000 && voor($0.0, $0.1) }.min { $0.1 < $1.1 }
+        let vooruit = l.filter { $0.0.soort != "verkeerscamera" && $0.1 < ($0.0.soort == "spookrijder" ? 5000 : 3000) && voor($0.0, $0.1) }.sorted { $0.1 < $1.1 }
+        let eerst = vooruit.first { $0.0.soort == "spookrijder" } ?? vooruit.first      // een spookrijder gaat voor alles
         straks = eerst.map { var x = $0.0; x.op = Int($0.1); return x }
         if let (x, d) = eerst, snelheid > 10 {
             if d < 300 { naderde.insert(x.id) }
-            let grens = NaviTekst.isFlits(x.soort) ? 600 : max(600, snelheid * 15)
+            let grens = x.soort == "spookrijder" ? 5000 : NaviTekst.isFlits(x.soort) ? 600 : max(600, snelheid * 15)
             if d < grens, d > 80, x.soort != "werk", gezegd.insert(x.id).inserted {
                 Stem.shared.zeg(NaviTekst.isFlits(x.soort) ? NaviTekst.flits(NaviFlits(id: x.id, soort: x.soort, limiet: x.limiet), over: d) : NaviTekst.letOp(x, over: d), waarschuwing: true)
             }

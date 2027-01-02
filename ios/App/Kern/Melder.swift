@@ -26,21 +26,26 @@ final class Melder {
     static var keuzes: [MeldSoort] {
         let p = Rit.shared.plek ?? Meerijden.shared.plek ?? Staat.shared.locatie.plek?.coordinate
         let nl = p.map { (50.75...53.6).contains($0.latitude) && (3.3...7.25).contains($0.longitude) } ?? (Taal.land == "NL")
-        return MeldSoort.allCases.filter { $0 != .flitser || nl }
+        return MeldSoort.allCases.filter { !$0.alleenNl || nl }
     }
 
-    func toon(_ t: String) {
+    func toon(_ t: String, _ tijd: Double = 4) {
         berichtTaak?.cancel(); bericht = t; UIAccessibility.post(notification: .announcement, argument: t)
-        berichtTaak = Task { try? await Task.sleep(for: .seconds(4)); if !Task.isCancelled { bericht = nil } }
+        berichtTaak = Task { try? await Task.sleep(for: .seconds(tijd)); if !Task.isCancelled { bericht = nil } }
     }
 
-    func meld(_ s: MeldSoort, bij p: CLLocation) async -> Bool {
-        struct Body: Encodable { let v = 3; let soort: String, lat, lon: Double, koers: Int?, install: String }
+    func meld(_ s: MeldSoort, _ waarde: Int? = nil, bij p: CLLocation) async -> Bool {
+        struct Body: Encodable { let v = 3; let soort: String, lat, lon: Double, koers: Int?, waarde: Int?, install: String }
         struct Uit: Decodable { let mid: String? }
-        let (d, code) = await stuur("navi/melding", Body(soort: s.rawValue, lat: p.coordinate.latitude, lon: p.coordinate.longitude, koers: p.speed > 3 && p.course >= 0 ? Int(p.course) % 360 : nil, install: Self.nummer))
-        guard code == 200, let d else { toon(code == 400 && s == .flitser ? tr("Een flitser melden kan alleen in Nederland.") : fout(d, code)); return false }
+        let (d, code) = await stuur("navi/melding", Body(soort: s.rawValue, lat: p.coordinate.latitude, lon: p.coordinate.longitude, koers: p.speed > 3 && p.course >= 0 ? Int(p.course) % 360 : nil, waarde: waarde, install: Self.nummer))
+        guard code == 200, let d else { toon(code == 400 && s.alleenNl ? tr("Dit melden kan alleen in Nederland.") : fout(d, code)); return false }
         if let m = (try? JSONDecoder().decode(Uit.self, from: d))?.mid { eigen.insert(m) }
-        toon(tr("Dank je, gemeld")); return true
+        switch s {
+        case .spookrijder, .persoon: toon(tr("Gemeld. Is er direct gevaar? Bel 112."), 9)
+        case .limiet, .verkeerscamera: toon(tr("Dank je, we kijken het na."))
+        default: toon(tr("Dank je, gemeld"))
+        }
+        return true
     }
     func antwoord(_ ja: Bool) {
         guard let v = vraag else { return }; vraag = nil

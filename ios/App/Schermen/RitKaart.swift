@@ -14,7 +14,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
     var opAutoscherm = false { didSet { kaart.removeAnnotation(auto); auto.title = nil; werkBij() } }
     private(set) var los = false { didSet { if los != oldValue { losGemaakt?(los) } } }
     private let rit = Rit.shared, auto = Punt(), autoBeeld = AutoBeeld()
-    private var versie = -1, verkeerVersie = -1, bochtStap = -1, keuze = -1, overzichtGezet = false, actief = true
+    private var versie = -1, verkeerVersie = -1, bochtStap = -1, keuze = -1, overzichtGezet = false, actief = true, satelliet: Bool?
 
     private var halten: [String] = [], stijl = "", lichten: [Double] = [], meeVersie = -1, icoon: RitIcoon?
     private var haltenNu: [String] { rit.halten.map(\.id) }
@@ -24,7 +24,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
     init() {
         super.init(frame: .zero)
         kaart.delegate = self; kaart.showsCompass = false; kaart.showsUserLocation = false; kaart.isRotateEnabled = true; kaart.pointOfInterestFilter = .init(including: [.evCharger, .gasStation, .parking])
-        let c = MKStandardMapConfiguration(elevationStyle: .realistic, emphasisStyle: .muted); c.showsTraffic = true; c.pointOfInterestFilter = kaart.pointOfInterestFilter; kaart.preferredConfiguration = c
+        zetKaart()
         kaart.frame = bounds; kaart.autoresizingMask = [.flexibleWidth, .flexibleHeight]; addSubview(kaart)
         for g in [UIPanGestureRecognizer(target: self, action: #selector(schuif)), UIPinchGestureRecognizer(target: self, action: #selector(schuif))] { g.delegate = self; kaart.addGestureRecognizer(g) }
         auto.soort = "auto"; volg()
@@ -36,6 +36,12 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
     @objc private func schuif(_ g: UIGestureRecognizer) { if g.state == .began, rit.fase == .rijden || rit.fase == .uit { los = true } }
     func terug() { los = false; rit.overzicht = false; werkBij() }
 
+    /// Gewone kaart of satellietbeeld. Files van Apple en tankstations staan op allebei.
+    private func zetKaart() {
+        let s = NaviInstellingen.shared.kaart == .satelliet; guard s != satelliet else { return }; satelliet = s
+        if s { let c = MKHybridMapConfiguration(elevationStyle: .realistic); c.showsTraffic = true; c.pointOfInterestFilter = kaart.pointOfInterestFilter; kaart.preferredConfiguration = c }
+        else { let c = MKStandardMapConfiguration(elevationStyle: .realistic, emphasisStyle: .muted); c.showsTraffic = true; c.pointOfInterestFilter = kaart.pointOfInterestFilter; kaart.preferredConfiguration = c }
+    }
     private func volg() {
         guard actief else { return }
         withObservationTracking { werkBij() } onChange: { [weak self] in Task { @MainActor in self?.volg() } }
@@ -43,6 +49,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
 
     private func werkBij() {
         let r = rit, i = NaviInstellingen.shared, h = haltenNu, st = stijlNu
+        zetKaart()
         if icoon != i.icoon { icoon = i.icoon; autoBeeld.icoon = i.icoon }
         if r.fase == .uit, Meerijden.shared.aan { rijMee(st); return }
         meeVersie = -1
@@ -80,7 +87,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
         }
         if auto.title == nil { auto.title = tr("Jij"); kaart.addAnnotation(auto) }
         auto.coordinate = p; autoBeeld.transform = .identity
-        kaart.camera = MKMapCamera(lookingAtCenter: p, fromDistance: 1500, pitch: 0, heading: 0)
+        kaart.camera = MKMapCamera(lookingAtCenter: p, fromDistance: 1500, pitch: NaviInstellingen.shared.schuin ? 50 : 0, heading: 0)
     }
     /// Meerijden: geen route, wel alles wat er om je heen speelt.
     private func rijMee(_ st: String) {
@@ -125,7 +132,7 @@ final class RitKaartView: UIView, MKMapViewDelegate, UIGestureRecognizerDelegate
             punt(x.soort, NaviTekst.melding(x), x.soort == "file" ? s.plek(Double(x.op)) : .init(latitude: x.lat, longitude: x.lon))
         }
         if NaviInstellingen.shared.flits, rit.vervoer == .auto {
-            for x in r.flits where NaviInstellingen.shared.anderen || x.soort != "flitser" {
+            for x in r.flits where NaviInstellingen.shared.anderen || x.stemId == nil {
                 if x.soort == "traject", let l = x.lengte { lijn(s.stuk(Double(x.op), Double(x.op + l)), "traject") }
                 punt(x.soort, NaviTekst.standaard(x.soort), s.plek(Double(x.op)))
             }

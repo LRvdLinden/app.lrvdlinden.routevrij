@@ -1,32 +1,73 @@
 import SwiftUI
 
-/// Eén tik en het is gemeld. Grote vlakken, geen tekst invoeren.
+/// Kies wat je ziet: grote ronde knoppen, acht op een bladzijde, geen tekst invoeren.
 struct MeldScherm: View {
     @Environment(\.dismiss) private var dicht
     @Environment(\.dynamicTypeSize) private var letters
     @State private var bezig: MeldSoort?
+    @State private var limiet = false
+    @State private var blad = 0
+    private let keuzes = Melder.keuzes
+    private var bladen: [[MeldSoort]] { stride(from: 0, to: keuzes.count, by: 8).map { Array(keuzes[$0..<min($0 + 8, keuzes.count)]) } }
+    private var noot: String { keuzes.contains(.flitser) ? tr("Meld alleen als het veilig kan. Een flitser is een snelheidscontrole.") : tr("Meld alleen als het veilig kan.") }
+
     var body: some View {
         NavigationStack {
-            ScrollView {
-                LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 12), count: letters.isAccessibilitySize ? 1 : 2), spacing: 12) {
-                    ForEach(Melder.keuzes) { s in
-                        Button { stuur(s) } label: {
-                            HStack(spacing: 12) {
-                                Image("verkeer_" + s.rawValue).resizable().frame(width: 50, height: 50)
-                                Text(s.naam).font(.headline).multilineTextAlignment(.leading).minimumScaleFactor(0.8)
-                                Spacer(minLength: 0); if bezig == s { ProgressView() }
-                            }.padding(.horizontal, 14).frame(maxWidth: .infinity, minHeight: 86).foregroundStyle(Theme.tekst).background(Theme.vlak, in: RoundedRectangle(cornerRadius: 22, style: .continuous)).contentShape(Rectangle())
-                        }.buttonStyle(.plain).disabled(bezig != nil)
+            GeometryReader { g in
+                // bladeren alleen als acht knoppen passen; anders (liggend, iPad, grote letters) één lijst
+                if limiet { snelheden }
+                else if letters.isAccessibilitySize || g.size.height < 560 || g.size.width > 560 { lijst(g.size.width) }
+                else {
+                    VStack(spacing: 0) {
+                        TabView(selection: $blad) {
+                            ForEach(Array(bladen.enumerated()), id: \.offset) { i, l in
+                                let rij = (g.size.height - 96) / 4
+                                VStack(spacing: 0) {
+                                    LazyVGrid(columns: [GridItem(.flexible(), spacing: 0), GridItem(.flexible(), spacing: 0)], spacing: 0) { ForEach(l) { s in knop(s, min(104, rij - 44)).frame(height: rij) } }
+                                    Spacer(minLength: 0)
+                                }.tag(i)
+                            }
+                        }.tabViewStyle(.page(indexDisplayMode: .never))
+                        HStack(spacing: 10) { ForEach(bladen.indices, id: \.self) { i in Circle().fill(i == blad ? Theme.tekst : Theme.grijs.opacity(0.4)).frame(width: 9, height: 9) } }.padding(.vertical, 8).accessibilityHidden(true)
+                        Text(noot).font(.footnote).foregroundStyle(Theme.grijs).multilineTextAlignment(.center).lineLimit(2).minimumScaleFactor(0.8).padding(.horizontal, 24).frame(height: 44)
                     }
-                }.padding(16)
-                Text(Melder.keuzes.contains(.flitser) ? tr("Meld alleen als het veilig kan. Een flitser is een snelheidscontrole.") : tr("Meld alleen als het veilig kan.")).font(.footnote).foregroundStyle(Theme.grijs).padding(.horizontal, 20).padding(.bottom, 16).frame(maxWidth: .infinity, alignment: .leading)
+                }
             }
-            .background(Theme.grond.ignoresSafeArea()).navigationTitle(tr("Wat zie je?")).navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Sluit")) { dicht() } } }
+            .background(Theme.grond.ignoresSafeArea()).navigationTitle(limiet ? tr("Welke snelheid geldt hier?") : tr("Melden")).navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                if limiet { ToolbarItem(placement: .topBarLeading) { Button { limiet = false } label: { Image(systemName: "chevron.left") }.accessibilityLabel(tr("Terug")) } }
+                ToolbarItem(placement: .topBarTrailing) { Button { dicht() } label: { Image(systemName: "xmark") }.accessibilityLabel(tr("Sluit")) }
+            }
         }
         .sensoryFeedback(.impact, trigger: bezig)
     }
-    private func stuur(_ s: MeldSoort) { bezig = s; Task { _ = await Rit.shared.meld(s); dicht() } }
+    private func lijst(_ breed: CGFloat) -> some View {
+        ScrollView {
+            LazyVGrid(columns: letters.isAccessibilitySize && breed < 560 ? [GridItem(.flexible())] : [GridItem(.adaptive(minimum: 130), spacing: 12)], spacing: 22) { ForEach(keuzes) { s in knop(s, 92) } }.padding(16)
+            Text(noot).font(.footnote).foregroundStyle(Theme.grijs).padding(.horizontal, 20).padding(.bottom, 16)
+        }
+    }
+    private func knop(_ s: MeldSoort, _ maat: CGFloat) -> some View {
+        Button { if s == .limiet { limiet = true } else { stuur(s) } } label: {
+            VStack(spacing: 7) {
+                Image("verkeer_" + s.rawValue).resizable().frame(width: maat, height: maat).shadow(color: .black.opacity(0.14), radius: 5, y: 2).overlay { if bezig == s { ProgressView().controlSize(.large).tint(.white).frame(width: maat, height: maat).background(.black.opacity(0.4), in: Circle()) } }
+                Text(s.naam).font(.headline).multilineTextAlignment(.center).lineLimit(letters.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.7).foregroundStyle(Theme.tekst)
+            }.padding(.horizontal, 6).frame(maxWidth: .infinity).contentShape(Rectangle())
+        }.buttonStyle(.plain).disabled(bezig != nil)
+    }
+    private var snelheden: some View {
+        ScrollView {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 14)], spacing: 18) {
+                ForEach(MeldSoort.limieten, id: \.self) { n in
+                    Button { stuur(.limiet, n) } label: {
+                        Text(verbatim: "\(n)").font(.system(size: n > 99 ? 32 : 38, weight: .heavy)).foregroundStyle(Theme.inkt).frame(width: 90, height: 90).background(.white, in: Circle()).overlay { Circle().strokeBorder(Color(vast: 0xC3261C), lineWidth: 10) }
+                    }.buttonStyle(.plain).disabled(bezig != nil).accessibilityLabel(Text(verbatim: "\(n) km/u"))
+                }
+            }.padding(20)
+            Text(tr("Klopt de snelheid in de app niet? Kies wat er op het bord staat. We kijken het na en verbeteren de kaart.")).font(.footnote).foregroundStyle(Theme.grijs).padding(.horizontal, 20).padding(.bottom, 16)
+        }
+    }
+    private func stuur(_ s: MeldSoort, _ n: Int? = nil) { bezig = s; Task { _ = await Rit.shared.meld(s, n); dicht() } }
 }
 
 /// "Is dit er nog?" met twee grote knoppen; verdwijnt vanzelf.

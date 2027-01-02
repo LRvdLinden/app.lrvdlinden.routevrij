@@ -96,7 +96,7 @@ final class Horloge: NSObject {
         }
         if let f = rit.flits { let d = Double(f.op) - rit.op; return .init(id: "f" + f.id, soort: f.soort, icoon: NaviTekst.symbool(f.soort), tekst: NaviTekst.standaard(f.soort), meters: Int(d), fel: d < 600, tik: d <= 600) }
         // zelfde grens als de stem; wegwerk melden we wel, maar zonder trillen
-        let grens = max(600, rit.snelheid * 15), telt: Set<String> = ["file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "hulpdienst"]
+        let grens = max(600, rit.snelheid * 15), telt: Set<String> = ["file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "dier", "persoon", "wegdek", "spookrijder", "hulpdienst"]
         func ver(_ x: NaviMelding) -> Double { Double(x.op) - rit.op }
         let dichtbij = rit.komend.first { telt.contains($0.soort) && ver($0) > 50 && ver($0) <= grens }
         if dichtbij == nil, let b = rit.tekstbord, b.letOp, let z = b.zin, case let d = Double(b.op) - rit.op, d > 50, d <= max(900, grens) { return .init(id: "b" + b.id, soort: "bord", icoon: "signpost.right.fill", tekst: z, meters: Int(d), fel: true, tik: true) }

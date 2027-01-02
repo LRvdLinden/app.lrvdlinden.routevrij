@@ -16,7 +16,8 @@ struct NaviInstellingenScherm: View {
             routes
             Section(tr("Kaart")) {
                 Picker(tr("Boven in beeld"), selection: $i.noordBoven) { Text(tr("Rijrichting boven")).tag(false); Text(tr("Noorden boven")).tag(true) }
-                Toggle(tr("Kaart in 3D"), isOn: $i.schuin)
+                Picker(tr("Kaart onderweg"), selection: $i.kaart) { ForEach(KaartSoort.allCases) { Text($0.naam).tag($0) } }
+                Picker(tr("Kaart bij het openen"), selection: $i.beginKaart) { ForEach(KaartSoort.allCases) { Text($0.naam).tag($0) } }
             }
             stem
             InDeAuto()
@@ -28,7 +29,7 @@ struct NaviInstellingenScherm: View {
             Section {
                 Toggle(tr("Meldingen van anderen tonen"), isOn: $i.anderen)
                 Toggle(isOn: $i.bevestigen) { regel(tr("Vraag mij om te bevestigen"), tr("Kort de vraag of iets er nog is")) }.disabled(!i.anderen)
-            } header: { Text(tr("Meldingen van anderen")) } footer: { Text(tr("Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat.")) }
+            } header: { Text(tr("Meldingen van anderen")) } footer: { Text(tr("Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code.")) }
             if WCSession.isSupported() {
                 Section {
                     Toggle(tr("Tikken op je Watch"), isOn: $i.horloge)
@@ -169,5 +170,19 @@ extension BewaardeRoute {
     var omschrijving: String {
         let s = stops.isEmpty ? "" : stops.count == 1 ? tr("1 stop") : tr("%1 stops", stops.count)
         return [vervoer == .auto ? "" : vervoer.naam, tr("Naar %1", doel.naam), s].filter { !$0.isEmpty }.joined(separator: ", ")
+    }
+}
+
+/// Ronde knop op de kaart: normaal, 3D of satelliet.
+struct KaartKnop: View {
+    @Binding var keuze: KaartSoort
+    var body: some View {
+        Menu {
+            Picker(tr("Kaart"), selection: $keuze) { ForEach(KaartSoort.allCases) { Label($0.naam, systemImage: $0.symbool).tag($0) } }
+        } label: {
+            Image(systemName: "square.3.layers.3d").font(.system(size: 18, weight: .semibold)).frame(width: 48, height: 48).foregroundStyle(keuze == .normaal ? Theme.tekst : Theme.opKnop)
+                .background { if keuze != .normaal { Circle().fill(Theme.knop) } }.contentShape(Circle())
+        }
+        .glas(Circle()).accessibilityLabel(tr("Kaart")).accessibilityValue(keuze.naam)
     }
 }

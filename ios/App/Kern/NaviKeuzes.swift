@@ -22,6 +22,14 @@ enum RitIcoon: String, CaseIterable, Identifiable {
     var naam: String { switch self { case .pijl: tr("Pijl"); case .auto: tr("Auto"); case .stip: tr("Stip") } }
 }
 
+/// Hoe de kaart eruitziet: plat, schuin of als foto van boven.
+enum KaartSoort: String, CaseIterable, Identifiable, Sendable {
+    case normaal, drieD, satelliet
+    var id: String { rawValue }
+    var naam: String { switch self { case .normaal: tr("Normaal"); case .drieD: tr("3D"); case .satelliet: tr("Satelliet") } }
+    var symbool: String { switch self { case .normaal: "map"; case .drieD: "view.3d"; case .satelliet: "globe.europe.africa.fill" } }
+}
+
 /// Alles van Instellingen > Navigatie. Blijft op dit toestel.
 @MainActor @Observable
 final class NaviInstellingen {
@@ -36,7 +44,11 @@ final class NaviInstellingen {
     var omrijden = NaviInstellingen.lees("omrijden", true) { didSet { zet(omrijden, "omrijden") } }
     // Kaart
     var noordBoven = NaviInstellingen.lees("noordBoven", false) { didSet { zet(noordBoven, "noordBoven") } }
-    var schuin = NaviInstellingen.lees("schuin", true) { didSet { zet(schuin, "schuin") } }
+    /// De kaart onderweg, ook in CarPlay. Vroeger was dit een schakelaar voor 3D.
+    var kaart = KaartSoort(rawValue: UserDefaults.standard.string(forKey: "navi.kaart") ?? "") ?? (NaviInstellingen.lees("schuin", true) ? .drieD : .normaal) { didSet { zet(kaart.rawValue, "kaart") } }
+    /// De kaart waar de app mee opent.
+    var beginKaart = KaartSoort(rawValue: UserDefaults.standard.string(forKey: "navi.beginKaart") ?? "") ?? .normaal { didSet { zet(beginKaart.rawValue, "beginKaart") } }
+    var schuin: Bool { kaart != .normaal }
     // Stem
     var stil = NaviInstellingen.lees("stil", false) { didSet { zet(stil, "stil"); if stil { Stem.shared.stop() } } }
     var volume = StemVolume(rawValue: UserDefaults.standard.string(forKey: "navi.volume") ?? "") ?? .normaal { didSet { zet(volume.rawValue, "volume") } }
@@ -62,7 +74,7 @@ final class NaviInstellingen {
 
     /// Zoals bij de eerste start.
     func standaard() {
-        icoon = .pijl; geenSnelweg = false; geenTol = false; geenVeer = false; rustig = false; omrijden = true; noordBoven = false; schuin = true; stil = false; volume = .normaal; alleenWaarschuwen = false
+        icoon = .pijl; geenSnelweg = false; geenTol = false; geenVeer = false; rustig = false; omrijden = true; noordBoven = false; kaart = .drieD; beginKaart = .normaal; stil = false; volume = .normaal; alleenWaarschuwen = false
         files = true; ongevallen = true; wegwerk = true; bruggen = true; lichten = true; teHard = false; flits = false; horloge = true; anderen = true; bevestigen = true
     }
     private static func lees(_ k: String, _ anders: Bool) -> Bool { UserDefaults.standard.object(forKey: "navi." + k) as? Bool ?? anders }
@@ -77,7 +89,7 @@ final class NaviInstellingen {
         if m.gebruiker == true, !anderen { return false }
         switch m.soort {
         case "file": return files
-        case "ongeval", "pech", "obstakel", "zicht", "glad": return ongevallen
+        case "ongeval", "pech", "obstakel", "zicht", "glad", "dier", "persoon", "wegdek": return ongevallen
         case "werk": return wegwerk
         case "brug": return bruggen
         case "flitspaal", "roodlicht", "traject", "flitser": return flits      // bij Meerijden staan ze tussen het verkeer

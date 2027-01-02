@@ -120,6 +120,7 @@ struct RitScherm: View {
             }
             Spacer()
             VStack(spacing: 12) {
+                KaartKnop(keuze: Binding(get: { NaviInstellingen.shared.kaart }, set: { NaviInstellingen.shared.kaart = $0 }))
                 RondeKnop(icoon: rit.stil ? "speaker.slash.fill" : "speaker.wave.2.fill", uitleg: rit.stil ? tr("Stem aan") : tr("Stem uit")) { rit.stil.toggle() }
                 if los || rit.overzicht { RondeKnop(icoon: "location.north.fill", uitleg: tr("Terug naar de rit"), actief: true) { terug += 1 } }
                 else { RondeKnop(icoon: "map", uitleg: tr("Hele route")) { rit.overzicht = true } }

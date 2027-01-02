@@ -111,7 +111,7 @@ final class Rit: NSObject, CLLocationManagerDelegate {
     }
     var vertraagd: Bool { komend.contains { $0.soort == "file" } }
     /// Files en meldingen die nog komen.
-    var komend: [NaviMelding] { (route?.verkeer ?? []).filter { Double($0.op + ($0.lengte ?? 0)) > op && NaviInstellingen.shared.toont($0) && !Melder.shared.isEigen($0.mid) } }
+    var komend: [NaviMelding] { (route?.verkeer ?? []).filter { $0.soort != "verkeerscamera" && Double($0.op + ($0.lengte ?? 0)) > op && NaviInstellingen.shared.toont($0) && !Melder.shared.isEigen($0.mid) } }
     /// De eerstvolgende twee kruispunten met verkeerslichten.
     var lichten: [Double] { NaviInstellingen.shared.lichten ? Array((route?.lichten ?? []).map(Double.init).filter { $0 > op }.prefix(2)) : [] }
     // MARK: Beginnen en stoppen
@@ -272,9 +272,10 @@ final class Rit: NSObject, CLLocationManagerDelegate {
     func loopNaarDoel() { if let d = eind ?? doel { begin(d, vervoer: .lopen) } }
     func terugNaarAuto() { if let p = Plaatsen.shared.parkeerplek { begin(p, vervoer: .lopen) } }
 
-    func meld(_ s: MeldSoort) async -> Bool {
+    func meld(_ s: MeldSoort, _ waarde: Int? = nil) async -> Bool {
+        if s == .limiet, waarde == nil { Melder.shared.toon(tr("Kies de snelheid in het meldscherm.")); return false }
         guard let p = await plekNu() else { Melder.shared.toon(tr("We weten niet waar je bent. Zet je locatie aan.")); return false }
-        return await Melder.shared.meld(s, bij: p)
+        return await Melder.shared.meld(s, waarde, bij: p)
     }
     /// De beste locatie van dit moment, ook als er geen rit is.
     private func plekNu() async -> CLLocation? {
@@ -304,7 +305,7 @@ final class Rit: NSObject, CLLocationManagerDelegate {
 
     private func vraag(_ hier: CLLocation, via: [Halte]? = nil) async throws -> NaviAntwoord {
         // Alleen plekken en keuzes: geen toestelcode en geen namen van stops.
-        struct Body: Encodable { let v = 3; let taal: String, van: [Double], naar: [Double], koers: Int?, via: [Via], vermijd: [String], modus: String, rustig: Bool, flits: Bool, borden: Bool }
+        struct Body: Encodable { let v = 3; let soorten = 2; let taal: String, van: [Double], naar: [Double], koers: Int?, via: [Via], vermijd: [String], modus: String, rustig: Bool, flits: Bool, borden: Bool }
         struct Via: Encodable { let p: [Double]; let soort = "stop" }
         guard let d = doel else { throw CancellationError() }
         let i = NaviInstellingen.shared, l = (via ?? halten).prefix(Self.maxVia).map { Via(p: [$0.plek.lat, $0.plek.lon]) }
@@ -327,7 +328,7 @@ final class Rit: NSObject, CLLocationManagerDelegate {
         if let v = voorstel, let t = v.tot, t < .now { neemVoorstel(); return }
         if Date.now.timeIntervalSince(laatsteVerkeer) > 120 {
             laatsteVerkeer = .now
-            struct Body: Encodable { let v = 3; let taal: String, lijn: String, wegen: [String], landen: [String], flits: Bool, borden: Bool }
+            struct Body: Encodable { let v = 3; let soorten = 2; let taal: String, lijn: String, wegen: [String], landen: [String], flits: Bool, borden: Bool }
             let van = op, stuk = spoor.stuk(van, min(spoor.lengte, van + 150_000)), n = versie
             if stuk.count > 1, let v: NaviVerkeer = try? await stuur("navi/verkeer", Body(taal: Taal.code, lijn: Spoor.lijn(stuk), wegen: route.wegen, landen: route.landen, flits: NaviInstellingen.shared.flits, borden: NaviInstellingen.shared.borden != .uit)), n == versie, fase == .rijden {
                 var r = route; r.verkeer = v.verkeer.map { var x = $0; x.op += Int(van); return x }; r.vertraging = v.vertraging
@@ -451,7 +452,7 @@ final class Rit: NSObject, CLLocationManagerDelegate {
         else if let x = r.flits.first(where: { $0.soort == "traject" && op >= Double($0.op) && op < Double($0.op + ($0.lengte ?? 0)) - 100 }) {
             traject = TrajectMeter(id: x.id, limiet: x.limiet ?? limiet, van: op, tot: Double(x.op + (x.lengte ?? 0)), begin: p.timestamp, op: op, nu: p.timestamp)
         }
-        flits = r.flits.first { Double($0.op) > op && Double($0.op) - op < 1000 && (NaviInstellingen.shared.anderen || $0.soort != "flitser") && !Melder.shared.isEigen($0.stemId) }
+        flits = r.flits.first { Double($0.op) > op && Double($0.op) - op < 1000 && (NaviInstellingen.shared.anderen || $0.stemId == nil) && !Melder.shared.isEigen($0.stemId) }
         if let f = flits { let d = Double(f.op) - op; if d <= 600, d > 40, gezegd.insert("f" + f.id).inserted { zeg(NaviTekst.flits(f, over: d), waarschuwing: true) } }
     }
     /// Een waarschuwing op een tekstbord zeggen we één keer, op tijd om nog te kunnen kiezen.
@@ -464,7 +465,7 @@ final class Rit: NSObject, CLLocationManagerDelegate {
         guard NaviInstellingen.shared.bevestigen, NaviInstellingen.shared.anderen, Melder.shared.vraag == nil else { return }
         func net(_ o: Int, _ l: Int?) -> Bool { let e = Double(o + (l ?? 0)); return op > e + 60 && op < e + 500 }
         if let x = r.verkeer.first(where: { $0.mid != nil && net($0.op, $0.lengte) && Melder.shared.magVragen($0.mid) }) { Melder.shared.vraagNa(x.mid, x.soort, x.tekst) }
-        else if NaviInstellingen.shared.flits, let x = r.flits.first(where: { $0.soort == "flitser" && net($0.op, nil) && Melder.shared.magVragen($0.stemId) }) { Melder.shared.vraagNa(x.stemId, "flitser", NaviTekst.standaard("flitser")) }
+        else if NaviInstellingen.shared.flits, let x = r.flits.first(where: { net($0.op, nil) && Melder.shared.magVragen($0.stemId) }) { Melder.shared.vraagNa(x.stemId, x.soort, NaviTekst.standaard(x.soort)) }
     }
 
     /// De zin voor de stem. Ligt er een verkeerslicht bij de afslag, dan is dat het makkelijkste herkenningspunt.
@@ -493,7 +494,9 @@ final class Rit: NSObject, CLLocationManagerDelegate {
             break
         }
         vorigTot = totStap
-        for x in komend where ["file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "hulpdienst"].contains(x.soort) {
+        // een spookrijder gaat voor alles en komt je tegemoet: ver van tevoren waarschuwen
+        if let x = komend.first(where: { $0.soort == "spookrijder" }), Double(x.op) - op < 5000, gezegd.insert("v" + x.id).inserted { zeg(NaviTekst.letOp(x, over: max(10, Double(x.op) - op)), waarschuwing: true); return }
+        for x in komend where ["file", "ongeval", "pech", "obstakel", "kruis", "dicht", "brug", "zicht", "glad", "dier", "persoon", "wegdek", "hulpdienst"].contains(x.soort) {
             let d = Double(x.op) - op; if d > max(600, snelheid * 15) { break }
             guard d > 100, gezegd.insert("v" + x.id).inserted else { continue }
             zeg(NaviTekst.letOp(x, over: d), waarschuwing: true); break

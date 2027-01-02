@@ -37,7 +37,7 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         sjabloon.automaticallyHidesNavigationBar = rit.fase == .rijden      // zonder rit moet Bestemming blijven staan
         if rit.fase == .rijden {
             sjabloon.leadingNavigationBarButtons = [knop(tr("Stop")) { $0.rit.stop() }, rit.gepauzeerd ? knop(tr("Hervat")) { $0.rit.hervat() } : knop(tr("Pauze")) { $0.rit.pauzeer() }]
-            sjabloon.trailingNavigationBarButtons = [melden]
+            sjabloon.trailingNavigationBarButtons = [melden, knop(tr("Kaart")) { $0.toonKaart() }]
             sjabloon.mapButtons = [beeldknop("magnifyingglass") { $0.toonLangs() }, beeldknop(rit.stil ? "speaker.slash.fill" : "speaker.wave.2.fill") { $0.rit.stil.toggle(); $0.knoppen() },
                                    beeldknop("map") { $0.rit.overzicht.toggle(); if !$0.rit.overzicht { $0.kaart.terug() } }, meldknop]
         } else if rit.bezig {
@@ -45,7 +45,7 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         } else {
             sjabloon.leadingNavigationBarButtons = [knop(tr("Bestemming")) { $0.toonBestemmingen() }]
             sjabloon.trailingNavigationBarButtons = mee.aan ? [knop(tr("Stop")) { $0.mee.stop() }] : [knop(tr("Meerijden")) { $0.mee.start() }]
-            sjabloon.mapButtons = [beeldknop("magnifyingglass") { $0.toonZoeken() }, beeldknop("mic.fill") { $0.spreek() }] + (mee.aan ? [meldknop] : [])
+            sjabloon.mapButtons = [beeldknop("magnifyingglass") { $0.toonZoeken() }, beeldknop("mic.fill") { $0.spreek() }, beeldknop("square.3.layers.3d") { $0.toonKaart() }] + (mee.aan ? [meldknop] : [])
         }
     }
 
@@ -161,8 +161,34 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         let fav = rijen(p.favorieten, "star.fill", min(6, max - vast.count))
         open(tr("Bestemming"), [deel(zoek, nil), deel(vast, tr("Jouw plekken")), deel(fav, tr("Favorieten")), deel(rijen(p.recent.filter { !p.isFavoriet($0) }, "clock", min(6, max - vast.count - fav.count - buurt.count)), tr("Recent")), deel(buurt, tr("In de buurt"))], leeg: tr("Nog geen bestemmingen"))
     }
-    private func toonMelden() {
-        open(tr("Wat zie je?"), [deel(Melder.keuzes.map { s in rij(s.naam, nil, s.symbool) { [weak self] in _ = await Rit.shared.meld(s); self?.terugNaarKaart() } }, nil)], leeg: "")
+    /// Dezelfde ronde knoppen als op de iPhone. CarPlay toont er hooguit acht tegelijk.
+    private func toonMelden(vanaf n: Int = 0) {
+        let l = Melder.keuzes, max = 8, deze = Array(l.dropFirst(n).prefix(max))
+        let t = CPGridTemplate(title: tr("Melden"), gridButtons: deze.map { s in
+            CPGridButton(titleVariants: [s.naam], image: Self.rond(UIImage(named: "verkeer_" + s.rawValue))) { [weak self] _ in
+                if s == .limiet { self?.toonLimieten() } else { Task { @MainActor in _ = await Rit.shared.meld(s); self?.terugNaarKaart() } }
+            }
+        })
+        if l.count > n + max { t.trailingNavigationBarButtons = [CPBarButton(title: tr("Meer")) { [weak self] _ in self?.toonMelden(vanaf: n + max) }] }
+        regelaar.pushTemplate(t, animated: true) { _, _ in }
+    }
+    private func toonLimieten() {
+        regelaar.pushTemplate(CPGridTemplate(title: tr("Welke snelheid geldt hier?"), gridButtons: [30, 50, 60, 70, 80, 100, 120, 130].map { n in
+            CPGridButton(titleVariants: ["\(n)"], image: Self.rond(nil, n)) { [weak self] _ in Task { @MainActor in _ = await Rit.shared.meld(.limiet, n); self?.terugNaarKaart() } }
+        }), animated: true) { _, _ in }
+    }
+    /// Icoon op de maat van CarPlay, of een rond bord met een snelheid.
+    private static func rond(_ i: UIImage?, _ n: Int? = nil) -> UIImage {
+        let f = UIGraphicsImageRendererFormat(); f.scale = 3; let v = CGRect(x: 0, y: 0, width: 44, height: 44)
+        return UIGraphicsImageRenderer(size: v.size, format: f).image { _ in
+            if let i { i.draw(in: v); return }
+            UIColor(Color(vast: 0xC3261C)).setFill(); UIBezierPath(ovalIn: v).fill(); UIColor.white.setFill(); UIBezierPath(ovalIn: v.insetBy(dx: 5, dy: 5)).fill()
+            let t = NSAttributedString(string: "\(n ?? 0)", attributes: [.font: UIFont.systemFont(ofSize: 16, weight: .heavy), .foregroundColor: UIColor.black]), m = t.size(); t.draw(at: CGPoint(x: 22 - m.width / 2, y: 22 - m.height / 2))
+        }
+    }
+    private func toonKaart() {
+        let i = NaviInstellingen.shared
+        open(tr("Kaart"), [deel(KaartSoort.allCases.map { s in rij(s.naam, i.kaart == s ? tr("Gekozen") : nil, s.symbool) { [weak self] in i.kaart = s; self?.terugNaarKaart() } }, nil)], leeg: "")
     }
     /// Een tussenstop langs het stuk dat nog komt.
     private func toonLangs() {

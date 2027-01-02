@@ -60,7 +60,7 @@ struct PrivacyScherm: View {
                     punt(tr("Een route"), tr("Je beginpunt, stops en bestemming gaan naar onze server. Die vraagt de route op bij FOSSGIS in Duitsland, zonder te vertellen wie je bent. We bewaren niets."))
                     punt(tr("Verkeer onderweg"), tr("Elke paar minuten gaat het stuk route dat nog komt naar onze server. Bij Meerijden is dat je plek en rijrichting. We bewaren niets."))
                     punt(tr("De kaart en zoeken"), tr("Apple Kaarten levert de kaart en zoekt adressen en plekken. Apple ziet wat je zoekt en welk stuk kaart je bekijkt."))
-                    punt(tr("Een melding"), tr("Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist."))
+                    punt(tr("Een melding"), tr("Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code."))
                     punt(tr("Inspreken in de auto"), tr("Je iPhone maakt er zelf tekst van als dat kan. Anders doet Apple dat. Wij krijgen geen geluid."))
                 }.vak()
                 Button { zeker = true } label: { Text(tr("Wis alles op dit toestel")) }.buttonStyle(Knop(stil: true)).sensoryFeedback(.success, trigger: gewist)

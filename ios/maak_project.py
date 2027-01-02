@@ -2,7 +2,7 @@
 """Maakt Routevrij.xcodeproj. Versie en build staan hieronder en gelden voor alle targets.  python3 maak_project.py
 De mappen App, Widget, Watch en Gedeeld zijn gesynchroniseerd (Xcode 16+): nieuwe bestanden komen vanzelf in het project."""
 import hashlib, pathlib
-VERSIE, BUILD = "1.0.0", 3
+VERSIE, BUILD = "1.0.0", 4
 CARPLAY = True   # recht op CarPlay-navigatie; zet op False als Apple het voor deze app-ID nog niet heeft aangezet, zie CARPLAY.md
 TEAM, BUNDLE = "EU3UY476T6", "app.lrvdlinden.routevrij"
 HIER = pathlib.Path(__file__).resolve().parent

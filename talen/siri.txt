@@ -61,3 +61,15 @@ Onderdeel|Teil|Élément|Part
 Zoekt de route naar huis.|Sucht die Route nach Hause.|Cherche l'itinéraire vers la maison.|Finds the route home.
 Meld een file, ongeval of iets anders op de weg.|Melde einen Stau, einen Unfall oder etwas anderes auf der Straße.|Signalez un bouchon, un accident ou autre chose sur la route.|Report a traffic jam, accident or something else on the road.
 Waarschuwt je voor verkeer, ook zonder route.|Warnt dich vor Verkehr, auch ohne Route.|Vous avertit du trafic, même sans itinéraire.|Warns you about traffic, even without a route.
+flitspaal|fester Blitzer|radar fixe|speed camera
+werkzaamheden|Baustelle|travaux|roadworks
+wegwerkzaamheden|Bauarbeiten|chantier|construction
+slecht wegdek|schlechte Fahrbahn|chaussée abîmée|poor road surface
+gat in de weg|Schlagloch|nid-de-poule|pothole
+dier op de weg|Tier auf der Straße|animal sur la route|animal on the road
+dier|Tier|animal|animal
+persoon op de weg|Person auf der Straße|personne sur la route|person on the road
+iemand op de weg|jemand auf der Straße|quelqu'un sur la route|someone on the road
+spookrijder|Falschfahrer|véhicule à contresens|wrong-way driver
+maximumsnelheid|Tempolimit|limitation de vitesse|speed limit
+verkeerscamera|Verkehrskamera|caméra de circulation|traffic camera

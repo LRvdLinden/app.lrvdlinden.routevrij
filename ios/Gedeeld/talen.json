@@ -1314,10 +1314,10 @@
 "fr": "Une brève question pour savoir si c'est toujours là",
 "en": "A short question whether something is still there"
 },
-"Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat.": {
-"de": "Wenn du etwas meldest, speichern wir Art, Ort, Richtung und Zeit mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden löschen wir das.",
-"fr": "Quand vous signalez quelque chose, nous conservons le type, le lieu, la direction et l'heure avec un code qui ne permet pas de vous identifier. Tout est effacé dans les 24 heures.",
-"en": "When you report something, we keep the type, place, direction and time with a code that cannot be traced to you. We delete it within 24 hours."
+"Als je iets meldt, bewaren we soort, plek, richting en tijd met een code die niet naar jou te herleiden is. Binnen 24 uur wissen we dat. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code.": {
+"de": "Wenn du etwas meldest, speichern wir Art, Ort, Richtung und Zeit mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden löschen wir das. Meldest du einen festen Blitzer, eine Verkehrskamera oder ein Tempolimit, behalten wir Ort, Richtung und Tag länger für die Karte, ohne Code.",
+"fr": "Quand vous signalez quelque chose, nous conservons le type, le lieu, la direction et l'heure avec un code qui ne permet pas de vous identifier. Tout est effacé dans les 24 heures. Si vous signalez un radar fixe, une caméra ou une limitation de vitesse, nous gardons le lieu, la direction et le jour plus longtemps pour la carte, sans code.",
+"en": "When you report something, we keep the type, place, direction and time with a code that cannot be traced to you. We delete it within 24 hours. If you report a fixed speed camera, traffic camera or speed limit, we keep the place, direction and day longer for the map, without a code."
 },
 "Thuis en Werk": {
 "de": "Zuhause und Arbeit",
@@ -2074,10 +2074,10 @@
 "fr": "Un signalement",
 "en": "A report"
 },
-"Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist.": {
-"de": "Nur wenn du selbst etwas meldest: Art, Ort, Richtung und Zeit, mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden gelöscht.",
-"fr": "Seulement si vous signalez quelque chose : type, lieu, direction et heure, avec un code qui ne permet pas de vous identifier. Effacé dans les 24 heures.",
-"en": "Only when you report something yourself: type, place, direction and time, with a code that cannot be traced to you. Deleted within 24 hours."
+"Alleen als je zelf iets meldt: soort, plek, richting en tijd, met een code die niet naar jou te herleiden is. Binnen 24 uur gewist. Meld je een vaste flitspaal, verkeerscamera of maximumsnelheid, dan houden we plek, richting en dag langer vast voor de kaart, zonder code.": {
+"de": "Nur wenn du selbst etwas meldest: Art, Ort, Richtung und Zeit, mit einem Code, der nicht zu dir führt. Innerhalb von 24 Stunden gelöscht. Meldest du einen festen Blitzer, eine Verkehrskamera oder ein Tempolimit, behalten wir Ort, Richtung und Tag länger für die Karte, ohne Code.",
+"fr": "Seulement si vous signalez quelque chose : type, lieu, direction et heure, avec un code qui ne permet pas de vous identifier. Effacé dans les 24 heures. Si vous signalez un radar fixe, une caméra ou une limitation de vitesse, nous gardons le lieu, la direction et le jour plus longtemps pour la carte, sans code.",
+"en": "Only when you report something yourself: type, place, direction and time, with a code that cannot be traced to you. Deleted within 24 hours. If you report a fixed speed camera, traffic camera or speed limit, we keep the place, direction and day longer for the map, without a code."
 },
 "Wis alles op dit toestel": {
 "de": "Alles auf diesem Gerät löschen",
@@ -3033,5 +3033,120 @@
 "de": "Neu: die Textanzeigen über der Autobahn, die Kilometertafel, an der du vorbeifährst, und die Seite Wo bin ich? für Panne oder Notfall. Suche auch nach einer Tafel, zum Beispiel A2 173,5. Nur in den Niederlanden.",
 "fr": "Nouveau : les panneaux à messages au-dessus de l'autoroute, la borne que vous longez et l'écran Où suis-je ? en cas de panne ou d'urgence. Cherchez aussi une borne, par exemple A2 173,5. Uniquement aux Pays-Bas.",
 "en": "New: the text signs above the motorway, the roadside sign you are passing and the Where am I? screen for a breakdown or emergency. You can also search for a sign, such as A2 173,5. Only in the Netherlands."
+},
+"Stilstaand voertuig": {
+"de": "Stehendes Fahrzeug",
+"fr": "Véhicule arrêté",
+"en": "Stopped vehicle"
+},
+"Werkzaamheden": {
+"de": "Baustelle",
+"fr": "Travaux",
+"en": "Roadworks"
+},
+"Slecht wegdek": {
+"de": "Schlechte Fahrbahn",
+"fr": "Chaussée abîmée",
+"en": "Poor road surface"
+},
+"Voorwerp": {
+"de": "Gegenstand",
+"fr": "Objet",
+"en": "Object"
+},
+"Dier op de weg": {
+"de": "Tier auf der Straße",
+"fr": "Animal sur la route",
+"en": "Animal on the road"
+},
+"Persoon op de weg": {
+"de": "Person auf der Straße",
+"fr": "Personne sur la route",
+"en": "Person on the road"
+},
+"Spookrijder": {
+"de": "Falschfahrer",
+"fr": "Contresens",
+"en": "Wrong-way driver"
+},
+"Slipgevaar": {
+"de": "Rutschgefahr",
+"fr": "Route glissante",
+"en": "Slippery road"
+},
+"Maximumsnelheid": {
+"de": "Tempolimit",
+"fr": "Limitation de vitesse",
+"en": "Speed limit"
+},
+"Verkeerscamera": {
+"de": "Verkehrskamera",
+"fr": "Caméra de circulation",
+"en": "Traffic camera"
+},
+"Welke snelheid geldt hier?": {
+"de": "Welches Tempolimit gilt hier?",
+"fr": "Quelle est la limite ici ?",
+"en": "What is the limit here?"
+},
+"Klopt de snelheid in de app niet? Kies wat er op het bord staat. We kijken het na en verbeteren de kaart.": {
+"de": "Stimmt das Tempolimit in der App nicht? Wähle, was auf dem Schild steht. Wir prüfen es und verbessern die Karte.",
+"fr": "La vitesse dans l'app est fausse ? Choisissez ce qui est écrit sur le panneau. Nous vérifions et corrigeons la carte.",
+"en": "Is the speed limit in the app wrong? Choose what the sign says. We check it and improve the map."
+},
+"Gemeld. Is er direct gevaar? Bel 112.": {
+"de": "Gemeldet. Besteht akute Gefahr? Ruf die 112 an.",
+"fr": "Signalé. Danger immédiat ? Appelez le 112.",
+"en": "Reported. Immediate danger? Call 112."
+},
+"Dank je, we kijken het na.": {
+"de": "Danke, wir prüfen es.",
+"fr": "Merci, nous allons vérifier.",
+"en": "Thank you, we will check it."
+},
+"Dit melden kan alleen in Nederland.": {
+"de": "Das kannst du nur in den Niederlanden melden.",
+"fr": "Ceci peut être signalé uniquement aux Pays-Bas.",
+"en": "You can only report this in the Netherlands."
+},
+"Kies de snelheid in het meldscherm.": {
+"de": "Wähle das Tempo im Meldebildschirm.",
+"fr": "Choisissez la vitesse dans l'écran de signalement.",
+"en": "Choose the speed on the report screen."
+},
+"Let op. Over ongeveer %1 is een spookrijder gemeld. Rijd rechts en haal niet in.": {
+"de": "Achtung. In etwa %1 wurde ein Falschfahrer gemeldet. Fahr rechts und überhole nicht.",
+"fr": "Attention. Un véhicule à contresens est signalé à environ %1. Serrez à droite et ne dépassez pas.",
+"en": "Warning. A wrong-way driver has been reported in about %1. Keep right and do not overtake."
+},
+"Let op. Over %1 loopt iemand op de weg. Rijd rustig.": {
+"de": "Achtung. In %1 ist jemand auf der Straße. Fahr langsam.",
+"fr": "Attention. Dans %1, une personne marche sur la route. Roulez doucement.",
+"en": "Warning. In %1 someone is on the road. Drive slowly."
+},
+"3D": {
+"de": "3D",
+"fr": "3D",
+"en": "3D"
+},
+"Satelliet": {
+"de": "Satellit",
+"fr": "Satellite",
+"en": "Satellite"
+},
+"Gekozen": {
+"de": "Ausgewählt",
+"fr": "Choisi",
+"en": "Selected"
+},
+"Kaart onderweg": {
+"de": "Karte unterwegs",
+"fr": "Carte en route",
+"en": "Map while driving"
+},
+"Kaart bij het openen": {
+"de": "Karte beim Öffnen",
+"fr": "Carte à l'ouverture",
+"en": "Map when opening"
 }
 }
