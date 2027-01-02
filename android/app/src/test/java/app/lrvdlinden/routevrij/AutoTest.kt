@@ -50,7 +50,7 @@ class AutoTest {
         fun wakker() = m.screensPushed.forEach { if (it.lifecycle.currentState == Lifecycle.State.INITIALIZED) androidx.car.app.testing.ScreenController(it).moveToState(Lifecycle.State.STARTED) }
         fun regels() = (m.top.onGetTemplate() as ListTemplate).singleList!!.items.map { (it as Row).title.toString() }
         fun rooster() = (m.top.onGetTemplate() as GridTemplate).singleList!!.items.map { it as GridItem }
-        knop(0); val alles = ArrayList<String>(); while (true) { val r = rooster(); assertTrue(r.size <= 6); if (r.last().title.toString() != "Meer") { alles += r.map { it.title.toString() }; break }; alles += r.dropLast(1).map { it.title.toString() }; r.last().onClickDelegate!!.sendClick(object : androidx.car.app.OnDoneCallback {}); ShadowLooper.idleMainLooper() }
+        knop(0); val alles = ArrayList<String>(); while (true) { val r = rooster(); assertTrue(r.size <= 6); if (r.last().title.toString() != "Volgende") { alles += r.map { it.title.toString() }; break }; alles += r.dropLast(1).map { it.title.toString() }; r.last().onClickDelegate!!.sendClick(object : androidx.car.app.OnDoneCallback {}); ShadowLooper.idleMainLooper() }
         assertEquals(Rit.MELDINGEN.map { it.second }, alles)
         wakker(); m.popToRoot(); knop(1); assertTrue("Sla volgende stop over" in regels()); tik("Stop langs de route"); assertEquals(Rit.LANGS.map { it.second }, regels()); tik("Koffie"); assertNotNull(m.top.onGetTemplate())
         wakker(); m.popToRoot(); assertTrue(m.top.onGetTemplate() is NavigationTemplate) } }

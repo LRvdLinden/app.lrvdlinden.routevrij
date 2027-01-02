@@ -45,7 +45,7 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         } else {
             sjabloon.leadingNavigationBarButtons = [knop(tr("Bestemming")) { $0.toonBestemmingen() }]
             sjabloon.trailingNavigationBarButtons = mee.aan ? [knop(tr("Stop")) { $0.mee.stop() }] : [knop(tr("Meerijden")) { $0.mee.start() }]
-            sjabloon.mapButtons = [beeldknop("magnifyingglass") { $0.toonZoeken() }, beeldknop("mic.fill") { $0.spreek() }, beeldknop("square.3.layers.3d") { $0.toonKaart() }] + (mee.aan ? [meldknop] : [])
+            sjabloon.mapButtons = [beeldknop("magnifyingglass") { $0.toonZoeken() }, beeldknop("mic.fill") { $0.spreek() }, beeldknop("square.3.layers.3d") { $0.toonKaart() }] + [meldknop]
         }
     }
 
@@ -161,17 +161,26 @@ final class CarPlayNavi: NSObject, CPMapTemplateDelegate, CPSearchTemplateDelega
         let fav = rijen(p.favorieten, "star.fill", min(6, max - vast.count))
         open(tr("Bestemming"), [deel(zoek, nil), deel(vast, tr("Jouw plekken")), deel(fav, tr("Favorieten")), deel(rijen(p.recent.filter { !p.isFavoriet($0) }, "clock", min(6, max - vast.count - fav.count - buurt.count)), tr("Recent")), deel(buurt, tr("In de buurt"))], leeg: tr("Nog geen bestemmingen"))
     }
-    /// Dezelfde ronde knoppen als op de iPhone. CarPlay toont er hooguit acht tegelijk.
+    /// Dezelfde ronde knoppen als op de iPhone. CarPlay toont er hooguit acht; past niet alles, dan is de laatste "Volgende".
     private func toonMelden(vanaf n: Int = 0) {
-        let l = Melder.keuzes, max = 8, deze = Array(l.dropFirst(n).prefix(max))
-        let t = CPGridTemplate(title: tr("Melden"), gridButtons: deze.map { s in
+        let over = Array(Melder.keuzes.dropFirst(n)), deze = over.count > 8 ? Array(over.prefix(7)) : over
+        var knoppen = deze.map { s in
             CPGridButton(titleVariants: [s.naam], image: Self.rond(UIImage(named: "verkeer_" + s.rawValue))) { [weak self] _ in
                 if s == .limiet { self?.toonLimieten() } else { Task { @MainActor in _ = await Rit.shared.meld(s); self?.terugNaarKaart() } }
             }
-        })
-        if l.count > n + max { t.trailingNavigationBarButtons = [CPBarButton(title: tr("Meer")) { [weak self] _ in self?.toonMelden(vanaf: n + max) }] }
-        regelaar.pushTemplate(t, animated: true) { _, _ in }
+        }
+        if over.count > deze.count { knoppen.append(CPGridButton(titleVariants: [tr("Volgende")], image: Self.rond(Self.pijl)) { [weak self] _ in self?.toonMelden(vanaf: n + deze.count) }) }
+        regelaar.pushTemplate(CPGridTemplate(title: tr("Melden"), gridButtons: knoppen), animated: true) { _, _ in }
     }
+    /// Witte knop met een paarse pijl.
+    private static let pijl: UIImage = {
+        let v = CGRect(x: 0, y: 0, width: 80, height: 80), f = UIGraphicsImageRendererFormat(); f.scale = 3
+        return UIGraphicsImageRenderer(size: v.size, format: f).image { _ in
+            UIColor.white.setFill(); UIBezierPath(ovalIn: v).fill()
+            let p = UIBezierPath(); p.move(to: CGPoint(x: 23, y: 40)); p.addLine(to: CGPoint(x: 57, y: 40)); p.move(to: CGPoint(x: 43, y: 26)); p.addLine(to: CGPoint(x: 57, y: 40)); p.addLine(to: CGPoint(x: 43, y: 54))
+            p.lineWidth = 7; p.lineCapStyle = .round; p.lineJoinStyle = .round; UIColor(Color(vast: 0x5B2CC9)).setStroke(); p.stroke()
+        }
+    }()
     private func toonLimieten() {
         regelaar.pushTemplate(CPGridTemplate(title: tr("Welke snelheid geldt hier?"), gridButtons: [30, 50, 60, 70, 80, 100, 120, 130].map { n in
             CPGridButton(titleVariants: ["\(n)"], image: Self.rond(nil, n)) { [weak self] _ in Task { @MainActor in _ = await Rit.shared.meld(.limiet, n); self?.terugNaarKaart() } }

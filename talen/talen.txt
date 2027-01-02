@@ -629,3 +629,4 @@ Gekozen|Ausgewählt|Choisi|Selected
 Kaart onderweg|Karte unterwegs|Carte en route|Map while driving
 Kaart bij het openen|Karte beim Öffnen|Carte à l'ouverture|Map when opening
 Zet satelliet eerst één keer aan op je telefoon.|Schalte Satellit zuerst einmal auf deinem Handy ein.|Activez d'abord la vue satellite une fois sur votre téléphone.|Turn on satellite once on your phone first.
+Volgende|Weiter|Suivant|Next

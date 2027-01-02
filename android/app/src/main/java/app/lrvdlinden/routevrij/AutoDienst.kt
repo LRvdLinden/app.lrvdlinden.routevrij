@@ -104,9 +104,9 @@ private fun grens(c: CarContext, soort: Int, std: Int) = runCatching { c.getCarS
 
 /** Een regel in een lijst op het autoscherm. */
 class AutoRegel(val titel: String, val onder: String? = null, val beeld: Int? = null, val bord: Int? = null, val klik: () -> Unit)
-/** Rooster met grote ronde iconen. Wat er niet op past staat achter "Meer". */
+/** Rooster met grote ronde iconen. Wat er niet op past staat achter "Volgende". */
 internal class AutoRooster(c: CarContext, private val titel: String, private val regels: () -> List<AutoRegel>) : Screen(c) {
-    override fun onGetTemplate(): Template { val l = regels(); val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID, 6); val toon = if (l.size > n) l.take(n - 1) + AutoRegel(tr("Meer"), beeld = R.drawable.ic_meer) { screenManager.push(AutoRooster(carContext, titel) { regels().drop(n - 1) }) } else l
+    override fun onGetTemplate(): Template { val l = regels(); val n = grens(carContext, ConstraintManager.CONTENT_LIMIT_TYPE_GRID, 6); val toon = if (l.size > n) l.take(n - 1) + AutoRegel(tr("Volgende"), beeld = R.drawable.ic_volgende) { screenManager.push(AutoRooster(carContext, titel) { regels().drop(n - 1) }) } else l
         return GridTemplate.Builder().setTitle(titel).setHeaderAction(Action.BACK).setSingleList(ItemList.Builder().apply { toon.forEach { x -> addItem(GridItem.Builder().setTitle(x.titel).setImage(x.bord?.let { beeld(snelheidsbord(it)) } ?: plaatje(carContext, x.beeld!!), GridItem.IMAGE_TYPE_LARGE).setOnClickListener { x.klik() }.build()) } }.build()).build() }
     private fun beeld(b: Bitmap) = CarIcon.Builder(IconCompat.createWithBitmap(b)).build()
     private fun snelheidsbord(n: Int): Bitmap { val b = Bitmap.createBitmap(128, 128, Bitmap.Config.ARGB_8888); val k = Canvas(b); val p = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG); p.color = 0xFFC3261C.toInt(); k.drawCircle(64f, 64f, 64f, p); p.color = -1; k.drawCircle(64f, 64f, 49f, p)
@@ -178,7 +178,7 @@ private class AutoScherm(c: CarContext, private val staat: Staat) : Screen(c), D
         rest.take((n - eigen.size - if (meer) 1 else 0).coerceAtLeast(0)).forEach { p -> regel(p.naam, if (navi.isFavoriet(p)) tr("Favoriet") else null, p.lat to p.lon) { rit.begin(p) } }
         if (meer) regel(tr("Recent en opgeslagen"), null, null) { screenManager.push(bestemmingen()) }
         // twee knoppen mag, waarvan een met tekst
-        return PlaceListNavigationTemplate.Builder().setTitle("Routevrij").setHeaderAction(Action.APP_ICON).setItemList(l.build()).setActionStrip(balk(knop(tr("Zoeken")) { screenManager.push(AutoZoek(carContext, staat)) }, icoon(R.drawable.ic_meerijden) { rit.meerijden() })).build()
+        return PlaceListNavigationTemplate.Builder().setTitle("Routevrij").setHeaderAction(Action.APP_ICON).setItemList(l.build()).setActionStrip(balk(knop(tr("Zoeken")) { screenManager.push(AutoZoek(carContext, staat)) }, icoon(R.drawable.ic_meerijden) { rit.meerijden() })).apply { if (niveau >= 4) setMapActionStrip(balk(icoon(R.drawable.ic_meldknop) { screenManager.push(melden()) }, icoon(R.drawable.ic_lagen) { screenManager.push(kaarten()) })) }.build()
     }
     private fun icoon(res: Int, f: () -> Unit) = Action.Builder().setIcon(plaatje(carContext, res)).setOnClickListener { f() }.build()
     private fun terug() { runCatching { screenManager.popToRoot() } }
