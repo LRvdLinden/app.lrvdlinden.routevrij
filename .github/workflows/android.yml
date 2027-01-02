@@ -12,7 +12,7 @@ on:
       notes_nl:
         description: Wat is nieuw
         required: false
-        default: "Nieuw: de tekstborden boven de snelweg in beeld, het hectometerpaaltje waar je langs rijdt en het scherm Waar ben ik? voor pech of nood. Zoek ook op een paal, zoals A2 173,5. Werkt in Nederland."
+        default: "Nieuw meldscherm met meer keuze, zoals spookrijder, dier op de weg en slecht wegdek. Kies de kaart: normaal, 3D of satelliet, ook in Android Auto. In de auto zie je nu ook je snelheid en de maximumsnelheid."
   push:
     branches: [main]
     paths: ["android/**", "talen/**", ".github/workflows/android.yml"]

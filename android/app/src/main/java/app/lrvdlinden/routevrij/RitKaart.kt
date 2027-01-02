@@ -44,7 +44,7 @@ class RitKaart(private val c: Context, private val rit: Rit, private val donker:
         m.setStyle(KaartSoort.stijl(soort, donker)) { s -> stijl = s; if (soort == KaartSoort.SATELLIET) Luchtfoto.leg(s); lagen(s); lijn = -1; stap = -1; heel = false; icoon = ""; lichten = null; werkBij() } }
     /** Van wie de foto is moet in beeld blijven. */
     private fun toonBron(p: LatLng?) { val t = if (soort == KaartSoort.SATELLIET && p != null) KaartSoort.bron(Luchtfoto.gebied(p.latitude, p.longitude)) else ""
-        bron.visibility = if (t.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE; if (bron.text != t) bron.text = t; bron.translationX = rand[0] + 4 * dpi; bron.translationY = -(rand[3] + 4 * dpi) }
+        bron.visibility = if (t.isEmpty()) android.view.View.GONE else android.view.View.VISIBLE; if (bron.text != t) bron.text = t; bron.translationX = rand[0] + 4 * dpi; bron.translationY = -(rand[3] + 76 * dpi) }
 
     private fun lagen(s: Style) {
         s.layers.filter { it.id.startsWith("poi") }.forEach { it.setProperties(visibility("none")) }      // winkels en prullenbakken leiden af tijdens het rijden
